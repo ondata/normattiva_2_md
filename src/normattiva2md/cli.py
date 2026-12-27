@@ -204,9 +204,8 @@ def print_rich_help():
     sys.exit(0)
 
 
-from .utils import sanitize_output_path, generate_snake_case_filename, load_env_file
 from .act_identity import verify_downloaded_act
-from .exceptions import ActMismatchError
+from .utils import sanitize_output_path, generate_snake_case_filename, load_env_file
 from .normattiva_api import (
     is_normattiva_url,
     normalize_normattiva_url,
@@ -216,6 +215,7 @@ from .normattiva_api import (
     download_akoma_ntoso_via_export,
     download_akoma_ntoso_via_opendata,
 )
+from .exceptions import ActMismatchError
 from .exa_api import lookup_normattiva_url
 from .akoma_utils import parse_article_reference
 from .xml_parser import construct_article_eid

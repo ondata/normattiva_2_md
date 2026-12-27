@@ -3,11 +3,11 @@ import shutil
 import sys
 import time
 import tempfile
-from .normattiva_api import extract_params_from_normattiva_url, download_akoma_ntoso
 from .act_identity import verify_downloaded_act
 from .akoma_utils import extract_cited_laws
 from .exceptions import ActMismatchError
 from .markdown_converter import convert_akomantoso_to_markdown_improved
+from .normattiva_api import extract_params_from_normattiva_url, download_akoma_ntoso
 
 
 def build_cross_references_mapping_from_urls(url_to_file_mapping):
