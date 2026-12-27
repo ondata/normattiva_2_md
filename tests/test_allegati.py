@@ -6,11 +6,13 @@ Normattiva il 2026-12-27.
 
 import os
 import unittest
+import xml.etree.ElementTree as ET
 from unittest import mock
 
 import test_identita_atto as base
 from normattiva2md import convert_url, convert_xml, multi_document
 from normattiva2md.akoma_utils import parse_annex_reference, parse_article_reference
+from normattiva2md.validation import StructureComparer
 from normattiva2md.xml_parser import construct_article_eid
 
 CIVILE = "urn:nir:stato:regio.decreto:1942-03-16;262"
@@ -134,6 +136,58 @@ class TestCliAllegati(base.CliTestCase):
         code, stdout, _ = self.run_argv(xml, "--art", "314/2")
         self.assertEqual(code, 0)
         self.assertIn("### Art. 314/2.", stdout)
+
+
+class TestValidate(base.CliTestCase):
+    """--validate conta tutti gli articoli, a qualsiasi livello di titolo"""
+
+    CAD_COMPLETO = os.path.join(
+        os.path.dirname(__file__),
+        os.pardir,
+        "test_data",
+        "20050516_005G0104_VIGENZA_20250130.xml",
+    )
+
+    def validate(self, source, *options, atto="codice_civile"):
+        code, _, stderr = self.run_argv(
+            source, *options, "--validate", "-o", self.output, atto=atto
+        )
+        self.assertEqual(code, 0, stderr)
+        return stderr
+
+    def test_atti_interi(self):
+        for source, atto, count in (
+            (self.CAD_COMPLETO, None, 121),
+            (base.BASE + CIVILE, "codice_civile", 11),
+            (base.BASE + PROCEDURA, "procedura_civile", 7),
+            (base.BASE + base.DM_55, "dm_55_2013", 1),
+        ):
+            with self.subTest(source):
+                stderr = self.validate(source, atto=atto)
+                self.assertIn(f"PASS (Article count matches: {count})", stderr)
+                self.assertIn("Struttura Markdown: PASS", stderr)
+
+    def test_un_solo_articolo(self):
+        for source, options in (
+            (self.CAD_COMPLETO, ["--art", "4"]),
+            (base.BASE + CIVILE + ":2~art2043", []),
+            (base.BASE + CIVILE + "~art2043", []),
+            (base.BASE + CIVILE + ":2", ["--art", "1"]),
+        ):
+            with self.subTest(source, options=options):
+                stderr = self.validate(source, *options)
+                self.assertIn("PASS (Article count matches: 1)", stderr)
+                self.assertIn("Struttura Markdown: PASS", stderr)
+
+    def test_articoli_mancanti(self):
+        self.validate(self.CAD_COMPLETO)
+        with open(self.output, encoding="utf-8") as f:
+            markdown = f.read().replace("### Art. 1.", "Art. 1.", 1)
+        result = StructureComparer().compare(
+            ET.parse(self.CAD_COMPLETO).getroot(), markdown
+        )
+        self.assertEqual(result["status"], "FAIL")
+        self.assertEqual(result["details"], {"xml_count": 121, "md_count": 120})
 
 
 class TestApiAllegati(unittest.TestCase):
