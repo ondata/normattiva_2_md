@@ -25,6 +25,7 @@ import xml.etree.ElementTree as ET
 from typing import Dict, List, Optional
 
 from .act_identity import verify_downloaded_act
+from .akoma_utils import parse_annex_reference
 from .constants import AKN_NAMESPACE
 from .exa_api import lookup_normattiva_url
 from .exceptions import (
@@ -48,7 +49,7 @@ from .utils import load_env_file
 from .xml_parser import (
     construct_article_eid,
     extract_metadata_from_xml,
-    filter_xml_to_article,
+    select_article,
 )
 
 logger = logging.getLogger(__name__)
@@ -171,6 +172,7 @@ def convert_url(
             metadata=metadata,
             quiet=quiet,
             no_notes=no_notes,
+            annex=parse_annex_reference(normalized_url),
         )
 
         if result:
@@ -251,6 +253,7 @@ def _convert_xml_internal(
     metadata: Optional[Dict] = None,
     quiet: bool = False,
     no_notes: bool = False,
+    annex=None,
 ) -> Optional[ConversionResult]:
     """
     Internal conversion function used by both convert_url and convert_xml.
@@ -280,9 +283,12 @@ def _convert_xml_internal(
         if article:
             article_eid = construct_article_eid(article)
             if article_eid:
-                filtered_root = filter_xml_to_article(root, article_eid, AKN_NAMESPACE)
+                filtered_root, message = select_article(
+                    root, article_eid, AKN_NAMESPACE, annex
+                )
+                if message:
+                    logger.warning(message)
                 if filtered_root is None:
-                    logger.warning(f"Articolo '{article}' non trovato nel documento")
                     return None
                 root = filtered_root
 

@@ -25,7 +25,7 @@ Converte un documento da URL normattiva.it in Markdown.
 **Parametri:**
 
 - `url` (str): URL completo di normattiva.it
-- `article` (str, opzionale): Numero articolo da estrarre (es: `"3"`, `"16bis"`)
+- `article` (str, opzionale): Numero articolo da estrarre (es: `"3"`, `"16bis"`, `"473bis.1"`). Nei codici si cerca nell'allegato indicato dall'URN (`;262:2` per il codice civile)
 - `with_urls` (bool, default: False): Genera link markdown ai riferimenti normativi
 - `quiet` (bool, default: False): Disabilita logging su stderr
 

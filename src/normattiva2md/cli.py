@@ -217,7 +217,7 @@ from .normattiva_api import (
 )
 from .exa_api import lookup_normattiva_url
 from .exceptions import ActMismatchError
-from .akoma_utils import parse_article_reference
+from .akoma_utils import parse_annex_reference, parse_article_reference
 from .xml_parser import construct_article_eid
 from .markdown_converter import convert_akomantoso_to_markdown_improved
 from .multi_document import convert_with_references
@@ -797,6 +797,7 @@ def main():
                 article_ref=article_ref,
                 with_urls=args.with_urls,
                 no_notes=args.no_notes,
+                annex=parse_annex_reference(input_source),
             )
 
             if success:

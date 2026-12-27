@@ -300,10 +300,11 @@ normattiva2md --art 3 input.xml > articolo.md
 ```
 
 **Note:**
-- Formato articoli: numero + estensione opzionale (es: `4`, `16bis`, `3ter`)
+- Formato articoli: numero + estensione opzionale (es: `4`, `16bis`, `3ter`, `473bis.1`, `314/2`)
 - Case-insensitive: `16BIS` = `16bis`
 - Se l'articolo non esiste nell'atto: errore su stderr, nessun file scritto ed exit code 1. Vale anche per `~artN` nell'URL
-- Il filtro legge solo il corpo dell'atto: gli articoli dei codici pubblicati come allegati (es. codice civile) non si possono estrarre da soli, e il messaggio lo segnala
+- Nei codici gli articoli sono pubblicati come allegati: il numero dell'allegato va nell'URN, come su Normattiva. Per il codice civile `;262:2~art2043` è l'art. 2043 del codice, `;262:1~art1` l'art. 1 delle Disposizioni sulla legge in generale, `;262~art1` l'art. 1 del regio decreto
+- Senza il numero dell'allegato vale prima il corpo dell'atto (con un avviso se l'articolo esiste anche negli allegati), poi l'unico allegato che contiene l'articolo. Se sono più di uno: errore con l'elenco delle alternative
 - `--art` ha priorità su `--completo` e `~artN` nell'URL
 
 ### Metodo 3: Esportazione provvedimenti attuativi

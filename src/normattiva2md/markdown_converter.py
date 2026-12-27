@@ -3,7 +3,7 @@ import sys
 import os
 import xml.etree.ElementTree as ET
 from .constants import AKN_NAMESPACE, MAX_FILE_SIZE_BYTES, MAX_FILE_SIZE_MB
-from .xml_parser import extract_metadata_from_xml, filter_xml_to_article
+from .xml_parser import extract_metadata_from_xml, select_article
 from .akoma_utils import akoma_uri_to_normattiva_url
 from .normattiva_api import is_normattiva_url
 
@@ -249,6 +249,7 @@ def convert_akomantoso_to_markdown_improved(
     cross_references=None,
     with_urls=False,
     no_notes=False,
+    annex=None,
 ):
     try:
         # If with_urls is enabled, build cross-reference mapping from <ref> tags
@@ -285,27 +286,14 @@ def convert_akomantoso_to_markdown_improved(
 
         # Filter XML to specific article if requested
         if article_ref:
-            filtered_root = filter_xml_to_article(root, article_ref, AKN_NAMESPACE)
+            filtered_root, message = select_article(
+                root, article_ref, AKN_NAMESPACE, annex
+            )
             if filtered_root is None:
-                article = article_ref[len("art_") :]
-                # Nei codici gli articoli sono allegati: "CODICE CIVILE-art. 155 bis"
-                suffix = f"art. {article.replace('-', ' ')}"
-                if any(
-                    doc.get("name", "").endswith(suffix)
-                    for doc in root.iterfind(".//akn:attachment/akn:doc", AKN_NAMESPACE)
-                ):
-                    print(
-                        f"❌ L'articolo {article} è in un allegato: il filtro per "
-                        "articolo legge solo il corpo dell'atto. "
-                        "Converti l'atto intero",
-                        file=sys.stderr,
-                    )
-                else:
-                    print(
-                        f"❌ Articolo {article} non trovato nell'atto",
-                        file=sys.stderr,
-                    )
+                print(f"❌ {message}", file=sys.stderr)
                 return False
+            if message:
+                print(f"⚠️  {message}", file=sys.stderr)
             root = filtered_root
 
         # Extract metadata from XML if not provided (for local files)
@@ -629,7 +617,10 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
             raw_text = "".join(first_p.itertext())
             raw_text = re.sub(r"\s+", " ", raw_text).strip()
             match = re.match(
-                r"(Art\.?\s*\d+(?:-\w+)?\.?\s*(\(\([^)]*\)\)|\([^)]*\))?)", raw_text
+                # "Art. 2043.", "Art. 155-bis.", "Art. 473-bis.1", "Art. 314/2."
+                r"(Art\.?\s*\d+(?:-\w+)?(?:[./]\d+)?\.?\s*"
+                r"(\(\([^)]*\)\)|\([^)]*\))?)",
+                raw_text,
             )
             if match:
                 clean_heading = match.group(1)
@@ -686,7 +677,8 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                             continue
                 if text:
                     art_match = re.match(
-                        r"^Art\.?\s*(?P<num>\d+[A-Za-z-]*)\.?\s*(?P<title>\([^)]*\))?\s*(?P<body>.*)$",
+                        r"^Art\.?\s*(?P<num>\d+[A-Za-z-]*(?:[./]\d+)?)\.?\s*"
+                        r"(?P<title>\([^)]*\))?\s*(?P<body>.*)$",
                         text,
                     )
                     if art_match:

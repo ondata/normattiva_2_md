@@ -1,0 +1,271 @@
+<?xml version='1.0' encoding='utf-8'?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:nrdfa="http://www.normattiva.it/rdfa/">
+    <act name="monovigente">
+        <meta>
+            <identification source="">
+                <FRBRWork>
+                    <FRBRthis value="/akn/it/act/regio_decreto/stato/1940-10-28/1443/!main" />
+                    <FRBRuri value="/akn/it/act/regio_decreto/stato/1940-10-28/1443" />
+                    <FRBRalias name="urn:nir" value="urn:nir:stato:regio.decreto:1940-10-28;1443" />
+                    <FRBRalias name="eli" value="eli/id/1940/10/28/040U1443/CONSOLIDATED/20260220" />
+                    <FRBRdate date="1940-10-28" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <preservation>
+                        <nrdfa:eli about="na:id/1940/10/28/040U1443/CONSOLIDATED/20260220" aknrelname="eli/id/1940/10/28/040U1443/CONSOLIDATED/20260220">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalResource" />
+                            <nrdfa:span content="Codice di procedura civile. (040U1443)  " lang="it" property="eli:title" xml:lang="it" />
+                            <nrdfa:span content="http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}" property="eli:uri_schema" />
+                            <nrdfa:span content="040U1443" property="eli:id_local" />
+                            <nrdfa:span property="eli:type_document" resource="gu:tables/resource-type#REGIO DECRETO" />
+                            <nrdfa:span content="1940-10-28" datatype="xsd:date" property="eli:date_document" />
+                            <nrdfa:span property="eli:version" resource="gu:tables/versions#ORIGINAL" />
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRcountry value="it" />
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/it/act/regio_decreto/stato/1940-10-28/1443/ita@1942-04-21/!main" />
+                    <FRBRuri value="/akn/it/act/regio_decreto/stato/1940-10-28/1443/ita@1942-04-21" />
+                    <FRBRdate date="1942-04-21" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <preservation>
+                        <nrdfa:eli about="na:id/1940/10/28/040U1443/CONSOLIDATED/20260220/ita">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalExpression" />
+                            <nrdfa:span property="eli:realizes" resource="na:id/1940/10/28/040U1443/CONSOLIDATED/20260220" />
+                            <nrdfa:span property="eli:is_embodied_by" resource="na:id/1940/10/28/040U1443/CONSOLIDATED/20260220/ita/akn" />
+                            <nrdfa:span property="eli:language" resource="http://publications.europa.eu/resource/authority/language/ITA" />
+                            <nrdfa:span property="eli:publisher_agent" resource="http://www.ipzs.it" />
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRlanguage language="ita" />
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/it/act/regio_decreto/stato/1940-10-28/1443/ita@1942-04-21/!main.xml" />
+                    <FRBRuri value="/akn/it/act/regio_decreto/stato/1940-10-28/1443/ita@1942-04-21.xml" />
+                    <FRBRdate date="1940-10-28" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <preservation>
+                        <nrdfa:eli about="na:id/1940/10/28/040U1443/CONSOLIDATED/20260220/ita/akn">
+                            <nrdfa:span property="rdf:type" resource="eli:Format" />
+                            <nrdfa:span property="eli:format" resource="http://www.iana.org/assignments/media-types/xml" />
+                        </nrdfa:eli>
+                    </preservation>
+                </FRBRManifestation>
+            </identification>
+            </meta>
+        <preface>
+            <p>
+                <docType>REGIO DECRETO</docType>
+                <docDate date="1940-10-28">28 ottobre 1940</docDate>
+                <docNumber>1443</docNumber>
+                <docTitle>Codice di procedura civile. (040U1443) 
+</docTitle>
+            </p>
+        </preface>
+        <preamble>
+            <formula name="formulaInizialePreambolo">
+                <p>VITTORIO EMANUELE III</p>
+            </formula>
+            <p>PER GRAZIA DI DIO E PER VOLONTA' DELLA NAZIONE</p>
+            <p>RE D'ITALIA E DI ALBANIA</p>
+            <p>IMPERATORE D'ETIOPIA</p>
+            <citations eId="cits_1">
+                <citation eId="cits_1__cit_1">
+                    <p>Vista la <ref eId="ref_1" href="/akn/it/act/legge/stato/1923-12-30/2814/!main">legge 30 dicembre 1923, n. 2814</ref>, che autorizza il Governo del Re Imperatore ad emanare un nuovo <ref eId="ref_2" href="/akn/it/act/codice.procedura.civile/stato/1940-10-28/1443/!main">Codice di procedura civile</ref>;</p>
+                </citation>
+            </citations>
+            <p>Sentito il parere della Commissione delle Assemblee legislative, a termini dell'<ref eId="ref_3" href="/akn/it/act/legge/stato/1923-12-30/2814/!main#art_2">art. 2 della legge 30 dicembre 1923, n. 2814</ref>, e dell'<ref eId="ref_4" href="/akn/it/act/legge/stato/1925-12-02/2260/!main#art_3">art. 3 della legge 2 dicembre 1925, n. 2260</ref>;</p>
+            <p>Udito il Consiglio dei Ministri;</p>
+            <formula name="formulaFinalePreambolo">
+                <p>Sulla proposta del Nostro Guardasigilli, Ministro Segretario di Stato per la grazia e giustizia; Abbiamo decretato e decretiamo:</p>
+            </formula>
+        </preamble>
+        <body>
+            <article eId="art_1">
+                <num>Art. 1.</num>
+                <heading />
+                <paragraph>
+                    <content>
+                        <p>
+ 
+ Il testo del <ref eId="content__ref_5" href="/akn/it/act/codice.procedura.civile/stato/1940-10-28/1443/!main">Codice di procedura civile</ref> e' approvato ed avra' esecuzione a cominciare dal 21 aprile 1942-XX. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_2">
+                <num>Art. 2.</num>
+                <heading />
+                <paragraph>
+                    <content>
+                        <p>
+ 
+ Un esemplare del <ref eId="content__ref_6" href="/akn/it/act/codice.procedura.civile/stato/1940-10-28/1443/!main">Codice di procedura civile</ref>, firmato da Noi e contrassegnato dal Nostro Ministro Segretario di Stato per la grazia e giustizia, servira' di originale e sara' depositato e custodito nell'Archivio del Regno. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_3">
+                <num>Art. 3.</num>
+                <heading />
+                <paragraph>
+                    <content>
+                        <p>
+ 
+ La pubblicazione del <ref eId="content__ref_7" href="/akn/it/act/codice.procedura.civile/stato/1940-10-28/1443/!main">Codice di procedura civile</ref> si eseguira' col trasmetterne un esemplare stampato a ciascuno del Comuni del Regno, per essere depositato nella sala comunale e tenuto ivi esposto, durante un mese successivo, per sei ore in ciascun giorno, affinche' ognuno possa prenderne cognizione. 
+ Ordiniamo che il presente decreto, munito del sigillo dello Stato, sia inserto nella Raccolta ufficiale delle leggi e dei decreti del Regno d'Italia, mandando a chiunque spetti di osservarlo e di farlo osservare. 
+ 
+ Dato a San Rossore, addi' 28 ottobre 1940-XVIII 
+ 
+ VITTORIO EMANUELE 
+ 
+ Mussolini - Grandi 
+ 
+Visto, il Guardasigilli: Grandi 
+ Registrato alla Corte dei conti, addi' 28 ottobre 1940-XVIII 
+ Atti del Governo, registro 426, foglio 72. - Mancini 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+        </body>
+        <attachments>
+            <attachment>
+                <doc name="CODICE DI PROCEDURA CIVILE-art. 1">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> <ref eId="content__ref_8" href="/akn/it/act/codice.procedura.civile/stato/1940-10-28/1443/!main#art_1">CODICE DI PROCEDURA CIVILE 
+ 
+ Art. 1</ref>. 
+ (Giurisdizione dei giudici ordinari). 
+ 
+ La giurisdizione civile, salvo speciali disposizioni di legge, e' esercitata dai giudici ordinari secondo le norme del presente codice. 
+</p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="CODICE DI PROCEDURA CIVILE-art. 275-bis">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 275-bis. 
+ (Decisione a seguito di discussione orale davanti al collegio). 
+ 
+ Il giudice istruttore, quando ritiene che la causa puo' essere decisa a seguito di discussione orale, fissa udienza davanti al collegio e assegna alle parti termine, anteriore all'udienza, non superiore a trenta giorni per il deposito di note limitate alla precisazione delle conclusioni e un ulteriore termine non superiore a quindici giorni per note conclusionali. 
+ 
+ All'udienza il giudice istruttore fa la relazione orale della causa e il presidente ammette le parti alla discussione. All'esito della discussione il collegio pronuncia sentenza dando lettura del dispositivo e della concisa esposizione delle ragioni di fatto e di diritto della decisione. 
+ 
+ In tal caso, la sentenza si intende pubblicata con la sottoscrizione da parte del presidente del verbale che la contiene ed e' immediatamente depositata <ins eId="ins_329">((...))</ins>. <ins eId="ins_330">((178))</ins> 
+ 
+ Se non provvede ai sensi del secondo comma, il collegio deposita la sentenza nei successivi sessanta giorni. 
+ (171) (173) 
+ 
+</p>
+                            </content>
+                        </paragraph>
+                        <paragraph>
+                            <content>
+                                <p>-----------</p>
+                                <p>AGGIORNAMENTO (171)</p>
+                                <p>
+ Il <ref eId="735" href="/akn/it/act/decretoLegislativo/stato/2022-10-10/149/!main">D.Lgs. 10 ottobre 2022, n. 149</ref> ha disposto (con l'art. 35, comma 1) che "Le disposizioni del presente decreto, salvo che non sia diversamente disposto, hanno effetto a decorrere dal 30 giugno 2023 e si applicano ai procedimenti instaurati successivamente a tale data.
+Ai procedimenti pendenti alla data del 30 giugno 2023 si applicano le disposizioni anteriormente vigenti". </p>
+                                <p>-----------</p>
+                                <p>AGGIORNAMENTO (173)</p>
+                                <p>
+ Il <ref eId="736" href="/akn/it/act/decretoLegislativo/stato/2022-10-10/149/!main">D.Lgs. 10 ottobre 2022, n. 149</ref>, come modificato dalla <ref eId="737" href="/akn/it/act/legge/stato/2022-12-29/197/!main">L. 29 dicembre 2022, n. 197</ref>, ha disposto (con l'art. 35, comma 1) che "Le disposizioni del presente decreto, salvo che non sia diversamente disposto, hanno effetto a decorrere dal 28 febbraio 2023 e si applicano ai procedimenti instaurati successivamente a tale data. Ai procedimenti pendenti alla data del 28 febbraio 2023 si applicano le disposizioni anteriormente vigenti". </p>
+                                <p>---------------</p>
+                                <p>AGGIORNAMENTO (178)</p>
+                                <p>
+ Il <ref eId="738" href="/akn/it/act/decretoLegislativo/stato/2024-10-31/164/!main">D.Lgs. 31 ottobre 2024, n. 164</ref> ha disposto (con l'art. 7, comma 1) che "Ove non diversamente previsto, le disposizioni del presente decreto si applicano ai procedimenti introdotti successivamente al 28 febbraio 2023". </p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="CODICE DI PROCEDURA CIVILE-art. 473 bis">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 473-bis 
+ 
+ <ins eId="ins_666">((Ambito di applicazione. Mutamento del rito))</ins>. <ins eId="ins_667">((178))</ins>. 
+ 
+ <ins eId="ins_668">((Le disposizioni del presente titolo si applicano ai procedimenti relativi allo stato delle persone, ai minorenni e alle famiglie attribuiti alla competenza del tribunale ordinario, del giudice tutelare e del tribunale per i minorenni nonche' alle domande di risarcimento del danno conseguente a violazione dei doveri familiari, salvo che la legge disponga diversamente. Sono in ogni caso esclusi i procedimenti di scioglimento della comunione legale, quelli volti alla dichiarazione di adottabilita', quelli di adozione di minori di eta' e quelli attribuiti alla competenza delle sezioni specializzate in materia di immigrazione, protezione internazionale e libera circolazione dei cittadini dell'Unione europea.))</ins>
+                                    <ins eId="ins_669">((178))</ins> 
+ 
+ Per quanto non disciplinato dal presente titolo, i procedimenti di cui al primo comma sono regolati dalle norme previste dai titoli I e III del libro secondo. 
+ 
+ <ins eId="ins_670">((Quando rileva che uno dei procedimenti previsti dal primo comma e' promosso in forme diverse da quelle previste dal presente titolo, il giudice ordina il mutamento del rito e fissa l'udienza di cui all'articolo 473-bis.21 assegnando alle parti termini perentori per l'eventuale integrazione degli atti.))</ins>
+                                    <ins eId="ins_671">((178))</ins>. 
+ 
+ <ins eId="ins_672">((Quando rileva che una causa promossa nelle forme stabilite dal presente titolo riguarda un procedimento diverso da quelli previsti dal primo comma, il giudice, se la causa stessa rientra nella sua competenza, ordina il mutamento del rito dando le disposizioni per l'ulteriore corso del processo, altrimenti dichiara la propria incompetenza e fissa un termine perentorio per la riassunzione della causa con il rito per essa previsto.))</ins>
+                                    <ins eId="ins_673">((178))</ins>. 
+ 
+ <ins eId="ins_674">((I provvedimenti di cui al terzo e al quarto comma sono pronunciati non oltre la prima udienza. Gli effetti sostanziali e processuali della domanda si producono secondo le forme del rito seguito prima del mutamento e restano ferme le decadenze e le preclusioni maturate secondo le norme del rito seguito prima del mutamento.))</ins>
+                                    <ins eId="ins_675">((178))</ins>. 
+ (171) (173) 
+</p>
+                            </content>
+                        </paragraph>
+                        <paragraph>
+                            <content>
+                                <p>---------------</p>
+                                <p>AGGIORNAMENTO (171)</p>
+                                <p>
+ Il <ref eId="1605" href="/akn/it/act/decretoLegislativo/stato/2022-10-10/149/!main">D.Lgs. 10 ottobre 2022, n. 149</ref> ha disposto (con l'art. 35, comma 1) che "Le disposizioni del presente decreto, salvo che non sia diversamente disposto, hanno effetto a decorrere dal 30 giugno 2023 e si applicano ai procedimenti instaurati successivamente a tale data.
+Ai procedimenti pendenti alla data del 30 giugno 2023 si applicano le disposizioni anteriormente vigenti". </p>
+                                <p>-----------</p>
+                                <p>AGGIORNAMENTO (173)</p>
+                                <p>
+ Il <ref eId="1606" href="/akn/it/act/decretoLegislativo/stato/2022-10-10/149/!main">D.Lgs. 10 ottobre 2022, n. 149</ref>, come modificato dalla <ref eId="1607" href="/akn/it/act/legge/stato/2022-12-29/197/!main">L. 29 dicembre 2022, n. 197</ref>, ha disposto (con l'art. 35, comma 1) che "Le disposizioni del presente decreto, salvo che non sia diversamente disposto, hanno effetto a decorrere dal 28 febbraio 2023 e si applicano ai procedimenti instaurati successivamente a tale data. Ai procedimenti pendenti alla data del 28 febbraio 2023 si applicano le disposizioni anteriormente vigenti". </p>
+                                <p>--------------</p>
+                                <p>AGGIORNAMENTO (178)</p>
+                                <p>
+ Il <ref eId="1608" href="/akn/it/act/decretoLegislativo/stato/2024-10-31/164/!main">D.Lgs. 31 ottobre 2024, n. 164</ref>, ha disposto (con l'art. 7, comma 1) che "Ove non diversamente previsto, le disposizioni del presente decreto si applicano ai procedimenti introdotti successivamente al 28 febbraio 2023". </p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="CODICE DI PROCEDURA CIVILE-art. 473 bis.1">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 473-bis.1 
+ 
+ (Composizione dell'organo giudicante). 
+ 
+ Salvo che la legge disponga diversamente, il tribunale giudica in composizione collegiale e la trattazione e l'istruzione possono essere delegate a uno dei componenti del collegio. 
+ 
+ Davanti al tribunale per i minorenni, nei procedimenti aventi ad oggetto la responsabilita' genitoriale possono essere delegati ai giudici onorari specifici adempimenti ad eccezione dell'ascolto del minore, dell'assunzione delle testimonianze e degli altri atti riservati al giudice. La prima udienza, l'udienza di rimessione della causa in decisione e le udienze all'esito delle quali sono assunti provvedimenti temporanei sono tenute davanti al collegio o al giudice relatore. 
+ 
+ (171) <ins eId="ins_676">((173))</ins>
+                                </p>
+                            </content>
+                        </paragraph>
+                        <paragraph>
+                            <content>
+                                <p>---------------</p>
+                                <p>AGGIORNAMENTO (171)</p>
+                                <p>
+ Il <ref eId="1609" href="/akn/it/act/decretoLegislativo/stato/2022-10-10/149/!main">D.Lgs. 10 ottobre 2022, n. 149</ref> ha disposto (con l'art. 35, comma 1) che "Le disposizioni del presente decreto, salvo che non sia diversamente disposto, hanno effetto a decorrere dal 30 giugno 2023 e si applicano ai procedimenti instaurati successivamente a tale data.
+Ai procedimenti pendenti alla data del 30 giugno 2023 si applicano le disposizioni anteriormente vigenti". </p>
+                                <p>-----------</p>
+                                <p>AGGIORNAMENTO (173)</p>
+                                <p>
+ Il <ref eId="1610" href="/akn/it/act/decretoLegislativo/stato/2022-10-10/149/!main">D.Lgs. 10 ottobre 2022, n. 149</ref>, come modificato dalla <ref eId="1611" href="/akn/it/act/legge/stato/2022-12-29/197/!main">L. 29 dicembre 2022, n. 197</ref>, ha disposto (con l'art. 35, comma 1) che "Le disposizioni del presente decreto, salvo che non sia diversamente disposto, hanno effetto a decorrere dal 28 febbraio 2023 e si applicano ai procedimenti instaurati successivamente a tale data. Ai procedimenti pendenti alla data del 28 febbraio 2023 si applicano le disposizioni anteriormente vigenti". </p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            </attachments>
+    </act>
+</akomaNtoso>
