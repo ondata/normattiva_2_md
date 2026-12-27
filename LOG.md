@@ -4,6 +4,14 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-27
 
+### Fix: articolo inesistente
+
+- Con `--art 999` o `~art999` la CLI scriveva un file con la sola intestazione e usciva con 0: ora errore su stderr, nessun file, exit 1. Un file di output già presente non viene toccato
+- Era previsto dalle specifiche: cambiate con la proposta OpenSpec `fail-on-missing-article`
+- Se l'articolo è in un allegato (es. codice civile, art. 2043) il messaggio lo dice: il filtro legge solo il corpo dell'atto. Anche prima il file usciva vuoto
+- API invariata: `convert_url` e `convert_xml` restituivano già `None`
+- Se la conversione da URL fallisce, l'XML temporaneo viene rimosso (resta con `--keep-xml`)
+
 ### Fix v2.1.18: articoli con estensione nell'URL
 
 - `~art16bis` produceva un file con la sola intestazione ed exit 0: si cercava `art_16bis`, ma l'eId di Normattiva è `art_16-bis`. Difetto precedente alla v2.1.16; `--art 16bis` funzionava

@@ -823,6 +823,10 @@ def main():
                 # sys.exit(0) removed to allow --provvedimenti to execute
             else:
                 print("❌ Errore durante la conversione", file=sys.stderr)
+                if args.keep_xml:
+                    print(f"File XML mantenuto: {xml_temp_path}", file=sys.stderr)
+                else:
+                    os.remove(xml_temp_path)
                 sys.exit(1)
 
     else:
