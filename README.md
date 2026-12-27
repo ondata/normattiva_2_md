@@ -246,12 +246,15 @@ normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legi
 # Conversione articolo specifico (solo art. 3)
 normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto-legge:2018-07-12;87~art3" art3.md
 
-# Conversione articolo con estensione (art. 16-bis)
-normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53~art16bis" art16bis.md
+# Conversione articolo con estensione (art. 14-bis)
+normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241~art14bis" art14bis.md
+
+# Articolo di un codice: :2 indica l'allegato con il codice civile
+normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2043" art2043.md
 
 # Forza conversione completa anche con URL articolo-specifico
 normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto-legge:2018-07-12;87~art3" --completo legge_completa.md
-normattiva2md -c "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53~art16bis" legge_completa.md
+normattiva2md -c "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241~art14bis" legge_completa.md
 
 # Conservare l'XML scaricato
 normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53" legge.md --keep-xml
@@ -286,7 +289,7 @@ normattiva2md --art 4 input.xml output.md
 normattiva2md --art 3bis input.xml articolo.md
 
 # Filtrare articolo da URL (più semplice che costruire URL con ~artN)
-normattiva2md --art 16bis "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53" art16bis.md
+normattiva2md --art 14bis "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241" art14bis.md
 
 # Il flag --art ha priorità su ~artN nell'URL
 normattiva2md --art 3 "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-03-07;82~art5" art3.md
@@ -305,6 +308,7 @@ normattiva2md --art 3 input.xml > articolo.md
 - Se l'articolo non esiste nell'atto: errore su stderr, nessun file scritto ed exit code 1. Vale anche per `~artN` nell'URL
 - Nei codici gli articoli sono pubblicati come allegati: il numero dell'allegato va nell'URN, come su Normattiva. Per il codice civile `;262:2~art2043` è l'art. 2043 del codice, `;262:1~art1` l'art. 1 delle Disposizioni sulla legge in generale, `;262~art1` l'art. 1 del regio decreto
 - Senza il numero dell'allegato vale prima il corpo dell'atto (con un avviso se l'articolo esiste anche negli allegati), poi l'unico allegato che contiene l'articolo. Se sono più di uno: errore con l'elenco delle alternative
+- Con `--with-references` si limita all'articolo solo `main.md`: le leggi citate sono quelle dell'atto intero e vengono convertite complete
 - `--art` ha priorità su `--completo` e `~artN` nell'URL
 
 ### Metodo 3: Esportazione provvedimenti attuativi
@@ -347,7 +351,9 @@ Negli altri casi il comando elenca i candidati su stderr, esce con codice 1 e no
 # Usa --auto-select per evitare i prompt interattivi: converte solo se la scelta è confermata.
 normattiva2md -s "legge stanca accessibilità" output.md
 normattiva2md -s "codice amministrazione digitale" --auto-select > cad.md
-normattiva2md --search "decreto dignità" --exa-api-key "your-key" > decreto.md
+normattiva2md -s "legge 241/1990" --auto-select > legge_241.md  # con gli estremi: senza chiave Exa
+normattiva2md -s "art. 14-bis legge 241/1990" --auto-select > art14bis.md
+normattiva2md --search "decreto dignità" --auto-select --exa-api-key "your-key" > decreto.md
 
 # Output su stdout
 normattiva2md -s "codice della strada"
@@ -420,9 +426,9 @@ normattiva2md decreto_82_2005.xml codice_amministrazione_digitale.md
 # Con percorsi assoluti
 normattiva2md /percorso/documento.xml /percorso/output.md
 
-# Ricerca in linguaggio naturale (richiede Exa AI API - usa SEMPRE -s)
+# Ricerca in linguaggio naturale (usa SEMPRE -s)
 normattiva2md -s "legge stanca accessibilità" legge_stanca.md
-normattiva2md -s "decreto dignità" > decreto.md
+normattiva2md -s "legge 241/1990" --auto-select > legge_241.md
 
 # Visualizzare l'aiuto
 normattiva2md --help

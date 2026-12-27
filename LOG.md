@@ -9,7 +9,9 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 - Codice civile, penale, di procedura civile e altri: gli articoli sono allegati, che il filtro non leggeva. `;262:2~art1` dava l'art. 1 del regio decreto invece di quello del codice, `;262:2~art2043` nessun articolo
 - `:N` dell'URN è l'N-esimo gruppo di allegati nell'ordine dell'XML, contando anche quelli senza articoli (es. "Indice generale"): verificato su Normattiva per codice civile, penale, procedura civile e processo amministrativo
 - Senza `:N`: prima il corpo dell'atto, come Normattiva, con avviso se l'articolo è anche negli allegati; poi l'unico allegato che lo contiene; se sono più di uno, errore con le alternative
+- `--with-references` ignorava `--art` e `~artN` e convertiva l'atto intero: ora `main.md` contiene solo l'articolo richiesto
 - Vale anche per l'API (`convert_url`, `convert_xml` con `article`)
+- `--help`, README e `docs/URL_NORMATTIVA.md` aggiornati con allegati, ricerca per estremi e codici di uscita; tolto l'esempio `53~art16bis`, articolo che non esiste. Smoke test di rilascio: cinque controlli in più
 - Articoli con sotto-numero (`473bis.1`, `518.1`, `314/2`): `~art473bis.1` veniva letto come 473-bis, e nella conversione intera il titolo era "Art. 473-bis."
 
 ### Fix: articolo inesistente

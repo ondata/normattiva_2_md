@@ -3,11 +3,14 @@ import shutil
 import sys
 import time
 import tempfile
+import xml.etree.ElementTree as ET
 from .act_identity import verify_downloaded_act
 from .akoma_utils import extract_cited_laws
+from .constants import AKN_NAMESPACE
 from .exceptions import ActMismatchError
 from .markdown_converter import convert_akomantoso_to_markdown_improved
 from .normattiva_api import extract_params_from_normattiva_url, download_akoma_ntoso
+from .xml_parser import select_article
 
 
 def build_cross_references_mapping_from_urls(url_to_file_mapping):
@@ -49,7 +52,13 @@ def create_index_file(folder_path, main_params, cited_urls, successful, failed):
 
 
 def convert_with_references(
-    url, output_dir=None, quiet=False, keep_xml=False, force_complete=False
+    url,
+    output_dir=None,
+    quiet=False,
+    keep_xml=False,
+    force_complete=False,
+    article_ref=None,
+    annex=None,
 ):
     """
     Scarica e converte una legge con tutte le sue riferimenti, creando una struttura di cartelle.
@@ -59,6 +68,9 @@ def convert_with_references(
         quiet: se True, modalità silenziosa
         keep_xml: se True, mantiene i file XML temporanei
         force_complete: se True, forza download legge completa anche con URL articolo-specifico
+        article_ref: eId dell'articolo a cui limitare la legge principale (es. "art_3");
+            le leggi citate restano complete
+        annex: numero dell'allegato in cui cercare l'articolo
 
     Returns:
         bool: True se il processo è completato con successo
@@ -95,6 +107,19 @@ def convert_with_references(
             print(f"❌ {e}", file=sys.stderr)
             os.remove(xml_download_path)
             return False
+
+        # Anche l'articolo richiesto si controlla prima di creare la cartella
+        article_root = None
+        if article_ref:
+            article_root, message = select_article(
+                ET.parse(xml_download_path).getroot(), article_ref, AKN_NAMESPACE, annex
+            )
+            if article_root is None:
+                print(f"❌ {message}", file=sys.stderr)
+                os.remove(xml_download_path)
+                return False
+            if message:
+                print(f"⚠️  {message}", file=sys.stderr)
 
         # Crea nome cartella basato sui parametri della legge o usa directory specificata
         if output_dir:
@@ -134,10 +159,18 @@ def convert_with_references(
             "url_xml": f"https://www.normattiva.it/do/atto/caricaAKN?dataGU={params['dataGU']}&codiceRedaz={params['codiceRedaz']}&dataVigenza={params['dataVigenza']}",
         }
 
+        main_xml_path = xml_temp_path
+        if article_root is not None:
+            metadata["article"] = article_ref
+            main_xml_path = os.path.join(
+                folder_path, f"temp_{params['codiceRedaz']}_articolo.xml"
+            )
+            ET.ElementTree(article_root).write(main_xml_path, encoding="utf-8")
+
         # Per ora, convertiamo la legge principale senza cross-references
         # Li aggiungeremo dopo aver scaricato tutte le leggi
         if not convert_akomantoso_to_markdown_improved(
-            xml_temp_path,
+            main_xml_path,
             main_md_path,
             metadata=metadata,
         ):
@@ -255,7 +288,7 @@ def convert_with_references(
                     file=sys.stderr,
                 )
             if not convert_akomantoso_to_markdown_improved(
-                xml_temp_path,
+                main_xml_path,
                 main_md_path,
                 metadata=metadata,
                 cross_references=cross_references,
@@ -269,6 +302,9 @@ def convert_with_references(
         create_index_file(
             folder_path, params, cited_urls, successful_downloads, failed_downloads
         )
+
+        if main_xml_path != xml_temp_path:
+            os.remove(main_xml_path)
 
         # Rimuovi XML principale se non richiesto
         if not keep_xml:

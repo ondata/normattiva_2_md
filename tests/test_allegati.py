@@ -6,9 +6,10 @@ Normattiva il 2026-12-27.
 
 import os
 import unittest
+from unittest import mock
 
 import test_identita_atto as base
-from normattiva2md import convert_url, convert_xml
+from normattiva2md import convert_url, convert_xml, multi_document
 from normattiva2md.akoma_utils import parse_annex_reference, parse_article_reference
 from normattiva2md.xml_parser import construct_article_eid
 
@@ -82,6 +83,51 @@ class TestCliAllegati(base.CliTestCase):
                 self.assertIn("non trovato nell'allegato", stderr)
                 if alternativa:
                     self.assertIn(alternativa, stderr)
+
+    def test_with_references(self):
+        """Solo il documento principale si limita all'articolo richiesto"""
+        cited = {base.BASE + base.DM_55}
+        for suffix, options, atteso in (
+            (":2~art2043", [], "fatto illecito"),
+            (":2", ["--art", "1"], "Capacita' giuridica"),
+            (":2~art2043", ["--completo"], None),
+            (":2~art9999", [], ""),
+        ):
+            folder = os.path.join(self.dir, f"raccolta{len(os.listdir(self.dir))}")
+            with self.subTest(suffix, options=options), mock.patch.object(
+                multi_document, "extract_cited_laws", return_value=cited
+            ), mock.patch.object(multi_document.time, "sleep"), mock.patch.object(
+                multi_document, "verify_downloaded_act", return_value=[]
+            ):
+                code, _, stderr = self.run_cli(
+                    CIVILE + suffix,
+                    "codice_civile",
+                    "--with-references",
+                    *options,
+                    "-o",
+                    folder,
+                )
+                if atteso == "":
+                    self.assertEqual(code, 1)
+                    self.assertIn("Articolo 9999 non trovato", stderr)
+                    self.assertFalse(os.path.exists(folder))
+                    continue
+                self.assertEqual(code, 0, stderr)
+                self.assertEqual(
+                    sorted(os.listdir(folder)), ["index.md", "main.md", "refs"]
+                )
+                with open(os.path.join(folder, "main.md"), encoding="utf-8") as f:
+                    main = f.read()
+                if atteso:
+                    self.assertIn(atteso, main)
+                    self.assertNotIn("ARTICOLO ABROGATO", main)  # art. 155-bis
+                else:
+                    self.assertGreater(main.count("### Art. "), 1)
+                (cited_md,) = os.listdir(os.path.join(folder, "refs"))
+                with open(
+                    os.path.join(folder, "refs", cited_md), encoding="utf-8"
+                ) as f:
+                    self.assertGreater(f.read().count("### Art. "), 1)
 
     def test_file_locale(self):
         xml = os.path.join(base.FIXTURES, "codice_civile.xml")

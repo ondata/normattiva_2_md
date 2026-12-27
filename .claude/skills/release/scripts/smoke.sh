@@ -56,6 +56,24 @@ grep -q '^dataVigenza: 20100101' vig.md 2>/dev/null; check "vigenza storica !vig
 rows="$(wc -l < 2024_207_provvedimenti.csv 2>/dev/null || echo 0)"
 [ "$rows" -gt 1 ]; check "--provvedimenti L. 207/2024" $? "righe CSV $rows"
 
+# Atto diverso da quello richiesto, articolo inesistente: exit 1 e nessun file
+"$BIN" "https://www.normattiva.it/uri-res/N2Ls?urn:nir:ministero.cultura:decreto:2024-03-21;108" -o altro.md >/dev/null 2>&1
+e=$?; [ "$e" -eq 1 ] && [ ! -e altro.md ]; check "atto diverso da quello richiesto" $? "exit $e"
+
+"$BIN" "$URN:legge:2022;53~art999" -o no.md >/dev/null 2>&1
+e=$?; [ "$e" -eq 1 ] && [ ! -e no.md ]; check "articolo inesistente" $? "exit $e"
+
+# Articolo con estensione nell'URL e articolo di un codice (allegato :2)
+"$BIN" "$URN:legge:1990-08-07;241~art14bis" -o bis.md >/dev/null 2>&1
+grep -q '^## Art. 14-bis' bis.md 2>/dev/null; check "URL ~art14bis L. 241/1990" $? "articolo assente"
+
+"$BIN" "$URN:regio.decreto:1942-03-16;262:2~art1" -o cc.md >/dev/null 2>&1
+grep -q "Capacita' giuridica" cc.md 2>/dev/null; check "codice civile :2~art1" $? "non è l'art. 1 del codice"
+
+# Ricerca per estremi: senza chiave Exa
+env -u EXA_API_KEY "$BIN" -s "legge 241/1990" --auto-select -o estremi.md </dev/null >/dev/null 2>&1
+[ "$(redaz estremi.md)" = "090G0294" ]; check "--search per estremi, senza chiave" $? "codiceRedaz '$(redaz estremi.md)'"
+
 # Ricerca (Exa)
 if [ -z "${EXA_API_KEY:-}" ]; then
   echo "SKIP  ricerca --search: EXA_API_KEY assente"; skip=$((skip+2))
