@@ -287,16 +287,25 @@ def convert_akomantoso_to_markdown_improved(
         if article_ref:
             filtered_root = filter_xml_to_article(root, article_ref, AKN_NAMESPACE)
             if filtered_root is None:
-                # Article not found - continue with empty body but include metadata
-                print(
-                    f"⚠️  Warning: Article '{article_ref}' not found in document",
-                    file=sys.stderr,
-                )
-                # Create empty root to generate metadata-only output
-                filtered_root = ET.Element(root.tag, root.attrib)
-                # Copy meta elements for metadata extraction
-                for meta_elem in root.findall('.//akn:meta', AKN_NAMESPACE):
-                    filtered_root.append(meta_elem)
+                article = article_ref[len("art_") :]
+                # Nei codici gli articoli sono allegati: "CODICE CIVILE-art. 155 bis"
+                suffix = f"art. {article.replace('-', ' ')}"
+                if any(
+                    doc.get("name", "").endswith(suffix)
+                    for doc in root.iterfind(".//akn:attachment/akn:doc", AKN_NAMESPACE)
+                ):
+                    print(
+                        f"❌ L'articolo {article} è in un allegato: il filtro per "
+                        "articolo legge solo il corpo dell'atto. "
+                        "Converti l'atto intero",
+                        file=sys.stderr,
+                    )
+                else:
+                    print(
+                        f"❌ Articolo {article} non trovato nell'atto",
+                        file=sys.stderr,
+                    )
+                return False
             root = filtered_root
 
         # Extract metadata from XML if not provided (for local files)

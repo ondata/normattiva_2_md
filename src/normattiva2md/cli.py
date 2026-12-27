@@ -229,6 +229,26 @@ from .provvedimenti_api import (
 from .validation import MarkdownValidator, StructureComparer
 
 
+def discard_temp_xml(xml_path, keep_xml):
+    """
+    Rimuove l'XML temporaneo dopo un errore, senza nascondere l'errore.
+
+    Args:
+        xml_path: file XML temporaneo
+        keep_xml: se True il file resta e ne viene mostrato il percorso
+    """
+    if keep_xml:
+        print(f"File XML mantenuto: {xml_path}", file=sys.stderr)
+        return
+    try:
+        os.remove(xml_path)
+    except OSError as e:
+        print(
+            f"Attenzione: impossibile rimuovere file temporaneo: {e}",
+            file=sys.stderr,
+        )
+
+
 def perform_validation(xml_path, md_path, quiet=False):
     """
     Esegue la validazione strutturale e il confronto tra XML e Markdown.
@@ -754,10 +774,7 @@ def main():
                     print(f"⚠️  {warning}", file=sys.stderr)
             except ActMismatchError as e:
                 print(f"❌ {e}", file=sys.stderr)
-                if args.keep_xml:
-                    print(f"File XML mantenuto: {xml_temp_path}", file=sys.stderr)
-                else:
-                    os.remove(xml_temp_path)
+                discard_temp_xml(xml_temp_path, args.keep_xml)
                 sys.exit(1)
 
             # Converti a Markdown
@@ -823,6 +840,7 @@ def main():
                 # sys.exit(0) removed to allow --provvedimenti to execute
             else:
                 print("❌ Errore durante la conversione", file=sys.stderr)
+                discard_temp_xml(xml_temp_path, args.keep_xml)
                 sys.exit(1)
 
     else:

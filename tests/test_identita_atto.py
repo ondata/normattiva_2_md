@@ -83,8 +83,11 @@ class TestCli(unittest.TestCase):
         self.output = os.path.join(self.dir, "out.md")
 
     def run_cli(self, urn, atto, *options):
+        return self.run_argv(BASE + urn, *options, atto=atto)
+
+    def run_argv(self, *args, atto="cad"):
         stdout, stderr, code = io.StringIO(), io.StringIO(), 0
-        argv = ["normattiva2md", BASE + urn, *options]
+        argv = ["normattiva2md", *args]
         with serve(atto), mock.patch("sys.argv", argv), redirect_stdout(
             stdout
         ), redirect_stderr(stderr):
@@ -165,6 +168,80 @@ class TestCli(unittest.TestCase):
                 self.assertEqual(code, 0, stderr)
                 self.assertIn("# Art. ", stdout)
                 self.assertNotIn("Richiesto", stderr)
+
+    def test_articolo_inesistente_non_viene_scritto(self):
+        xml = os.path.join(FIXTURES, "cad.xml")
+        with tempfile.TemporaryDirectory(dir=self.dir) as tmp, mock.patch.object(
+            tempfile, "tempdir", tmp
+        ):
+            for urn, options in (
+                (CAD + "~art999", []),
+                (CAD, ["--art", "999"]),
+                (None, ["--art", "999"]),
+            ):
+                with self.subTest(urn=urn, options=options):
+                    argv = [xml, *options] if urn is None else [BASE + urn, *options]
+                    code, stdout, stderr = self.run_argv(*argv, "-o", self.output)
+                    self.assertEqual(code, 1)
+                    self.assertFalse(os.path.exists(self.output))
+                    self.assertIn("Articolo 999 non trovato", stderr)
+                    # Né file temporanei lasciati, né sorgente locale cancellato
+                    self.assertEqual(os.listdir(tmp), [])
+                    self.assertTrue(os.path.exists(xml))
+
+    def test_xml_temporaneo_non_rimovibile(self):
+        """L'errore vero resta visibile anche se la pulizia fallisce"""
+        for urn, atto, errore in (
+            (CAD + "~art999", "cad", "Articolo 999 non trovato"),
+            (DM_108, "dlgs_108_2024", "decreto.legislativo:2024-08-05;108"),
+        ):
+            with self.subTest(urn), mock.patch(
+                "normattiva2md.cli.os.remove", side_effect=PermissionError("negato")
+            ):
+                code, _, stderr = self.run_cli(urn, atto, "-o", self.output)
+                self.assertEqual(code, 1)
+                self.assertIn(errore, stderr)
+                self.assertIn("impossibile rimuovere file temporaneo", stderr)
+
+    def test_articolo_in_un_allegato(self):
+        """Nei codici gli articoli sono allegati, che il filtro non legge"""
+        path = os.path.join(self.dir, "codice.xml")
+        with open(path, "w", encoding="utf-8") as f:
+            f.write(
+                '<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0">'
+                '<act><body><article eId="art_1"/></body><attachments>'
+                '<attachment><doc name="CODICE CIVILE-art. 2043"/></attachment>'
+                '<attachment><doc name="CODICE CIVILE-art. 155 bis"/></attachment>'
+                "</attachments></act></akomaNtoso>"
+            )
+        for article, in_attachment in (
+            ("2043", True),
+            ("155bis", True),
+            ("43", False),
+            ("155", False),
+        ):
+            with self.subTest(article):
+                code, _, stderr = self.run_argv(
+                    path, "--art", article, "-o", self.output
+                )
+                self.assertEqual(code, 1)
+                self.assertFalse(os.path.exists(self.output))
+                self.assertEqual("è in un allegato" in stderr, in_attachment)
+                self.assertEqual("non trovato" in stderr, not in_attachment)
+
+    def test_articolo_inesistente_su_stdout_e_quiet(self):
+        code, stdout, stderr = self.run_cli(CAD + "~art999bis", "cad", "-q")
+        self.assertEqual(code, 1)
+        self.assertEqual(stdout, "")
+        self.assertIn("Articolo 999-bis non trovato", stderr)
+
+    def test_articolo_inesistente_non_tocca_un_file_esistente(self):
+        with open(self.output, "w", encoding="utf-8") as f:
+            f.write("prima")
+        code, _, _ = self.run_cli(CAD + "~art999", "cad", "-o", self.output)
+        self.assertEqual(code, 1)
+        with open(self.output, encoding="utf-8") as f:
+            self.assertEqual(f.read(), "prima")
 
 
 class TestApi(unittest.TestCase):
