@@ -1,0 +1,612 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:ns2="http://data.europa.eu/eli/ontology#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <act name="monovigente">
+        <meta>
+            <identification source="">
+                <FRBRWork>
+                    <FRBRthis value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55/!main" />
+                    <FRBRuri value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55" />
+                    <FRBRalias name="urn:nir" value="urn:nir:ministero.economia.e.finanze:decreto:2013-04-03;55" />
+                    <FRBRalias name="eli" value="eli/id/2013/05/22/13G00097/CONSOLIDATED/20201106" />
+                    <FRBRdate date="2013-04-03" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <FRBRcountry value="it" />
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55/ita@2020-11-06/!main" />
+                    <FRBRuri value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55/ita@2020-11-06" />
+                    <FRBRdate date="2020-11-06" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <FRBRlanguage language="ita" />
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55/ita@2020-11-06/!main.xml" />
+                    <FRBRuri value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55/ita@2020-11-06.xml" />
+                    <FRBRdate date="2013-04-03" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    </FRBRManifestation>
+            </identification>
+            <publication date="2013-05-22" name="" number="118" showAs="" />
+            <proprietary source="">
+                <rdf:RDF>
+                    <rdf:Description rdf:about="na:id/2013/05/22/13G00097/CONSOLIDATED/20201106">
+                        <rdf:type rdf:resource="eli:LegalResource" />
+                        <ns2:title xml:lang="it">Regolamento in materia di emissione, trasmissione e ricevimento della fattura elettronica da applicarsi alle amministrazioni pubbliche ai sensi dell'articolo 1, commi da 209 a 213, della legge 24 dicembre 2007, n. 244. (13G00097)  </ns2:title>
+                        <ns2:uri_schema>http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}</ns2:uri_schema>
+                        <ns2:id_local>13G00097</ns2:id_local>
+                        <ns2:type_document rdf:resource="gu:tables/resource-type#DECRETO" />
+                        <ns2:date_document rdf:datatype="xsd:date">2013-04-03</ns2:date_document>
+                        <ns2:version rdf:resource="gu:tables/versions#ORIGINAL" />
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2013/05/22/13G00097/CONSOLIDATED/20201106/ita">
+                        <rdf:type rdf:resource="eli:LegalExpression" />
+                        <ns2:realizes rdf:resource="na:id/2013/05/22/13G00097/CONSOLIDATED/20201106" />
+                        <ns2:is_embodied_by rdf:resource="na:id/2013/05/22/13G00097/CONSOLIDATED/20201106/ita/akn" />
+                        <ns2:language rdf:resource="http://publications.europa.eu/resource/authority/language/ITA" />
+                        <ns2:publisher_agent rdf:resource="http://www.ipzs.it" />
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2013/05/22/13G00097/CONSOLIDATED/20201106/ita/akn">
+                        <rdf:type rdf:resource="eli:format" />
+                        <ns2:format rdf:resource="http://www.iana.org/assignments/media-types/xml" />
+                    </rdf:Description>
+                </rdf:RDF>
+            </proprietary>
+        </meta>
+        <preface>
+            <p>
+                <docType>DECRETO</docType>
+                <docDate date="2013-04-03">03 aprile 2013</docDate>
+                <docNumber>55</docNumber>
+                <docTitle>Regolamento in materia di emissione, trasmissione e ricevimento della fattura elettronica da applicarsi alle amministrazioni pubbliche ai sensi dell'articolo 1, commi da 209 a 213, della legge 24 dicembre 2007, n. 244. (13G00097) 
+</docTitle>
+            </p>
+            <p>
+                <authorialNote eId="atn1" placement="bottom">
+                    <p>Entrata in vigore del provvedimento: 06/06/2013</p>
+                </authorialNote>
+            </p>
+        </preface>
+        <preamble>
+            <formula name="formulaInizialePreambolo">
+                <p>IL MINISTRO DELL'ECONOMIA</p>
+            </formula>
+            <p>E DELLE FINANZE</p>
+            <p>di concerto con</p>
+            <p>IL MINISTRO</p>
+            <p>PER LA PUBBLICA AMMINISTRAZIONE</p>
+            <p>E LA SEMPLIFICAZIONE</p>
+            <citations eId="cits_1">
+                <citation eId="cits_1__cit_1">
+                    <p>Visto il Titolo V della Costituzione;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_2">
+                <citation eId="cits_2__cit_1">
+                    <p>Visto l'<ref eId="ref_1" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1972-10-26/633/!main#art_21">articolo 21 del decreto del Presidente della Repubblica 26 ottobre 1972, n. 633</ref>, e successive modifiche e integrazioni, concernente gli obblighi dei contribuenti in relazione alla fatturazione;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_3">
+                <citation eId="cits_3__cit_1">
+                    <p>Visto l'<ref eId="ref_2" href="/akn/it/act/legge/stato/2004-12-30/311/!main#art_1-com5">articolo 1, comma 5, della legge 30 dicembre 2004, n. 311</ref>, e successive modificazioni, nella parte in cui demanda all'Istituto nazionale di statistica il compito di pubblicare annualmente l'elenco delle amministrazioni pubbliche;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_4">
+                <citation eId="cits_4__cit_1">
+                    <p>Visto il <ref eId="ref_3" href="/akn/it/act/decretoLegislativo/stato/2004-02-20/52/!main">decreto legislativo 20 febbraio 2004, n. 52</ref>, e successive modificazioni, concernente l'attuazione della <ref eId="ref_4" href="/akn/it/act/direttivaUe/eu/2001/115/!main">direttiva 2001/115/CE</ref> che semplifica ed armonizza le modalita' di fatturazione in materia di IVA;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_5">
+                <citation eId="cits_5__cit_1">
+                    <p>Vista la <ref eId="ref_5" href="/akn/it/act/legge/stato/2008-02-25/34/!main">legge 25 febbraio 2008, n. 34</ref>, recante delega al governo per l'attuazione della <ref eId="ref_6" href="/akn/it/act/direttivaUe/eu/2006/112/!main">direttiva 2006/112/CE</ref> relativa al sistema comune d'imposta sul valore aggiunto;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_6">
+                <citation eId="cits_6__cit_1">
+                    <p>Vista la <ref eId="ref_7" href="/akn/it/act/legge/stato/2009-05-05/42/!main">legge 5 maggio 2009, n. 42</ref>, recante la delega al Governo in materia di federalismo fiscale, in attuazione dell'<ref eId="ref_8" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_119">articolo 119 della Costituzione</ref>;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_7">
+                <citation eId="cits_7__cit_1">
+                    <p>Vista la <ref eId="ref_9" href="/akn/it/act/legge/stato/2009-12-31/196/!main">legge 31 dicembre 2009, n. 196</ref>, con particolare riferimento all'articolo 1 recante principi fondamentali di coordinamento e di armonizzazione dei sistemi contabili per gli obiettivi di finanza pubblica;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_8">
+                <citation eId="cits_8__cit_1">
+                    <p>Visti i <ref eId="ref_10" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_1-com209">commi da 209</ref> <ref eId="ref_11" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_1-com214">a 214 dell'articolo 1 della legge 24 dicembre 2007, n. 244</ref>, e successive modificazioni, volti a semplificare il procedimento di fatturazione nei rapporti con le amministrazioni pubbliche, introducendo l'obbligo di emissione, trasmissione, conservazione e archiviazione delle fatture in forma elettronica, nonche' l'elaborazione dei relativi dati ai fini del monitoraggio della finanza pubblica;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_9">
+                <citation eId="cits_9__cit_1">
+                    <p>Viste le modifiche apportate al comma 209 ed al comma 214 dell'articolo 1 della citata <ref eId="ref_12" href="/akn/it/act/legge/stato/2007-12-24/244/!main">legge n. 244 del 24 dicembre 2007</ref> a seguito di quanto disposto dall'<ref eId="ref_13" href="/akn/it/act/decretoLegge/stato/2011-12-06/201/!main#art_10-com13duodecies">articolo 10 comma 13-duodecies del decreto-legge n. 201 del 6 dicembre 2011</ref> convertito dalla legge 214 del 22 dicembre 2011;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_10">
+                <citation eId="cits_10__cit_1">
+                    <p>Visto l'<ref eId="ref_14" href="/akn/it/act/decretoLegislativo/stato/2001-03-30/165/!main#art_1-com2">articolo 1, comma 2, del decreto legislativo 30 marzo 2001, n. 165</ref>, e successive modificazioni;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_11">
+                <citation eId="cits_11__cit_1">
+                    <p>Visto il <ref eId="ref_15" href="/akn/it/act/decretoLegislativo/stato/2005-03-07/82/!main">decreto legislativo 7 marzo 2005, n. 82</ref>, e successive modificazioni, recante il <ref eId="ref_16" href="/akn/it/act/decretoLegislativo/stato/2005-03-07/82/!main">codice dell'amministrazione digitale</ref>;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_12">
+                <citation eId="cits_12__cit_1">
+                    <p>Visto il decreto del Ministro dell'economia e delle finanze 7 marzo 2008, pubblicato nella Gazzetta Ufficiale della Repubblica italiana 3 maggio 2008, n. 103, recante la individuazione del gestore del sistema di interscambio della fatturazione elettronica nonche' delle relative attribuzioni e competenze;</p>
+                </citation>
+            </citations>
+            <p>Ritenuta la necessita' di attuare le disposizioni di cui all'<ref eId="ref_17" href="/akn/it/act/legge/stato/2007/244/!main#art_1-com209">articolo 1, commi da 209</ref> <ref eId="ref_18" href="/akn/it/act/legge/stato/2007/244/!main#art_1-com214">a 214, della legge n. 244 del 2007</ref>, e successive modificazioni, in coerenza con il quadro giuridico stabilito con la <ref eId="ref_19" href="/akn/it/act/legge/stato/2009/42/!main">legge n. 42 del 2009</ref>;</p>
+            <recitals eId="recs_1">
+                <recital eId="recs_1__rec_1">
+                    <p>Ritenuto altresi' che le predette disposizioni della <ref eId="ref_20" href="/akn/it/act/legge/stato/2007/244/!main">legge n. 244 del 2007</ref> sono essenziali per l'attuazione dei principi costituzionali in materia di armonizzazione dei bilanci pubblici e di coordinamento della finanza pubblica e del sistema tributario stabiliti dall'<ref eId="ref_21" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_117">articolo 117 della Costituzione</ref>;</p>
+                </recital>
+            </recitals>
+            <recitals eId="recs_2">
+                <recital eId="recs_2__rec_1">
+                    <p>Ritenuto di dover assicurare la compatibilita' delle disposizioni di cui al presente regolamento con le determinazioni assunte dall'Unione Europea in materia di fatturazione elettronica;</p>
+                </recital>
+            </recitals>
+            <p>Acquisito il concerto del Ministro per la pubblica amministrazione e la semplificazione;</p>
+            <citations eId="cits_13">
+                <citation eId="cits_13__cit_1">
+                    <p>Visto l'<ref eId="ref_22" href="/akn/it/act/legge/stato/1988-08-23/400/!main#art_17-com3">articolo 17, comma 3, della legge 23 agosto 1988, n. 400</ref>, e successive modificazioni, recante la disciplina dell'attivita' di Governo;</p>
+                </citation>
+            </citations>
+            <p>Sentita la Conferenza unificata, ai sensi dell'<ref eId="ref_23" href="/akn/it/act/decretoLegislativo/stato/1997-08-28/281/!main#art_9-com3">articolo 9, comma 3, del decreto legislativo 28 agosto 1997, n. 281</ref>, la quale ha espresso parere favorevole;</p>
+            <p>Udito il parere del Consiglio di Stato espresso dalla sezione consultiva per gli atti normativi nell'adunanza del 30 agosto 2012;</p>
+            <citations eId="cits_14">
+                <citation eId="cits_14__cit_1">
+                    <p>Vista la comunicazione al Presidente del Consiglio dei Ministri effettuata a norma dell'<ref eId="ref_24" href="/akn/it/act/legge/stato/1988-08-23/400/!main#art_17-com3">articolo 17, comma 3, della legge 23 agosto 1988, n. 400</ref>, con nota 3/2079/UCL del 28 febbraio 2013;</p>
+                </citation>
+            </citations>
+            <formula name="formulaFinalePreambolo">
+                <p>Adotta il seguente regolamento:</p>
+            </formula>
+        </preamble>
+        <body>
+            <article eId="art_1">
+                <num>Art. 1.</num>
+                <heading> Oggetto e ambito di applicazione</heading>
+                <paragraph eId="art_1__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Il presente regolamento reca disposizioni in materia di emissione, trasmissione e ricevimento della fattura elettronica, attraverso il Sistema di interscambio, ai sensi dell'<ref eId="content__ref_25" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_1-com209">articolo 1, commi da 209</ref> <ref eId="content__ref_26" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_1-com214">a 214, della legge 24 dicembre 2007, n. 244</ref>, e successive modificazioni. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Le disposizioni del presente regolamento trovano applicazione nei riguardi delle amministrazioni di cui al <ref eId="content__ref_27" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_1-com209">comma 209 dell'articolo 1 della legge 24 dicembre 2007, n. 244</ref>, che ai soli fini del presente regolamento, singolarmente ovvero nel loro complesso, sono definite «amministrazioni». 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>Le disposizioni di cui al presente decreto non comportano nuovi o maggiori oneri a carico della finanza pubblica in quanto le amministrazioni si adeguano nell'ambito delle risorse umane, strumentali e finanziarie disponibili a legislazione vigente. 
+</p>
+                    </content>
+                </paragraph>
+                <section>
+                    <content>
+                        <p>
+                            <authorialNote eId="authorialNote_1" placement="bottom">
+                                <p> Avvertenza: 
+ Il testo delle note qui pubblicato e' stato redatto dall'amministrazione competente per materia, ai sensi dell'art. 10, comma 3, del testo unico delle disposizioni sulla promulgazione delle leggi, sull'emanazione dei decreti del Presidente della Repubblica e sulle pubblicazioni ufficiali della Repubblica italiana, approvato con <ref eId="content__ref_28" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1985-12-28/1092/!main">D.P.R. 28 dicembre 1985, n. 1092</ref>, al solo fine di facilitare la lettura delle disposizioni di legge alle quali e' operato il rinvio. Restano invariati il valore e l'efficacia degli atti legislativi qui trascritti. 
+ Note alle premesse. 
+ - Il Titolo V della Costituzione della Repubblica italiana reca: «Le regioni, le province, i comuni». 
+ - Si riporta il testo dell'art. 21, comma 1, del decreto del Presidente della Repubblica 26 ottobre 1972, n. 633, pubblicato nella Gazzetta Ufficiale n. 292 del 11 novembre 1972: 
+ «Art. 21 (Fatturazione delle operazioni). - 1. Per ciascuna operazione imponibile il soggetto che effettua la cessione del bene o la prestazione del servizio emette fattura, anche sotto forma di nota, conto, parcella e simili, o, ferma restando la sua responsabilita', assicura che la stessa sia emessa, per suo conto, dal cessionario o dal committente ovvero da un terzo. Per fattura elettronica si intende la fattura che e' stata emessa e ricevuta in un qualunque formato elettronico; il ricorso alla fattura elettronica e' subordinato all'accettazione da parte del destinatario. L'emissione della fattura, cartacea o elettronica, da parte del cliente o del terzo residente in un Paese con il quale non esiste alcuno strumento giuridico che disciplini la reciproca assistenza e' consentita a condizione che ne sia data preventiva comunicazione all'Agenzia delle entrate e purche' il soggetto passivo nazionale abbia iniziato l'attivita' da almeno cinque anni e nei suoi confronti non siano stati notificati, nei cinque anni precedenti, atti impositivi o di contestazione di violazioni sostanziali in materia di imposta sul valore aggiunto. Con provvedimento del direttore dell'Agenzia delle entrate sono determinate le modalita', i contenuti e le procedure telematiche della comunicazione. La fattura, cartacea o elettronica, si ha per emessa all'atto della sua consegna, spedizione, trasmissione o messa a disposizione del cessionario o committente.». 
+ - Si riporta il testo dell'<ref eId="content__ref_29" href="/akn/it/act/legge/stato/2004-12-30/311/!main#art_1-com5">art. 1, comma 5, della legge 30 dicembre 2004, n. 311</ref> (Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato- legge finanziaria 2005), pubblicata nella Gazzetta Ufficiale 31 dicembre 2004, n. 306, S.O.: 
+ «5. Al fine di assicurare il conseguimento degli obiettivi di finanza pubblica stabiliti in sede di Unione europea, indicati nel Documento di programmazione economico-finanziaria e nelle relative note di aggiornamento, per il triennio 2005 - 2007 la spesa complessiva delle amministrazioni pubbliche inserite nel conto economico consolidato, individuate per l'anno 2005 nell'elenco 1 allegato alla presente legge e per gli anni successivi dall'Istituto nazionale di statistica (ISTAT) con proprio provvedimento pubblicato nella Gazzetta Ufficiale non oltre il 31 luglio di ogni anno, non puo' superare il limite del 2 per cento rispetto alle corrispondenti previsioni aggiornate del precedente anno, come risultanti dalla Relazione previsionale e programmatica.». 
+ - Il <ref eId="content__ref_30" href="/akn/it/act/decretoLegislativo/stato/2004-02-20/52/!main">decreto legislativo 20 febbraio 2004, n. 52</ref> e' pubblicato nella Gazzetta Ufficiale 28 febbraio 2004, n. 49, S.O. 
+ - La <ref eId="content__ref_31" href="/akn/it/act/legge/stato/2008-02-25/34/!main">legge 25 febbraio 2008, n. 34</ref> e' pubblicata nella Gazzetta Ufficiale 6 marzo 2008, n. 56, S.O. 
+ - La <ref eId="content__ref_32" href="/akn/it/act/legge/stato/2009-05-05/42/!main">legge 5 maggio 2009, n. 42</ref> e' pubblicata nella Gazzetta Ufficiale 6 maggio 2009, n. 103. 
+ - La <ref eId="content__ref_33" href="/akn/it/act/legge/stato/2009-12-31/196/!main">legge 31 dicembre 2009, n. 196</ref> e' pubblicata nella Gazzetta Ufficiale 31 dicembre 2009, n. 303, S.O. 
+ - Si riporta il testo dell'<ref eId="content__ref_34" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_1-com209">art. 1, commi da 209</ref> <ref eId="content__ref_35" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_1-com214">a 214, della legge 24 dicembre 2007, n. 244</ref> (Disposizioni per la formazione del bilancio annuale e pluriennale dello Stato - legge finanziaria 2008), pubblicata nella Gazzetta Ufficiale 28 dicembre 2007, n. 300: 
+ «209. Al fine di semplificare il procedimento di fatturazione e registrazione delle operazioni imponibili, a decorrere dalla data di entrata in vigore del regolamento di cui al comma 213, l'emissione, la trasmissione, la conservazione e l'archiviazione delle fatture emesse nei rapporti con le amministrazioni pubbliche di cui all'<ref eId="content__ref_36" href="/akn/it/act/legge/stato/2009-12-31/196/!main#art_1-com2">art. 1, comma 2, della legge 31 dicembre 2009, n. 196</ref>, nonche' con le amministrazioni autonome, anche sotto forma di nota, conto, parcella e simili, deve essere effettuata esclusivamente in forma elettronica, con l'osservanza del <ref eId="content__ref_37" href="/akn/it/act/decretoLegislativo/stato/2004-02-20/52/!main">decreto legislativo 20 febbraio 2004, n. 52</ref>, e del <ref eId="content__ref_38" href="/akn/it/act/decretoLegislativo/stato/2005-03-07/82/!main">codice dell'amministrazione digitale</ref>, di cui al <ref eId="content__ref_39" href="/akn/it/act/decretoLegislativo/stato/2005-03-07/82/!main">decreto legislativo 7 marzo 2005, n. 82</ref>. 
+ 210. A decorrere dal termine di tre mesi dalla data di entrata in vigore del regolamento di cui al comma 213, le amministrazioni e gli enti di cui al comma 209 non possono accettare le fatture emesse o trasmesse in forma cartacea ne' possono procedere ad alcun pagamento, nemmeno parziale, sino all'invio in forma elettronica. 
+ 211. La trasmissione delle fatture elettroniche avviene attraverso il Sistema di interscambio istituito dal Ministero dell'economia e delle finanze e da questo gestito anche avvalendosi delle proprie strutture societarie. 
+ 212. Con decreto del Ministro dell'economia e delle finanze da emanare entro il 31 marzo 2008 e' individuato il gestore del Sistema di interscambio e ne sono definite competenze e attribuzioni, ivi comprese quelle relative: 
+ a) al presidio del processo di ricezione e successivo inoltro delle fatture elettroniche alle amministrazioni destinatarie; 
+ b) alla gestione dei dati in forma aggregata e dei flussi informativi anche ai fini della loro integrazione nei sistemi di monitoraggio della finanza pubblica. 
+ 213. Con decreto del Ministro dell'economia e delle finanze, di concerto con il Ministro per le riforme e le innovazioni nella pubblica amministrazione, sono definite, in conformita' a quanto previsto dagli standard del Sistema pubblico di connettivita' (SPC): 
+ a) le regole di identificazione univoca degli uffici centrali e periferici delle amministrazioni destinatari della fatturazione; 
+ b) le regole tecniche relative alle soluzioni informatiche da utilizzare per l'emissione e la trasmissione delle fatture elettroniche e le modalita' di integrazione con il Sistema di interscambio; 
+ c) le linee guida per l'adeguamento delle procedure interne delle amministrazioni interessate alla ricezione ed alla gestione delle fatture elettroniche; 
+ d) le eventuali deroghe agli obblighi di cui al comma 209, limitatamente a determinate tipologie di approvvigionamenti; 
+ e) la disciplina dell'utilizzo, tanto da parte degli operatori economici, quanto da parte delle amministrazioni interessate, di intermediari abilitati, ivi compresi i certificatori accreditati ai sensi dell'<ref eId="content__ref_40" href="/akn/it/act/decretoLegislativo/stato/2005-03-07/82/!main#art_29">art. 29 del codice dell'amministrazione digitale</ref> di cui al <ref eId="content__ref_41" href="/akn/it/act/decretoLegislativo/stato/2005-03-07/82/!main">decreto legislativo 7 marzo 2005, n. 82</ref>, allo svolgimento delle attivita' informatiche necessarie all'assolvimento degli obblighi di cui ai commi da 209 al presente comma; 
+ f) le eventuali misure di supporto, anche di natura economica, per le piccole e medie imprese; 
+ g) la data a partire dalla quale decorrono gli obblighi di cui al comma 209 e i divieti di cui al comma 210, con possibilita' di introdurre gradualmente il passaggio al sistema di trasmissione esclusiva in forma elettronica; 
+ g-bis) le regole tecniche idonee a garantire l'attestazione della data, l'autenticita' dell'origine e l'integrita' del contenuto della fattura elettronica, di cui all'<ref eId="content__ref_42" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1972-10-26/633/!main#art_21-com3">art. 21, comma 3, del decreto del Presidente della Repubblica 26 ottobre 1972, n. 633</ref>, e successive modificazioni, per ogni fine di legge. 
+ 214. Con decreto del Ministro dell'economia e delle finanze, di concerto con il Ministro per la pubblica amministrazione e la semplificazione, d'intesa con la Conferenza unificata di cui all'<ref eId="content__ref_43" href="/akn/it/act/decretoLegislativo/stato/1997-08-28/281/!main#art_8">art. 8 del decreto legislativo 28 agosto 1997, n. 281</ref>, e successive modificazioni, da emanare entro sei mesi dalla data di entrata in vigore del decreto di cui al comma 213, e' stabilita la data dalla quale decorrono gli obblighi previsti dal decreto stesso per le amministrazioni locali di cui al comma 209.». 
+ - Il <ref eId="content__ref_44" href="/akn/it/act/decretoLegislativo/stato/2001-03-30/165/!main">decreto legislativo 30 marzo 2001, n. 165</ref> (Norme generali sull'ordinamento del lavoro alle dipendenze delle amministrazioni pubbliche), e' pubblicato nella Gazzetta Ufficiale 9 maggio 2001, n. 106, S.O. 
+ - Il <ref eId="content__ref_45" href="/akn/it/act/decretoLegislativo/stato/2005-03-07/82/!main">decreto legislativo 7 marzo 2005, n. 82</ref>, e' pubblicato nella Gazzetta Ufficiale 16 maggio 2005, n. 112, S.O. 
+ - Si riporta il testo dell'<ref eId="content__ref_46" href="/akn/it/act/legge/stato/1988-08-23/400/!main#art_17-com3">art. 17, comma 3, della legge 23 agosto 1988, n. 400</ref>, pubblicata nella Gazzetta Ufficiale 12 settembre 1988, n. 214, S.O.: 
+ «3. Con decreto ministeriale possono essere adottati regolamenti nelle materie di competenza del Ministro o di autorita' sottordinate al Ministro, quando la legge espressamente conferisca tale potere. Tali regolamenti, per materie di competenza di piu' Ministri, possono essere adottati con decreti interministeriali, ferma restando la necessita' di apposita autorizzazione da parte della legge.
+ I regolamenti ministeriali ed interministeriali non possono dettare norme contrarie a quelle dei regolamenti emanati dal Governo. Essi debbono essere comunicati al Presidente del Consiglio dei Ministri prima della loro emanazione.». 
+ 
+ Note all'art. 1: 
+ - Per il testo dell'art. 21, comma 1, del citato <ref eId="content__ref_47" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1972/633/!main">decreto del Presidente della Repubblica n. 633 del 1972</ref>, si veda nelle note alle premesse. 
+</p>
+                            </authorialNote>
+                        </p>
+                    </content>
+                </section>
+            </article>
+            </body>
+        <attachments>
+            <attachment>
+                <doc name="Allegato A">
+                    <meta>
+                        <identification source="">
+                            <FRBRWork>
+                                <FRBRthis value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55/!main/annesso_1" />
+                                <FRBRuri value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55" />
+                                <FRBRalias name="urn:nir" value="urn:nir:ministero.economia.e.finanze:decreto:2013-04-03;55" />
+                                <FRBRalias name="eli" value="eli/id/2013/05/22/13G00097/CONSOLIDATED/20201106" />
+                                <FRBRdate date="2013-06-06" name="" />
+                                <FRBRauthor as="#author" href="" />
+                                <FRBRcountry value="it" />
+                            </FRBRWork>
+                            <FRBRExpression>
+                                <FRBRthis value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55/ita@2020-11-06/!main/annesso_1" />
+                                <FRBRuri value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55/ita@2020-11-06" />
+                                <FRBRdate date="2020-11-06" name="" />
+                                <FRBRauthor as="#author" href="" />
+                                <FRBRlanguage language="ita" />
+                            </FRBRExpression>
+                            <FRBRManifestation>
+                                <FRBRthis value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55/ita@2020-11-06/!main/annesso_1.xml" />
+                                <FRBRuri value="/akn/it/act/decreto/MINISTERO_DELL'ECONOMIA_E_DELLE_FINANZE/2013-04-03/55/ita@2020-11-06.xml" />
+                                <FRBRdate date="2013-04-03" name="" />
+                                <FRBRauthor as="#author" href="" />
+                            </FRBRManifestation>
+                        </identification>
+                    </meta>
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> ALLEGATO "A" 
+ 
+ FORMATO DELLA FATTURA ELETTRONICA 
+ 
+ 
+ SOMMARIO 
+ 
+1. PREMESSA 
+2. CONTENUTO INFORMATIVO 
+3. INFORMAZIONI FISCALI 
+ 3.1 Cedente/Prestatore 
+ 3.2 Rappresentante Fiscale Del Cedente/Prestatore 
+ 3.3 Cessionario/Committente 
+ 3.4 Soggetto Emittente 
+ 3.5 Dati Generali 
+ 3.6 Beni/Servizi 
+4. INFORMAZIONI PER LA TRASMISSIONE ATTRAVERSO SDI 
+ 4.1 Trasmittente 
+ 4.2 Destinatario 
+5. INFORMAZIONI PER l'INTEGRAZIONE NEL PROCESSO DI CICLO PASSIVO 
+ 5.1 Ordine Acquisto 
+ 5.2 Contratto 
+ 5.3 Ricezione 
+ 5.4 Fatture Collegate 
+ 5.5 Cassa Previdenziale 
+6. ALTRE INFORMAZIONI 
+ 6.1 Trasmittente 
+ 6.2 Cedente/Prestatore 
+ 6.3 Rappresentante Fiscale del Cedente/Prestatore 
+ 6.4 Cessionario/Committente 
+ 6.5 Terzo Intermediario Soggetto Emittente 
+ 6.6 Dati Generali 
+ 6.7 Beni/Servizi 
+ 6.8 Pagamento 
+ 6.9 Allegati 
+ 
+ 
+1. PREMESSA 
+ Il presente documento descrive le informazioni presenti nella fattura elettronica di cui al <ref eId="content__ref_73" href="/akn/it/act/legge/stato/2007/244/!main#art_com212-letb">comma 212, lettera b) della legge n. 244/2007</ref>. 
+ I dati delle fatture elettroniche da trasmettere al SdI devono essere rappresentati in un file in formato XML (eXtensible Markup Language) non contenente macroistruzioni o codici eseguibili tali da attivare funzionalita' che possano modificare gli atti, i fatti o i dati nello stesso rappresentati. 
+ Le specifiche tecniche relative alla struttura sintattica ed alle caratteristiche informatiche delle suddette informazioni sono rese disponibili entro 30 giorni dalla data di pubblicazione del presente Regolamento sul sito del Sistema di Interscambio www.fatturapa.gov.it. 
+ Tali specifiche vengono predisposte ed aggiornate dall'Agenzia delle Entrate, nel ruolo di gestore del Sistema di Interscambio, sentite le strutture competenti del Ministero dell'economia e finanze e l'Agenzia per l'Italia digitale, garantendo la continuita' del servizio ed i tempi tecnici necessari ad eventuali aggiornamenti delle procedure informatiche e organizzative. 
+ "Il tracciato della fattura di cui al presente regolamento e' stato oggetto di una attivita' di confronto, nell'ambito del progetto PEPPOL (Pan European Pubblic Procurement On Line), con gli standard che prevedibilmente saranno usati a livello comunitario. 
+ In particolare: 
+ - e' stata effettuata la mappatura tra la parte core dell'UBL 2.0 e il formato SdI; 
+ - e' stato presentato un comment log con le richieste di integrazione dei dati presenti nel formato SdI ed assenti nel core UBL 2.0; 
+ - tale comment log e' stato ufficialmente e completamente recepito dal gruppo di progetto a settembre 2009." 
+ 
+ 
+2. CONTENUTO INFORMATIVO 
+ a) Il <ref eId="content__ref_74" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1972/633/!main">DPR 633 del 1972</ref> reca, agli articoli 21 e 21-bis, le informazioni da riportare in fattura in quanto rilevanti ai fini fiscali. 
+ Ad integrazione, tenuto conto della natura informatica del processo, entrano a far parte del contenuto della fattura elettronica le ulteriori seguenti informazioni: 
+ b) informazioni indispensabili ai fini di una corretta trasmissione della fattura elettronica al soggetto destinatario attraverso il Sistema di Interscambio (SdI nel seguito) di cui all'<ref eId="content__ref_75" href="/akn/it/act/legge/stato/2007-12-24/244/!main#art_1-com211">articolo 1, comma 211, della legge 24 dicembre 2007, n. 244</ref>; 
+ c) informazioni utili per la completa dematerializzazione del processo di ciclo passivo attraverso l'integrazione del documento fattura con i sistemi gestionali e/o con i sistemi di pagamento; 
+ d) eventuali ulteriori informazioni che possono risultare di interesse per esigenze informative concordate tra cliente e fornitore ovvero specifiche dell'emittente, con riferimento a particolari tipologie di beni ceduti/prestati, ovvero di utilita' per il colloquio tra le parti. 
+ 
+ 
+3. INFORMAZIONI FISCALI 
+ Vengono di seguito riportate le informazioni rilevanti ai fini fiscali. 
+3.1 CEDENTE/PRESTATORE 
+ Dati Anagrafici 
+ Identificativo Fiscale IVA (Partita IVA): numero di identificazione fiscale ai fini IVA; per i soggetti stabiliti nel territorio dello Stato Italiano corrisponde al numero di partita IVA assegnato dall'Anagrafe Tributaria; per tutti gli altri soggetti si fa riferimento all'identificativo fiscale assegnato dall'autorita' del paese di residenza; all'identificativo fiscale deve essere anteposto il codice del paese assegnante (secondo lo standard ISO 3166-1 alpha-2 code). 
+ Denominazione: ditta, denominazione o ragione sociale del cedente/prestatore del bene/servizio da valorizzare nei casi di persona non fisica; la valorizzazione di questo campo e' in alternativa a quella dei campi Nome e Cognome seguenti. 
+ Nome: nome del cedente/prestatore del bene/servizio da valorizzare nei casi di persona fisica; la valorizzazione di questo campo presuppone anche la valorizzazione del campo Cognome ed e' in alternativa a quella del campo Denominazione. 
+ Cognome: cognome del cedente/prestatore del bene/servizio da valorizzare nei casi di persona fisica; la valorizzazione di questo campo presuppone anche la valorizzazione del campo Nome ed e' in alternativa a quella del campo Denominazione. 
+ Regime Fiscale: regime fiscale del cedente/prestatore del bene/servizio. 
+ Dati Sede 
+ Indirizzo: indirizzo del cedente/prestatore del bene/servizio; deve essere valorizzato con il nome della via, piazza, etc. 
+ Numero Civico: numero civico relativo all'indirizzo specificato nel campo precedente. 
+ CAP: Codice di Avviamento Postale relativo all'indirizzo. 
+ Comune: comune cui si riferisce l'indirizzo. 
+ Provincia: sigla della provincia di appartenenza del comune. 
+ Nazione: codice della nazione espresso secondo lo standard ISO 3166-1 alpha-2 code. 
+ Dati Stabile Organizzazione 
+ I campi indicati di seguito devono essere valorizzati nei soli casi in cui il cedente/prestatore e' un soggetto non residente ed effettua la transazione oggetto del documento tramite l'organizzazione residente sul territorio nazionale. Si riferiscono alla stabile organizzazione in Italia. 
+ Indirizzo: indirizzo della stabile organizzazione del cedente/prestatore del bene/servizio; deve essere valorizzato con il nome della via, piazza, etc. Numero Civico: numero civico relativo all'indirizzo specificato nel campo precedente. 
+ CAP: Codice di Avviamento Postale relativo all'indirizzo. 
+ Comune: comune cui si riferisce l'indirizzo. 
+ Provincia: sigla della provincia di appartenenza del comune. 
+ Dati Iscrizione R.E.A. 
+ Tali campi devono essere valorizzati nei casi di societa' soggette al vincolo dell'iscrizione nel registro delle imprese ai sensi dell'<ref eId="content__ref_76" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main#art_2250">art. 2250 del codice civile</ref>. 
+ Ufficio: sigla della provincia ove ha sede l'Ufficio del Registro delle Imprese presso il quale e' registrata la societa'. 
+ Numero REA: numero di repertorio con il quale la societa' e' iscritta nel Registro delle Imprese. 
+ Capitale Sociale: indica il capitale sociale quale somma effettivamente versata e quale risulta esistente dall'ultimo bilancio della societa'; questo campo e' valorizzato nei soli casi di societa' di capitali (SPA, SAPA, SRL). 
+ Socio Unico: questo campo e' valorizzato nei soli casi di societa' a responsabilita' limitata (SRL); indica se queste si compongono di un unico socio o di piu' soci. 
+ Stato Liquidazione: indica se la societa' si trova in stato di liquidazione oppure no. 
+ 
+3.2 RAPPRESENTANTE FISCALE DEL CEDENTE/PRESTATORE 
+ Dati Anagrafici 
+ Partita IVA: numero di partita IVA assegnato dall'Anagrafe Tributaria al rappresentante fiscale del cedente/prestatore. 
+ Denominazione: ditta, denominazione o ragione sociale del rappresentante fiscale del cedente/prestatore da valorizzare nei casi di persona non fisica; la valorizzazione di questo campo e' in alternativa a quella dei campi Nome e Cognome seguenti. 
+ Nome: nome del rappresentante fiscale del cedente/prestatore da valorizzare nei casi di persona fisica; la valorizzazione di questo campo presuppone anche la valorizzazione del campo Cognome ed e' in alternativa a quella del campo Denominazione. 
+ Cognome: cognome del rappresentante fiscale del cedente/prestatore da valorizzare nei casi di persona fisica; la valorizzazione di questo campo presuppone anche la valorizzazione del campo Nome ed e' in alternativa a quella del campo Denominazione. 
+ 
+3.3 CESSIONARIO/COMMITTENTE 
+ Dati Anagrafici 
+ Partita IVA: numero di partita IVA assegnato dall'Anagrafe Tributaria al cessionario/committente; 
+ Codice Fiscale: numero di codice fiscale assegnato dall'Anagrafe Tributaria al cessionario/committente; 
+ Denominazione: denominazione del cessionario/committente (corrisponde alla struttura destinataria della fattura). 
+ Dati della Sede ovvero, nei casi previsti dal <ref eId="content__ref_77" href="/akn/it/act/decreto/ministero./2000/370/!main">D.M. n° 370/2000</ref>, dell'ubicazione dell'utenza 
+ Indirizzo: indirizzo del cessionario/committente; deve essere valorizzato con il nome della via, piazza, etc. 
+ Numero Civico: numero civico relativo all'indirizzo specificato nel campo precedente. 
+ CAP: Codice di Avviamento Postale relativo all'indirizzo. 
+ Comune: comune cui si riferisce l'indirizzo. 
+ Provincia: sigla della provincia di appartenenza del comune. 
+ 
+3.4 SOGGETTO EMITTENTE 
+ E' presente nei casi di documenti emessi da un soggetto diverso dal cedente/prestatore. 
+ Soggetto Emittente: codice che sta ad indicare se la fattura e' stata emessa da parte del cessionario/committente ovvero da parte di un terzo per conto del cedente/prestatore. 
+ 
+3.5 DATI GENERALI 
+ Nel caso di "lotto di fatture" questi dati devono essere ripetuti per ogni fattura del lotto. 
+ Dati Generali Documento 
+ Tipo Documento: tipologia del documento oggetto della trasmissione (fattura, acconto/anticipo su fattura, nota di credito, parcella .). 
+ Divisa: tipo di valuta utilizzata per l'indicazione degli importi espressa secondo lo standard ISO 4217 alpha-3:2001. 
+ Data fattura: data del documento (espressa secondo il formato ISO 8601:2004). 
+ Numero: numero progressivo attribuito dal cedente/prestatore al documento. 
+ Tipo Ritenuta: tipologia di ritenuta di acconto (persone fisiche o persone giuridiche) da valorizzare nei casi in cui ne e' prevista l'applicazione. 
+ Importo Ritenuta: importo della ritenuta di acconto da indicare solo se valorizzato il campo Tipo Ritenuta. 
+ Aliquota Ritenuta: aliquota (espressa in percentuale %) della ritenuta d'acconto da indicare solo se valorizzato il campo Tipo Ritenuta. 
+ Causale Pagamento: codice della causale del pagamento (il codice corrisponde a quello utilizzato per la compilazione del modello 770S) da valorizzare nei casi di documenti soggetti a ritenuta d'acconto (campo Tipo Ritenuta valorizzato). 
+ Numero Bollo: estremi della relativa autorizzazione rilasciata dall'Ufficio delle Entrate per l'assolvimento in modo virtuale, da valorizzare nei casi in cui sia prevista l'imposta di bollo. 
+ Importo Bollo: importo dell'imposta di bollo da indicare solo se valorizzato il campo Numero Bollo. 
+ Tipo Cassa Previdenziale: cassa di previdenza della categoria professionale di appartenenza, da valorizzare nei soli casi in cui e' presente. 
+ Aliquota Cassa: aliquota contributiva (espressa in percentuale %) prevista per la cassa di previdenza, da indicare solo se valorizzato il campo Tipo Cassa Previdenziale. 
+ Importo Contributo Cassa: importo del contributo relativo alla cassa di previdenza della categoria professionale, da indicare solo se valorizzato il campo Tipo Cassa Previdenziale. 
+ Aliquota IVA: IVA (espressa in percentuale %) applicata alla cassa; nel caso di non applicabilita', il campo deve essere valorizzato a zero. 
+ Dati Ddt (documento di trasporto) 
+ Nei casi in cui sia presente un documento di trasporto collegato alla fattura, casi di fatturazione differita, vanno valorizzati i seguenti campi per ogni documento di trasporto. Numero DDT: numero del Documento di Trasporto. 
+ Data DDT: data del Documento di Trasporto (espressa secondo il formato ISO 8601:2004). 
+ Normativa Di Riferimento 
+ Norma Di Riferimento: norma di riferimento, comunitaria o nazionale, da indicare nei casi in cui il cessionario/committente e' debitore di imposta in luogo del cedente/prestatore (reverse charge), o nei casi in cui sia tenuto ad emettere autofattura. 
+ Fattura Principale 
+ E' presente nei casi di fatture per operazioni accessorie, emesse dagli 'autotrasportatori' per usufruire delle agevolazioni in materia di registrazione e pagamento IVA. 
+ Numero Fattura Principale: numero della fattura relativa al trasporto di beni, da indicare sulle fatture emesse dagli autotrasportatori per certificare le operazioni accessorie. 
+ Data Fattura Principale: data della fattura principale (espressa secondo il formato ISO 8601:2004). 
+ 
+3.6 BENI/SERVIZI 
+ Nel caso di "lotto di fatture" questi dati devono essere ripetuti per ogni fattura del lotto. 
+ Dettaglio Linee 
+ Numero Linea: numero che identifica la linea di dettaglio del bene/servizio riportata sul documento. 
+ Tipo Cessione Prestazione: codice che identifica la tipologia di cessione/prestazione qualora si tratti di sconto, premio, abbuono o spesa accessoria; e' quindi valorizzabile soltanto in presenza di questi casi. 
+ Descrizione: natura e qualita' del bene/servizio oggetto della cessione/prestazione; puo' fare anche riferimento ad un precedente documento emesso a titolo di anticipo/acconto. 
+ Quantita': numero di unita' cedute/prestate; puo' non essere valorizzato nei casi in cui la prestazione non sia quantificabile. 
+ Unita' Misura: unita' di misura in cui e' espresso il campo Quantita'. 
+ Data Inizio Periodo: data iniziale del periodo di riferimento cui si riferisce l'eventuale servizio prestato (espressa secondo il formato ISO 8601:2004). 
+ Data Fine Periodo: data finale del periodo di riferimento cui si riferisce l'eventuale servizio prestato (espressa secondo il formato ISO 8601:2004). 
+ Prezzo Unitario: prezzo unitario del bene/servizio; nel caso di beni ceduti a titolo di sconto, premio o abbuono, l'importo indicato rappresenta il "valore normale". 
+ Percentuale Sconto: eventuale sconto applicato (espresso in percentuale %). 
+ Prezzo Totale: importo totale del bene/servizio al netto dell'eventuale sconto. 
+ Aliquota IVA: IVA (espressa in percentuale %) applicata alla cessione/prestazione; nel caso di non applicabilita', il campo deve essere valorizzato a zero. 
+ Riepilogo Aliquota 
+ E' presente nei casi in cui, almeno in una linea del blocco Dettaglio Linee figuri il campo Aliquota IVA diverso da zero, ovvero se presenti spese accessorie 
+ Aliquota IVA: IVA (espressa in percentuale %). 
+ Norma Riferimento Aliquota Ridotta: normativa di riferimento da indicare nei casi di aliquota IVA ridotta. 
+ Spese Accessorie: corrispettivi relativi alle cessioni accessorie, (es. imballaggi etc.) qualora presenti. 
+ Imponibile: valore totale dell'imponibile per singola aliquota. 
+ Arrotondamento: importo dell'arrotondamento sull'imponibile, qualora presente. 
+ Imposta: imposta corrispondente all'applicazione dell'aliquota IVA sul relativo imponibile. 
+ Esigibilita' IVA: codice che esprime il regime di esigibilita' dell'IVA (differita o immediata). 
+ Altri Dati Di Riepilogo 
+ Natura: codice che esprime la natura delle operazioni che non rientrano tra quelle imponibili. 
+ Importo: importo riferito alle operazioni di cui al campo Natura. 
+ Riferimento Normativo: normativa di riferimento per le operazioni di cui al campo Natura. 
+ Dati Su Veicoli 
+ Sono presenti nei casi di cessioni tra paesi membri di mezzi di trasporto nuovi. Dati relativi ai veicoli di cui all'<ref eId="content__ref_78" href="/akn/it/act/decretoLegge/stato/1993/331/!main#art_38-com4">art. 38, comma 4 del DL 331 del 1993</ref>. 
+ Data: data di prima immatricolazione o di iscrizione del mezzo di trasporto nei pubblici registri (espressa secondo il formato ISO 8601:2004). 
+ Totale Percorso: totale chilometri percorsi, oppure totale ore navigate o volate del mezzo di trasporto. 
+ 
+4. INFORMAZIONI PER LA TRASMISSIONE ATTRAVERSO SDI 
+ Vengono di seguito riportate le informazioni indispensabili per garantire la trasmissione delle fatture elettroniche attraverso il SdI di cui al precedente paragrafo 2 b): 
+ 
+4.1 TRASMITTENTE 
+ Identificativo Fiscale: numero di identificazione fiscale del trasmittente: corrisponde al codice fiscale assegnato dall'Anagrafe Tributaria; per i non residenti si fa riferimento all'identificativo fiscale assegnato dall'autorita' del paese di residenza; all'identificativo fiscale deve essere anteposto il codice del paese assegnante (secondo lo standard ISO 3166-1 alpha-2 code). 
+ Progressivo Invio: progressivo univoco che il soggetto trasmittente attribuisce ad ogni documento fattura elettronica. 
+ Formato Trasmissione: codice identificativo della versione della struttura informatica con cui e' stato predisposto il documento fattura elettronica. 
+ 
+4.2 DESTINATARIO 
+ Codice Destinatario: identifica l'ufficio centrale o periferico, appartenente all'Amministrazione di cui all'articolo 1 lettera 2) del presente Regolamento, al quale e' destinata la fattura; la sua valorizzazione deve rispettare quanto previsto dall'allegato D di cui all'art. 3 lettera 3) del presente Regolamento. 
+ 
+5. INFORMAZIONI PER L'INTEGRAZIONE NEL PROCESSO DI CICLO PASSIVO 
+ Vengono di seguito riportate le informazioni utili per la completa dematerializzazione del processo di ciclo passivo di cui al precedente paragrafo 2 c); la loro definizione, nel rapporto contrattuale tra le parti, e' fortemente consigliata in quanto la loro valorizzazione e' propedeutica alla dematerializzazione del ciclo passivo delle amministrazioni. 
+ Nel caso di "lotto di fatture" questi dati possono essere riportati per ogni fattura del lotto. 
+ 
+5.1 ORDINE ACQUISTO 
+ Dati relativi all'ordine di acquisto dal quale scaturisce la cessione/prestazione oggetto del documento fattura. 
+ Riferimento Numero Linea: numero della linea o delle linee di dettaglio della fattura alle quali si riferisce l'ordine di acquisto cosi' come identificato dai tre campi successivi (Identificativo Documento, Data, Numero Item); nel caso in cui l'ordine di acquisto si riferisce all'intera fattura, questo campo non deve essere valorizzato. 
+ Identificativo Documento: numero dell' ordine di acquisto associato alla fattura secondo quanto indicato nel campo Riferimento Numero Linea. 
+ Data: data dell' ordine di acquisto associato alla fattura secondo quanto indicato nel campo Riferimento Numero Linea. 
+ Numero Item: identificativo della singola voce (linea di ordine) all'interno dell'ordine di acquisto associata alla fattura secondo quanto indicato nel campi Riferimento Numero Linea. 
+ 
+5.2 CONTRATTO 
+ Dati relativi al contratto dal quale scaturisce la cessione/prestazione oggetto del documento fattura. 
+ Riferimento Numero Linea: numero della linea o delle linee di dettaglio della fattura alle quali si riferisce il contratto cosi' come identificato dai tre campi successivi (Identificativo Documento, Data, Numero Item); nel caso in cui il contratto si riferisce all'intera fattura, questo campo non deve essere valorizzato. 
+ Identificativo Documento: numero del contratto associato alla fattura secondo quanto indicato nel campo Riferimento Numero Linea. 
+ Data: data del contratto associato alla fattura secondo quanto indicato nel campo Riferimento Numero Linea (espressa secondo il formato ISO 8601:2004). 
+ Numero Item: identificativo della singola voce (linea di contratto) all'interno del contratto associata alla fattura secondo quanto indicato nel campi Riferimento Numero Linea. 
+ 
+5.3 RICEZIONE 
+ Dati relativi alla ricezione dei beni/servizi oggetto del documento fattura. 
+ Riferimento Numero Linea: numero della linea o delle linee di dettaglio della fattura alle quali si riferisce la ricezione cosi' come identificata dai tre campi successivi (Identificativo Documento, Data, Numero Item); nel caso in cui la ricezione si riferisce all'intera fattura, questo campo non deve essere valorizzato. 
+ Identificativo Documento: numero della ricezione associata alla fattura secondo quanto indicato nel campo Riferimento Numero Linea. 
+ Data: data della ricezione associata alla fattura secondo quanto indicato nel campo Riferimento Numero Linea (espressa secondo il formato ISO 8601:2004). 
+ Numero Item: identificativo della singola voce (linea di ricezione) all'interno della ricezione associata alla fattura secondo quanto indicato nel campi Riferimento Numero Linea. 
+ 
+5.4 FATTURE COLLEGATE 
+ Dati relativi alla fattura alla quale si collega il documento in oggetto. 
+ Riferimento Numero Linea: numero della linea o delle linee di dettaglio della fattura alle quali si riferisce la fattura collegata cosi' come identificata dai tre campi successivi (Identificativo Documento, Data, Numero Item); nel caso in cui la fattura collegata si riferisce all'intera fattura, questo campo non deve essere valorizzato. 
+ Identificativo Documento: numero della fattura collegata associata alla fattura secondo quanto indicato nel campo Riferimento Numero Linea. 
+ Data fattura: data della fattura collegata associata alla fattura secondo quanto indicato nel campo Riferimento Numero Linea (espressa secondo il formato ISO 8601:2004). 
+ Numero Item: identificativo della singola voce (linea di fattura collegata) all'interno della fattura collegata associata alla fattura secondo quanto indicato nel campi Riferimento Numero Linea. 
+ 
+5.5 CASSA PREVIDENZIALE 
+ Ritenuta Acconto: indica se il contributo cassa e' soggetto a ritenuta. 
+ Imponibile Cassa: importo sul quale applicare il contributo cassa previdenziale per singola aliquota. 
+ Natura: codice che esprime la natura delle operazioni che non rientrano tra quelle imponibili. 
+ Riferimento Amministrazione: identificativo del riferimento amministrativo - contabile utilizzabile per inserire un eventuale riferimento utile all'amministrazione destinataria (es.: capitolo di spesa, conto economico .). 
+ 
+6. ALTRE INFORMAZIONI 
+ Vengono di seguito riportate le informazioni che possono essere inserite in fattura a seguito di accordi tra le parti ovvero per esigenze specifiche del soggetto emittente, di cui al precedente paragrafo 2 d). 
+ 
+6.1 TRASMITTENTE 
+ Contatti trasmittente 
+ Telefono: contatto telefonico fisso/mobile. 
+ Email: indirizzo di posta elettronica. 
+ 
+6.2 CEDENTE/PRESTATORE 
+ Dati Anagrafici 
+ Codice Fiscale: codice fiscale del cedente/prestatore assegnato dall'Anagrafe Tributaria. 
+ Codice EORI: numero del Codice EORI (Economic Operator Registration and Identification) in base al Regolamento (CE) n. 312 del 16 aprile 2009. In vigore dal 1 Luglio 2009 tale codice identifica gli operatori economici nei rapporti con le autorita' doganali sull'intero territorio dell'Unione Europea. 
+ Titolo: titolo onorifico del cedente/prestatore. 
+ Albo Professionale: nome dell'albo professionale cui appartiene il cedente/prestatore. 
+ Provincia Albo: provincia dell'albo professionale. 
+ Numero Iscrizione Albo: numero di iscrizione all'albo professionale. 
+ Data Iscrizione Albo: data di iscrizione all'albo professionale (espressa secondo il formato ISO 8601:2004). 
+ Contatti 
+ Telefono: contatto telefonico fisso/mobile del cedente/prestatore. 
+ Fax: numero di fax del cedente/prestatore. 
+ Email: indirizzo di posta elettronica del cedente/prestatore. 
+ Riferimento Amministrazione: Codice identificativo del fornitore presente nell'anagrafica del sistema gestionale in uso presso l'Amministrazione. 
+ 
+6.3 RAPPRESENTANTE FISCALE DEL CEDENTE/PRESTATORE 
+ Codice Fiscale: numero di codice fiscale assegnato dall'Anagrafe Tributaria del rappresentante fiscale del cedente/prestatore. 
+ Codice EORI: numero del Codice EORI (Economic Operator Registration and Identification) in base al Regolamento (CE) n. 312 del 16 aprile 2009. In vigore dal 1 Luglio 2009 tale codice identifica gli operatori economici nei rapporti con le autorita' doganali sull'intero territorio dell'Unione Europea. 
+ Titolo: titolo onorifico del rappresentante fiscale del cedente/prestatore. 
+ 
+6.4 CESSIONARIO/COMMITTENTE 
+ Codice EORI: numero del Codice EORI (Economic Operator Registration and Identification) in base al Regolamento (CE) n. 312 del 16 aprile 2009. In vigore dal 1 Luglio 2009. Tale codice identifica gli operatori economici nei rapporti con le autorita' doganali sull'intero territorio dell'Unione Europea. 
+ 
+6.5 TERZO INTERMEDIARIO SOGGETTO EMITTENTE 
+ Identificativo Fiscale: numero di identificazione fiscale; corrisponde al codice fiscale assegnato dall'Anagrafe Tributaria; per i non residenti si fa riferimento all'identificativo fiscale assegnato dall'autorita' del paese di residenza; all'identificativo fiscale deve essere anteposto il codice del paese assegnante (secondo lo standard ISO 3166-1 alpha-2 code). 
+ Denominazione: ditta, denominazione o ragione sociale del terzo intermediario soggetto emittente qualora si tratti di persona non fisica (alternativo ai campi Nome e Cognome seguenti). 
+ Nome: nome del terzo intermediario soggetto emittente qualora si tratti di persona fisica (alternativo, con il campo Cognome, al campo Denominazione). 
+ Cognome: cognome del terzo intermediario soggetto emittente qualora si tratti di persona fisica (alternativo, con il campo Nome, al campo Denominazione). 
+ Titolo: titolo onorifico del terzo intermediario soggetto emittente. 
+ CodEORI: numero del Codice EORI (Economic Operator Registration and Identification) in base al Regolamento (CE) n. 312 del 16 aprile 2009. In vigore dal 1 Luglio 2009. Tale codice identifica gli operatori economici nei rapporti con le autorita' doganali sull'intero territorio dell'Unione Europea. 
+ 
+6.6 DATI GENERALI 
+ Nel caso di "lotto di fatture" questi dati possono essere riportati per ogni fattura del lotto. 
+ Dati Generali Documento 
+ Importo Totale: importo totale del documento comprensivo di imposta a debito del cessionario/committente. 
+ Arrotondamento: importo dell'arrotondamento sul totale documento, qualora presente. 
+ Causale: descrizione della causale del documento. 
+ Dati Convenzione 
+ Riferimento Numero Linea: numero della linea o delle linee di dettaglio della fattura alle quali si riferisce la convenzione cosi' come identificata dai tre campi successivi (Identificativo Documento, Data, Numero Item); nel caso in cui la convenzione si riferisce all'intera fattura, questo campo non deve essere valorizzato. 
+ Identificativo Documento: numero della convenzione associata alla fattura secondo quanto indicato nel campo Riferimento Numero Linea. 
+ Data: data della convenzione associata alla fattura secondo quanto indicato nel campo Riferimento Numero Linea (espressa secondo il formato ISO 8601:2004). 
+ Numero Item: identificativo della singola voce (linea di convenzione) all'interno della convenzione associata alla fattura secondo quanto indicato nel campi Riferimento Numero Linea. 
+ Dati Ordine Acquisto, Contratto, Convenzione, Ricezione, Fatture Collegate 
+ Dati relativi a Ordini, Contratti, Convenzioni, Ricezioni e Fatture Collegate al documento in oggetto. 
+ Codice Commessa Convenzione: codice della commessa o della convenzione collegata alla fattura. 
+ Codice CUP: codice gestito dal Comitato Interministeriale per la Programmazione Economica (CIPE) che caratterizza ogni progetto di investimento pubblico (Codice Unitario Progetto). 
+ Codice CIG: codice gestito dall'Autorita' per la Vigilanza sui Contratti Pubblici di Lavori, Servizi e Forniture (AVCP) che caratterizza ogni gara pubblica (Codice Identificativo Gara). 
+ Dati Riferimento Sal (Stato avanzamento lavori) 
+ Riferimento Fase: fase dello stato avanzamento cui la fattura si riferisce. 
+ Dati Ddt (Documento Di Trasporto) 
+ Causale Trasporto: causale del trasporto. 
+ Vettore: vettore del trasporto. 
+ Numero Colli: numero dei colli trasportati. 
+ Data Ora Ritiro: data e ora del ritiro della merce (espressa secondo il formato ISO 8601:2004). 
+ Data Inizio Trasporto: data di inizio del trasporto (espressa secondo il formato ISO 8601:2004). 
+ Peso: peso della merce trasportata. 
+ Unita Misura Peso: unita' di misura riferita al peso della merce trasportata. 
+ Tipo Resa: codice che identifica la tipologia di resa. 
+ Indirizzo Resa: indirizzo relativo alla resa (nome della via, piazza, etc.). 
+ Numero Civico: numero civico dell'indirizzo relativo alla resa. 
+ CAP: codice di avviamento postale dell'indirizzo relativo alla resa. 
+ Comune: comune cui si riferisce l'indirizzo relativo alla resa. 
+ Provincia: sigla della provincia di appartenenza del comune. 
+ Nazione: codice della nazione espresso secondo lo standard ISO 3166-1 alpha-2 code. 
+ Riferimento Numero Linea: numero della linea o delle linee di dettaglio della fattura alle quali si riferisce il DDT (cosi' come identificato dai campi NumeroDDT e DataDDT); nel caso in cui il documento di trasporto si riferisce all'intera fattura, questo campo non deve essere valorizzato. 
+ 
+6.7 BENI/SERVIZI 
+ Nel caso di "lotto di fatture" questi dati possono essere riportati per ogni fattura del lotto. 
+ Dettaglio Linee 
+ Codice Articolo Fornitore: codice dell'articolo da catalogo fornitore. 
+ Codice Articolo CPV: codifica del bene/servizio secondo il sistema di classificazione unitario dell'oggetto degli appalti pubblici CPV (Common Procurement Vocabulary). 
+ Codice TARIC: codice di TARiffa Integrata Comunitaria, presente nel sistema informativo doganale AIDA. 
+ Ritenuta Acconto: indica se la linea della fattura si riferisce ad una cessione/prestazione soggetta a ritenuta di acconto. 
+ Natura: codice che esprime la natura delle operazioni che non rientrano tra quelle imponibili. 
+ Riferimento Amministrazione: identificativo del riferimento amministrativo utilizzabile per inserire un eventuale riferimento utile all'amministrazione destinataria (es: capitolo di spesa, conto economico .). 
+ 
+6.8 PAGAMENTO 
+ Nel caso di "lotto di fatture" questi dati possono essere riportati per ogni fattura del lotto. Condizioni Pagamento: codice che identifica le condizioni di pagamento. 
+ Dettaglio Pagamento 
+ Beneficiario: estremi anagrafici del beneficiario del pagamento (utilizzabile se si intende indicare un beneficiario diverso dal cedente/prestatore) Modalita' Pagamento: codice che identifica le modalita' di pagamento. 
+ Data Riferimento Termini Pagamento: data dalla quale decorrono i termini di pagamento (espressa secondo il formato ISO 8601:2004). 
+ Giorni Termini Pagamento: termine di pagamento espresso in giorni a partire dalla data di riferimento di cui al campo Data Riferimento Termini Pagamento. 
+ Data Scadenza Pagamento: data di scadenza del pagamento (espressa secondo il formato ISO 8601:2004). 
+ Importo Pagamento: importo relativo al pagamento. 
+ Codice Ufficio Postale: codice dell'ufficio postale (nei casi di modalita' di pagamento che ne presuppongono l'indicazione). 
+ Cognome Quietanzante: cognome del quietanzante, nei casi di modalita' di pagamento di "contanti presso tesoreria". 
+ Nome Quietanzante: nome del quietanzante, nei casi di modalita' di pagamento di "contanti presso tesoreria". 
+ Codice Fiscale Quietanzante: codice fiscale del quietanzante nei casi di modalita' di pagamento di "contanti presso tesoreria". 
+ Titolo Quietanzante: titolo del quietanzante nei casi di modalita' di pagamento di "contanti presso tesoreria". 
+ Istituto Finanziario: nome dell'Istituto Finanziario presso il quale effettuare il pagamento. 
+ IBAN: coordinata bancaria internazionale che consente di identificare, in maniera standard, il conto corrente del beneficiario (International Bank Account Number.) 
+ ABI: codice ABI (Associazione Bancaria Italiana). 
+ CAB: codice CAB (Codice di Avviamento Bancario). 
+ BIC: codice BIC (Bank Identifier Code). 
+ Sconto Pagamento Anticipato: ammontare dello sconto per pagamento anticipato. 
+ Data Limite Pagamento Anticipato: data limite stabilita per il pagamento anticipato (espressa secondo il formato ISO 8601:2004). 
+ Penalita' Pagamenti Ritardati: ammontare della penalita' dovuta per pagamenti ritardati. 
+ Data Decorrenza Penale: data di decorrenza della penale (espressa secondo il formato ISO 8601:2004). 
+ 
+6.9 ALLEGATI 
+ Nel caso di "lotto di fatture" questi dati possono essere riportati per ogni fattura del lotto. 
+ Per ciascun documento allegato alla fattura sono previsti i seguenti elementi identificativi: 
+ Attachment: il documento allegato alla fattura elettronica. 
+ Nome Attachment: il nome identificativo del documento. 
+ Algoritmo Compressione: il codice che identifica l'eventuale algoritmo utilizzato per la compressione dell'allegato. 
+ Formato Attachment: il codice che identifica il formato dell'allegato. 
+ Descrizione Attachment: la descrizione del documento. 
+</p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            </attachments>
+    </act>
+</akomaNtoso>

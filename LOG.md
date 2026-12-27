@@ -2,6 +2,17 @@
 
 Questo file documenta gli avanzamenti significativi e le decisioni chiave del progetto `normattiva_2_md`.
 
+## 2026-12-27
+
+### Fix: atto diverso da quello richiesto
+
+- Se un'URN non esiste, Normattiva può rispondere 200 con un altro atto dello stesso numero e anno: prima veniva convertito con exit 0, ora exit 1, nessun file e messaggio con le due URN e il titolo
+- Nuovo `act_identity.py`: confronta tipo, data e numero con l'alias `urn:nir` di `FRBRWork`. Vale per CLI, API (`ActMismatchError`), `--with-references` e ripieghi OpenData/export
+- Errore anche se la richiesta indica solo l'anno e l'autorità è diversa (`ministero.dell.interno:decreto:2013;55`)
+- Solo avviso se cambia l'autorità con data completa, se manca l'alias, o se data e numero coincidono ma il tipo ha un altro nome (`codice.civile` → `regio.decreto`)
+- Un'URN con il giorno sbagliato (`legge:1990-08-08;241`) prima convertiva, ora è un errore
+- `--with-references`: la cartella si crea solo dopo il controllo; un atto citato non scaricato non viene più collegato da `main.md`
+
 ## 2026-10-29
 
 ### Fix v2.1.16: ricerca `--search` di nuovo funzionante

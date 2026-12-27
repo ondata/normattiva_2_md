@@ -6,6 +6,7 @@ Gerarchia:
     └── Normattiva2MDError (base)
         ├── InvalidURLError
         ├── XMLFileNotFoundError
+        ├── ActMismatchError
         ├── APIKeyError
         └── ConversionError
 
@@ -71,6 +72,39 @@ class XMLFileNotFoundError(Normattiva2MDError):
     """
 
     pass
+
+
+class ActMismatchError(Normattiva2MDError):
+    """
+    Sollevata quando Normattiva restituisce un atto diverso da quello richiesto.
+
+    Succede quando l'URN richiesta non esiste: il sito può rispondere con un
+    altro atto che ha lo stesso numero e lo stesso anno.
+
+    Attributes:
+        requested: URN richiesta
+        received: URN dell'atto ricevuto
+        title: titolo dell'atto ricevuto
+
+    Examples:
+        >>> from normattiva2md import convert_url, ActMismatchError
+        >>>
+        >>> try:
+        ...     result = convert_url("https://...")
+        ... except ActMismatchError as e:
+        ...     print(f"Ricevuto {e.received} invece di {e.requested}")
+    """
+
+    def __init__(self, requested, received, title=""):
+        self.requested = requested
+        self.received = received
+        self.title = title
+        super().__init__(
+            f"Richiesto {requested}, ma Normattiva ha restituito {received}"
+            + (f' ("{title}")' if title else "")
+            + ". L'atto richiesto potrebbe non essere su Normattiva, oppure "
+            "l'URN potrebbe avere autorità, tipo o data sbagliati"
+        )
 
 
 class APIKeyError(Normattiva2MDError):

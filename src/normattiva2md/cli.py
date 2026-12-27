@@ -204,6 +204,7 @@ def print_rich_help():
     sys.exit(0)
 
 
+from .act_identity import verify_downloaded_act
 from .utils import sanitize_output_path, generate_snake_case_filename, load_env_file
 from .normattiva_api import (
     is_normattiva_url,
@@ -215,6 +216,7 @@ from .normattiva_api import (
     download_akoma_ntoso_via_opendata,
 )
 from .exa_api import lookup_normattiva_url
+from .exceptions import ActMismatchError
 from .akoma_utils import parse_article_reference
 from .xml_parser import construct_article_eid
 from .markdown_converter import convert_akomantoso_to_markdown_improved
@@ -741,6 +743,18 @@ def main():
                         file=sys.stderr,
                     )
                     sys.exit(1)
+
+            # L'atto scaricato è quello richiesto?
+            try:
+                for warning in verify_downloaded_act(input_source, xml_temp_path):
+                    print(f"⚠️  {warning}", file=sys.stderr)
+            except ActMismatchError as e:
+                print(f"❌ {e}", file=sys.stderr)
+                if args.keep_xml:
+                    print(f"File XML mantenuto: {xml_temp_path}", file=sys.stderr)
+                else:
+                    os.remove(xml_temp_path)
+                sys.exit(1)
 
             # Converti a Markdown
             if not quiet_mode:

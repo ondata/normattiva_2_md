@@ -1,0 +1,626 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:ns2="http://data.europa.eu/eli/ontology#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <act name="monovigente">
+        <meta>
+            <identification source="">
+                <FRBRWork>
+                    <FRBRthis value="/akn/it/act/decreto_legislativo/stato/2005-03-07/82/!main" />
+                    <FRBRuri value="/akn/it/act/decreto_legislativo/stato/2005-03-07/82" />
+                    <FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legislativo:2005-03-07;82" />
+                    <FRBRalias name="eli" value="eli/id/2005/05/16/005G0104/CONSOLIDATED/20261224" />
+                    <FRBRdate date="2005-03-07" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <FRBRcountry value="it" />
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/it/act/decreto_legislativo/stato/2005-03-07/82/ita@2026-12-24/!main" />
+                    <FRBRuri value="/akn/it/act/decreto_legislativo/stato/2005-03-07/82/ita@2026-12-24" />
+                    <FRBRdate date="2026-12-24" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <FRBRlanguage language="ita" />
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/it/act/decreto_legislativo/stato/2005-03-07/82/ita@2026-12-24/!main.xml" />
+                    <FRBRuri value="/akn/it/act/decreto_legislativo/stato/2005-03-07/82/ita@2026-12-24.xml" />
+                    <FRBRdate date="2005-03-07" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    </FRBRManifestation>
+            </identification>
+            <publication date="2005-05-16" name="" number="112" showAs="" />
+            <proprietary source="">
+                <rdf:RDF>
+                    <rdf:Description rdf:about="na:id/2005/05/16/005G0104/CONSOLIDATED/20261224">
+                        <rdf:type rdf:resource="eli:LegalResource" />
+                        <ns2:title xml:lang="it">Codice dell'amministrazione digitale. </ns2:title>
+                        <ns2:uri_schema>http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}</ns2:uri_schema>
+                        <ns2:id_local>005G0104</ns2:id_local>
+                        <ns2:type_document rdf:resource="gu:tables/resource-type#DECRETO LEGISLATIVO" />
+                        <ns2:date_document rdf:datatype="xsd:date">2005-03-07</ns2:date_document>
+                        <ns2:version rdf:resource="gu:tables/versions#ORIGINAL" />
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2005/05/16/005G0104/CONSOLIDATED/20261224/ita">
+                        <rdf:type rdf:resource="eli:LegalExpression" />
+                        <ns2:realizes rdf:resource="na:id/2005/05/16/005G0104/CONSOLIDATED/20261224" />
+                        <ns2:is_embodied_by rdf:resource="na:id/2005/05/16/005G0104/CONSOLIDATED/20261224/ita/akn" />
+                        <ns2:language rdf:resource="http://publications.europa.eu/resource/authority/language/ITA" />
+                        <ns2:publisher_agent rdf:resource="http://www.ipzs.it" />
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2005/05/16/005G0104/CONSOLIDATED/20261224/ita/akn">
+                        <rdf:type rdf:resource="eli:format" />
+                        <ns2:format rdf:resource="http://www.iana.org/assignments/media-types/xml" />
+                    </rdf:Description>
+                </rdf:RDF>
+            </proprietary>
+        </meta>
+        <preface>
+            <p>
+                <docType>DECRETO LEGISLATIVO</docType>
+                <docDate date="2005-03-07">07 marzo 2005</docDate>
+                <docNumber>82</docNumber>
+                <docTitle>Codice dell'amministrazione digitale.
+</docTitle>
+            </p>
+            <p>
+                <authorialNote eId="atn1" placement="bottom">
+                    <p>Entrata in vigore del provvedimento: 1/1/2006.</p>
+                </authorialNote>
+            </p>
+        </preface>
+        <preamble>
+            <formula name="formulaInizialePreambolo">
+                <p>IL PRESIDENTE DELLA REPUBBLICA</p>
+            </formula>
+            <citations eId="cits_1">
+                <citation eId="cits_1__cit_1">
+                    <p>Visti gli <ref eId="ref_1" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_76">articoli 76</ref>, <ref eId="ref_2" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_87">87</ref> e <ref eId="ref_3" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_117-com2-letr">117, secondo comma, lettera r), della Costituzione</ref>;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_2">
+                <citation eId="cits_2__cit_1">
+                    <p>Visto l'<ref eId="ref_4" href="/akn/it/act/legge/stato/1988-08-23/400/!main#art_14">articolo 14 della legge 23 agosto 1988, n. 400</ref>, recante disciplina dell'attivita' di Governo e ordinamento della Presidenza del Consiglio dei Ministri;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_3">
+                <citation eId="cits_3__cit_1">
+                    <p>Visto l'<ref eId="ref_5" href="/akn/it/act/legge/stato/2003-07-29/229/!main#art_10">articolo 10 della legge 29 luglio 2003, n. 229</ref>, recante interventi in materia di qualita' della regolazione, riassetto normativo e codificazione - legge di semplificazione 2001;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_4">
+                <citation eId="cits_4__cit_1">
+                    <p>Vista la <ref eId="ref_6" href="/akn/it/act/legge/stato/1990-08-07/241/!main">legge 7 agosto 1990, n. 241</ref>, recante nuove norme in materia di procedimento amministrativo e di diritto di accesso ai documenti amministrativi;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_5">
+                <citation eId="cits_5__cit_1">
+                    <p>Visto il <ref eId="ref_7" href="/akn/it/act/decretoLegislativo/stato/1993-02-12/39/!main">decreto legislativo 12 febbraio 1993, n. 39</ref>, recante norme in materia di sistemi informativi automatizzati delle amministrazioni pubbliche, a norma dell'articolo 2, comma 1, lettera mm), della <ref eId="ref_8" href="/akn/it/act/legge/stato/1992-10-23/421/!main">legge 23 ottobre 1992, n. 421</ref>;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_6">
+                <citation eId="cits_6__cit_1">
+                    <p>Visto il <ref eId="ref_9" href="/akn/it/act/decretoLegislativo/stato/1999-07-30/300/!main">decreto legislativo 30 luglio 1999, n. 300</ref>, recante disciplina dell'attivita' di Governo e ordinamento della Presidenza del Consiglio dei Ministri;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_7">
+                <citation eId="cits_7__cit_1">
+                    <p>Visto il <ref eId="ref_10" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/2000-12-28/445/!main">testo unico delle disposizioni legislative e regolamentari in materia di documentazione amministrativa</ref> (Testo A), di cui al <ref eId="ref_11" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/2000-12-28/445/!main">decreto del Presidente della Repubblica 28 dicembre 2000, n. 445</ref>;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_8">
+                <citation eId="cits_8__cit_1">
+                    <p>Visto il <ref eId="ref_12" href="/akn/it/act/decretoLegislativo/stato/2001-03-30/165/!main">decreto legislativo 30 marzo 2001, n. 165</ref>, recante norme generali sull'ordinamento del lavoro alle dipendenze delle amministrazioni pubbliche;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_9">
+                <citation eId="cits_9__cit_1">
+                    <p>Visto il <ref eId="ref_13" href="/akn/it/act/decretoLegislativo/stato/2002-01-23/10/!main">decreto legislativo 23 gennaio 2002, n. 10</ref>, recante attuazione della <ref eId="ref_14" href="/akn/it/act/direttivaUe/eu/1999/93/!main">direttiva 1999/93/CE</ref> relativa ad un quadro comunitario per le firme elettroniche;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_10">
+                <citation eId="cits_10__cit_1">
+                    <p>Visto il <ref eId="ref_15" href="/akn/it/act/decretoLegislativo/stato/2003-06-30/196/!main">decreto legislativo 30 giugno 2003, n. 196</ref>, recante <ref eId="ref_16" href="/akn/it/act/decretoLegislativo/stato/2003-06-30/196/!main">codice in materia di protezione dei dati personali</ref>;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_11">
+                <citation eId="cits_11__cit_1">
+                    <p>Vista la <ref eId="ref_17" href="/akn/it/act/legge/stato/2004-01-09/4/!main">legge 9 gennaio 2004, n. 4</ref>, recante disposizioni per favorire l'accesso dei soggetti disabili agli strumenti informatici;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_12">
+                <citation eId="cits_12__cit_1">
+                    <p>Visto il <ref eId="ref_18" href="/akn/it/act/decretoLegislativo/stato/2004-02-20/52/!main">decreto legislativo 20 febbraio 2004, n. 52</ref>, recante attuazione della <ref eId="ref_19" href="/akn/it/act/direttivaUe/eu/2001/115/!main">direttiva 2001/115/CE</ref> che semplifica ed armonizza le modalita' di fatturazione in materia di IVA;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_13">
+                <citation eId="cits_13__cit_1">
+                    <p>Vista la preliminare deliberazione del Consiglio dei Ministri, adottata nella riunione dell'11 novembre 2004;</p>
+                </citation>
+            </citations>
+            <p>Esperita la procedura di notifica alla Commissione europea di cui alla <ref eId="ref_20" href="/akn/it/act/direttivaUe/eu/1998/34/!main">direttiva 98/34/CE del Parlamento europeo e del Consiglio, del 22 giugno 1998</ref>, modificata dalla <ref eId="ref_21" href="/akn/it/act/direttivaUe/eu/1998/48/!main">direttiva 98/48/CE del Parlamento europeo e del Consiglio, del 20 luglio 1998</ref>, attuata dalla <ref eId="ref_22" href="/akn/it/act/legge/stato/1986-06-21/317/!main">legge 21 giugno 1986, n. 317</ref>, cosi' come modificata dal <ref eId="ref_23" href="/akn/it/act/decretoLegislativo/stato/2000-11-23/427/!main">decreto legislativo 23 novembre 2000, n. 427</ref>;</p>
+            <p>Acquisito il parere della Conferenza unificata, ai sensi dell'<ref eId="ref_24" href="/akn/it/act/decretoLegislativo/stato/1997-08-28/281/!main#art_8">articolo 8, del decreto legislativo 28 agosto 1997, n. 281</ref>, espresso nella riunione del 13 gennaio 2005;</p>
+            <p>Sentito il Garante per la protezione dei dati personali;</p>
+            <p>Udito il parere del Consiglio di Stato, espresso dalla Sezione consultiva per gli atti normativi nell'adunanza del 7 febbraio 2005;</p>
+            <p>Acquisito il parere delle competenti Commissioni della Camera dei deputati e del Senato della Repubblica;</p>
+            <citations eId="cits_14">
+                <citation eId="cits_14__cit_1">
+                    <p>Vista la deliberazione del Consiglio dei Ministri, adottata nella riunione del 4 marzo 2005;</p>
+                </citation>
+            </citations>
+            <p>Sulla proposta del Ministro per l'innovazione e le tecnologie, di concerto con il Ministro per la funzione pubblica, con il Ministro dell'economia e delle finanze, con il Ministro dell'interno, con il Ministro della giustizia, con il Ministro delle attivita' produttive e con il Ministro delle comunicazioni;</p>
+            <formula name="formulaFinalePreambolo">
+                <p>Emana il seguente decreto legislativo:</p>
+            </formula>
+        </preamble>
+        <body>
+            <chapter eId="chp_I">
+                <num>-</num>
+                <heading>Capo I PRINCIPI GENERALI Sezione I Definizioni, finalita' e ambito di applicazione</heading>
+                <article eId="art_1">
+                    <num>Art. 1.</num>
+                    <heading> Definizioni</heading>
+                    <paragraph eId="art_1__para_1">
+                        <num>1.</num>
+                        <list>
+                            <intro eId="art_1__para_1__intro_1">
+                                <p>Ai fini del presente codice si intende per: 
+ 0a) AgID: l'Agenzia per l'Italia digitale di cui all'<ref eId="content__ref_25" href="/akn/it/act/decretoLegge/stato/2012-06-22/83/!main#art_19">articolo 19 del decreto-legge 22 giugno 2012, n. 83</ref>, convertito, con modificazioni, dalla <ref eId="content__ref_26" href="/akn/it/act/legge/stato/2012-08-07/134/!main">legge 7 agosto 2012, n. 134</ref>; 
+ </p>
+                            </intro>
+                            <point eId="art_1__para_1.__point_a">
+                                <num>a)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_27" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_b">
+                                <num>b)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_28" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_c">
+                                <num>c)</num>
+                                <content>
+                                    <p>carta d'identita' elettronica: il documento d'identita' munito di elementi per l'identificazione fisica del titolare rilasciato su supporto informatico dalle amministrazioni comunali con la prevalente finalita' di dimostrare l'identita' anagrafica del suo titolare; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_d">
+                                <num>d)</num>
+                                <content>
+                                    <p>carta nazionale dei servizi: il documento rilasciato su supporto informatico per consentire l'accesso per via telematica ai servizi erogati dalle pubbliche amministrazioni; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_e">
+                                <num>e)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_29" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_f">
+                                <num>f)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_30" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_g">
+                                <num>g)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_31" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_h">
+                                <num>h)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_32" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_i">
+                                <num>i)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_33" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_i-bis">
+                                <num>i-bis)</num>
+                                <content>
+                                    <p>copia informatica di documento analogico: il documento informatico avente contenuto identico a quello del documento analogico da cui e' tratto; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_i-ter">
+                                <num>i-ter)</num>
+                                <content>
+                                    <p>copia per immagine su supporto informatico di documento analogico: il documento informatico avente contenuto e forma identici a quelli del documento analogico da cui e' tratto; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_i-quater">
+                                <num>i-quater)</num>
+                                <content>
+                                    <p>copia informatica di documento informatico: il documento informatico avente contenuto identico a quello del documento da cui e' tratto su supporto informatico con diversa sequenza di valori binari; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_i-quinquies">
+                                <num>i-quinquies)</num>
+                                <content>
+                                    <p>duplicato informatico: il documento informatico ottenuto mediante la memorizzazione, sullo stesso dispositivo o su dispositivi diversi, della medesima sequenza di valori binari del documento originario; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_i-sexies">
+                                <num>i-sexies)</num>
+                                <content>
+                                    <p>dati territoriali: i dati che attengono, direttamente o indirettamente, a una localita' o a un'area geografica specifica; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_l">
+                                <num>l)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_34" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_l-bis">
+                                <num>l-bis)</num>
+                                <content>
+                                    <p>formato aperto: un formato di dati reso pubblico, documentato esaustivamente e neutro rispetto agli strumenti tecnologici necessari per la fruizione dei dati stessi; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_l-ter">
+                                <num>l-ter)</num>
+                                <content>
+                                    <p>dati di tipo aperto: i dati che presentano le seguenti caratteristiche: 1) sono disponibili secondo i termini di una licenza o di una previsione normativa che ne permetta l'utilizzo da parte di chiunque, anche per finalita' commerciali, in formato disaggregato;
+2) sono accessibili attraverso le tecnologie dell'informazione e della comunicazione, ivi comprese le reti telematiche pubbliche e private, in formati aperti ai sensi della lettera l-bis), sono adatti all'utilizzo automatico da parte di programmi per elaboratori e sono provvisti dei relativi metadati; 3) sono resi disponibili gratuitamente attraverso le tecnologie dell'informazione e della comunicazione, ivi comprese le reti telematiche pubbliche e private, oppure sono resi disponibili ai costi marginali sostenuti per la loro riproduzione e divulgazione salvo quanto previsto dall'<ref eId="content__ref_35" href="/akn/it/act/decretoLegislativo/stato/2006-01-24/36/!main#art_7">articolo 7 del decreto legislativo 24 gennaio 2006, n. 36</ref>;</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_m">
+                                <num>m)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_36" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_n">
+                                <num>n)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_37" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_n-bis">
+                                <num>n-bis)</num>
+                                <content>
+                                    <p>Riutilizzo: uso del dato di cui all'<ref eId="content__ref_38" href="/akn/it/act/decretoLegislativo/stato/2006-01-24/36/!main#art_2-com1-lete">articolo 2, comma 1, lettera e), del decreto legislativo 24 gennaio 2006, n. 36</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_n-ter">
+                                <num>n-ter)</num>
+                                <content>
+                                    <p>domicilio digitale: un indirizzo elettronico eletto presso un servizio di posta elettronica certificata o un servizio elettronico di recapito certificato qualificato, come definito dal regolamento (UE) 23 luglio 2014 n. 910 del Parlamento europeo e del Consiglio in materia di identificazione elettronica e servizi fiduciari per le transazioni elettroniche nel mercato interno e che abroga la <ref eId="content__ref_39" href="/akn/it/act/direttivaUe/eu/1999/93/!main">direttiva 1999/93/CE</ref>, di seguito "Regolamento eIDAS",valido ai fini delle comunicazioni elettroniche aventi valore legale;</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_n-quater">
+                                <num>n-quater)</num>
+                                <content>
+                                    <p>servizio in rete o on-line: qualsiasi servizio di una amministrazione pubblica fruibile a distanza per via elettronica;</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_o">
+                                <num>o)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_40" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_p">
+                                <num>p)</num>
+                                <content>
+                                    <p>documento informatico: il documento elettronico che contiene la rappresentazione informatica di atti, fatti o dati giuridicamente rilevanti; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_p-bis">
+                                <num>p-bis)</num>
+                                <content>
+                                    <p>documento analogico: la rappresentazione non informatica di atti, fatti o dati giuridicamente rilevanti; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_q">
+                                <num>q)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_41" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_q-bis">
+                                <num>q-bis)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_42" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_r">
+                                <num>r)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_43" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_s">
+                                <num>s)</num>
+                                <content>
+                                    <p>firma digitale: un particolare tipo di firma qualificata basata su un su un sistema di chiavi crittografiche, una pubblica e una privata, correlate tra loro, che consente al titolare <ins eId="ins_4">((di firma elettronica))</ins> tramite la chiave privata <ins eId="ins_5">((e a un soggetto terzo))</ins> tramite la chiave pubblica, rispettivamente, di rendere manifesta e di verificare la provenienza e l'integrita' di un documento informatico o di un insieme di documenti informatici; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_t">
+                                <num>t)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_44" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_u">
+                                <num>u)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_45" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_u-bis">
+                                <num>u-bis)</num>
+                                <content>
+                                    <p>gestore di posta elettronica certificata: il soggetto che presta servizi di trasmissione dei documenti informatici mediante la posta elettronica certificata; 
+ u-ter)LETTERA SOPPRESSA DAL <ref eId="content__ref_46" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+ u-quater) identita' digitale: la rappresentazione informatica della corrispondenza tra un utente e i suoi attributi identificativi, verificata attraverso l'insieme dei dati raccolti e registrati in forma digitale secondo le modalita' fissate nel decreto attuativo dell'articolo 64; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_v">
+                                <num>v)</num>
+                                <content>
+                                    <p>originali non unici: i documenti per i quali sia possibile risalire al loro contenuto attraverso altre scritture o documenti di cui sia obbligatoria la conservazione, anche se in possesso di terzi; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_v-bis">
+                                <num>v-bis)</num>
+                                <content>
+                                    <p>posta elettronica certificata: sistema di comunicazione in grado di attestare l'invio e l'avvenuta consegna di un messaggio di posta elettronica e di fornire ricevute opponibili ai terzi; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_z">
+                                <num>z)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_47" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_aa">
+                                <num>aa)</num>
+                                <content>
+                                    <p>titolare <ins eId="ins_6">((di firma elettronica))</ins>: la persona fisica cui e' attribuita la firma elettronica e che ha accesso ai dispositivi per la <ins eId="ins_7">((sua))</ins> creazione <ins eId="ins_8">((nonche' alle applicazioni per la sua apposizione))</ins> della firma elettronica; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_bb">
+                                <num>bb)</num>
+                                <content>
+                                    <p>LETTERA SOPPRESSA DAL <ref eId="content__ref_48" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_cc">
+                                <num>cc)</num>
+                                <content>
+                                    <p>titolare del dato: uno dei soggetti di cui all'articolo 2, comma 2, che ha originariamente formato per uso proprio o commissionato ad altro soggetto il documento che rappresenta il dato, o che ne ha la disponibilita'; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_dd">
+                                <num>dd)</num>
+                                <content>
+                                    <p>interoperabilita': caratteristica di un sistema informativo, le cui interfacce sono pubbliche e aperte, di interagire in maniera automatica con altri sistemi informativi per lo scambio di informazioni e l'erogazione di servizi; 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_ee">
+                                <num>ee)</num>
+                                <content>
+                                    <p>cooperazione applicativa: la parte del Sistema Pubblico di Connettivita' finalizzata all'interazione tra i sistemi informatici dei soggetti partecipanti, per garantire l'integrazione dei metadati, delle informazioni, dei processi e procedimenti amministrativi.)) 
+</p>
+                                </content>
+                            </point>
+                            <point eId="art_1__para_1.__point_ff">
+                                <num>ff)</num>
+                                <content>
+                                    <p>Linee guida: le regole tecniche e di indirizzo adottate secondo il procedimento di cui all'articolo 71.</p>
+                                </content>
+                            </point>
+                        </list>
+                    </paragraph>
+                    <paragraph eId="art_1__para_1-bis">
+                        <num>1-bis.</num>
+                        <content>
+                            <p>Ai fini del presente Codice, valgono le definizioni di cui all'articolo 3 del Regolamento eIDAS; 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_1__para_1-ter">
+                        <num>1-ter.</num>
+                        <content>
+                            <p>Ove la legge consente l'utilizzo della posta elettronica certificata e' ammesso anche l'utilizzo di altro servizio elettronico di recapito certificato <ins eId="ins_10">((qualificato ai sensi degli articoli 3, numero 37), e 44 del Regolamento eIDAS))</ins>. 
+</p>
+                        </content>
+                    </paragraph>
+                </article>
+                </chapter>
+            <chapter eId="chp_II">
+                <num>-</num>
+                <heading>Sezione II ((Carta della cittadinanza digitale))</heading>
+                </chapter>
+            <chapter eId="chp_III">
+                <num>-</num>
+                <heading>Sezione III Organizzazione delle pubbliche amministrazioni Rapporti fra Stato, Regioni e autonomie locali</heading>
+                </chapter>
+            <chapter eId="chp_IV">
+                <num>-</num>
+                <heading>Capo II ((DOCUMENTO INFORMATICO, FIRME ELETTRONICHE, SERVIZI FIDUCIARI E TRASFERIMENTI DI FONDI)) Sezione I Documento informatico</heading>
+                </chapter>
+            <chapter eId="chp_V">
+                <num>-</num>
+                <heading>Sezione II ((Firme elettroniche, certificati e prestatori di servizi fiduciari))</heading>
+                </chapter>
+            <chapter eId="chp_VI">
+                <num>-</num>
+                <heading>Sezione III ((Trasferimenti di fondi, libri e scritture))</heading>
+                </chapter>
+            <chapter eId="chp_VII">
+                <num>-</num>
+                <heading>Capo III ((GESTIONE, CONSERVAZIONE E
+ACCESSIBILITA' DEI DOCUMENTI E FASCICOLI INFORMATICI)) ((Sezione I Documenti della pubblica amministrazione))</heading>
+                </chapter>
+            <chapter eId="chp_VIII">
+                <num>-</num>
+                <heading>((Sezione II Gestione e conservazione dei documenti))</heading>
+                </chapter>
+            <chapter eId="chp_IX">
+                <num>-</num>
+                <heading>Capo IV TRASMISSIONE INFORMATICA DEI DOCUMENTI</heading>
+                </chapter>
+            <chapter eId="chp_X">
+                <num>-</num>
+                <heading>Capo V DATI DELLE PUBBLICHE AMMINISTRAZIONI ((, IDENTITA' DIGITALI, ISTANZE E SERVIZI ONLINE)) Sezione I Dati delle pubbliche amministrazioni</heading>
+                <article eId="art_52">
+                    <num>Art. 52.</num>
+                    <heading />
+                    <paragraph>
+                        <content>
+                            <p>
+ (Accesso telematico e riutilizzo dei dati <ins eId="ins_206">((...))</ins> ). 
+ 
+ </p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_52__para_1">
+                        <num>1.</num>
+                        <content>
+                            <p>COMMA ABROGATO DAL <ref eId="content__ref_266" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_52__para_2">
+                        <num>2.</num>
+                        <content>
+                            <p>I dati e i documenti che <ins eId="ins_207">((i soggetti di cui all'articolo 2, comma 2,))</ins> pubblicano, con qualsiasi modalita', senza l'espressa adozione di una licenza di cui all'<ref eId="content__ref_267" href="/akn/it/act/decretoLegislativo/stato/2006-01-24/36/!main#art_2-com1-leth">articolo 2, comma 1, lettera h), del decreto legislativo 24 gennaio 2006, n. 36</ref>, si intendono rilasciati come dati di tipo aperto ai sensi <ins eId="ins_208">((all'articolo 1, comma 1, lettere l-bis) e l-ter),))</ins> del presente Codice, ad eccezione dei casi in cui la pubblicazione riguardi dati personali del presente Codice. <ins eId="ins_209">((PERIODO SOPPRESSO DAL D.LGS. 13 DICEMBRE 2017, N. 217))</ins>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_52__para_3">
+                        <num>3.</num>
+                        <content>
+                            <p>Nella definizione dei capitolati o degli schemi dei contratti di appalto relativi a prodotti e servizi che comportino <ins eId="ins_210">((la formazione, la raccolta e la gestione di dati, i soggetti di cui all'articolo 2, comma 2, prevedono clausole idonee a consentirne l'utilizzazione in conformita' a quanto previsto dall'articolo 50))</ins>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_52__para_4">
+                        <num>4.</num>
+                        <content>
+                            <p>Le attivita' volte a garantire l'accesso telematico e il riutilizzo dei dati delle pubbliche amministrazioni rientrano tra i parametri di valutazione della performance dirigenziale <ins eId="ins_211">((...))</ins>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_52__para_5">
+                        <num>5.</num>
+                        <content>
+                            <p>
+                                <ins eId="ins_212">((COMMA ABROGATO DAL D.LGS. 13 DICEMBRE 2017, N. 217))</ins>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_52__para_6">
+                        <num>6.</num>
+                        <content>
+                            <p>
+                                <ins eId="ins_213">((COMMA ABROGATO DAL D.LGS. 13 DICEMBRE 2017, N. 217))</ins>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_52__para_7">
+                        <num>7.</num>
+                        <content>
+                            <p>
+                                <ins eId="ins_214">((COMMA ABROGATO DAL D.LGS. 13 DICEMBRE 2017, N. 217))</ins>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_52__para_8">
+                        <num>8.</num>
+                        <content>
+                            <p>COMMA ABROGATO DAL <ref eId="content__ref_268" href="/akn/it/act/decretoLegislativo/stato/2016-08-26/179/!main">D.LGS. 26 AGOSTO 2016, N. 179</ref>. 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph eId="art_52__para_9">
+                        <num>9.</num>
+                        <content>
+                            <p>L'Agenzia svolge le attivita' indicate dal presente articolo con le risorse umane, strumentali, e finanziarie previste a legislazione vigente.(19) 
+</p>
+                        </content>
+                    </paragraph>
+                    <paragraph>
+                        <content>
+                            <p>--------------</p>
+                            <p>AGGIORNAMENTO (19)</p>
+                            <p>
+ Il <ref eId="269" href="/akn/it/act/decretoLegge/stato/2012-10-18/179/!main">D.L. 18 ottobre 2012, n. 179</ref>, convertito con modificazioni dalla <ref eId="270" href="/akn/it/act/legge/stato/2012-12-17/221/!main">L. 17 dicembre 2012, n. 221</ref>, ha disposto (con l'art. 9, comma 3) che "In sede di prima applicazione, i regolamenti di cui all'articolo 52, comma 1, del citato <ref eId="271" href="/akn/it/act/decretoLegislativo/stato/2005/82/!main">decreto legislativo n. 82 del 2005</ref>, come sostituito dal comma 1 del presente articolo, sono pubblicati entro 120 giorni dalla data di entrata in vigore della legge di conversione del presente decreto-legge. Con riferimento ai documenti e ai dati gia' pubblicati, la disposizione di cui all'articolo 52, comma 2, del citato <ref eId="272" href="/akn/it/act/decretoLegislativo/stato/2005/82/!main">decreto legislativo n. 82 del 2005</ref>, trova applicazione entro novanta giorni dalla data di entrata in vigore della legge di conversione del presente decreto." </p>
+                        </content>
+                    </paragraph>
+                </article>
+                </chapter>
+            <chapter eId="chp_XI">
+                <num>-</num>
+                <heading>Sezione II Fruibilita' dei dati</heading>
+                </chapter>
+            <chapter eId="chp_XII">
+                <num>-</num>
+                <heading>Sezione III ((Identita' digitali,
+istanze e servizi online))</heading>
+                </chapter>
+            <chapter eId="chp_XIII">
+                <num>-</num>
+                <heading>((...))</heading>
+                </chapter>
+            <chapter eId="chp_XIV">
+                <num>-</num>
+                <heading>Capo VI SVILUPPO, ACQUISIZIONE E RIUSO DI SISTEMI INFORMATICI NELLE PUBBLICHE AMMINISTRAZIONI</heading>
+                </chapter>
+            <chapter eId="chp_XV">
+                <num>-</num>
+                <heading>Capo VII REGOLE TECNICHE</heading>
+                </chapter>
+            <chapter eId="chp_XVI">
+                <num>-</num>
+                <heading>Capo VIII ((SISTEMA PUBBLICO DI CONNETTIVITA'))</heading>
+                </chapter>
+            <chapter eId="chp_XVII">
+                <num>-</num>
+                <heading>((Capo IX)) DISPOSIZIONI TRANSITORIE FINALI E ABROGAZIONI</heading>
+                </chapter>
+        </body>
+        </act>
+</akomaNtoso>

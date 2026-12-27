@@ -22,6 +22,7 @@ API usage:
 from .api import Converter, convert_url, convert_xml, search_law
 from .constants import VERSION
 from .exceptions import (
+    ActMismatchError,
     APIKeyError,
     ConversionError,
     InvalidURLError,
@@ -44,6 +45,7 @@ __all__ = [
     "Normattiva2MDError",
     "InvalidURLError",
     "XMLFileNotFoundError",
+    "ActMismatchError",
     "APIKeyError",
     "ConversionError",
     # Version

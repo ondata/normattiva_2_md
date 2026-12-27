@@ -24,6 +24,7 @@ import tempfile
 import xml.etree.ElementTree as ET
 from typing import Dict, List, Optional
 
+from .act_identity import verify_downloaded_act
 from .constants import AKN_NAMESPACE
 from .exceptions import (
     APIKeyError,
@@ -77,6 +78,7 @@ def convert_url(
 
     Raises:
         InvalidURLError: URL non valido o dominio non permesso
+        ActMismatchError: Normattiva ha restituito un atto diverso da quello richiesto
         ConversionError: Errore grave durante conversione
 
     Examples:
@@ -152,6 +154,9 @@ def convert_url(
             if not success:
                 logger.warning(f"Download fallito per {url}")
                 return None
+
+        for warning in verify_downloaded_act(normalized_url, xml_path):
+            logger.warning(warning)
 
         # Add article to metadata if specified
         if article:
