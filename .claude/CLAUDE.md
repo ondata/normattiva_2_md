@@ -127,6 +127,8 @@ pip install .
 - Numbered paragraphs: `1. Text content`
 - Lists: Markdown bullet lists with `- a) item text`
 - Legislative changes: Wrapped in `((modified text))`
+- Tables: Markdown tables, in place; a table drawn with characters in a single cell becomes a code block
+- Attachments: `### Art. X` when the text starts with it, otherwise the name given by Normattiva (`### Allegato I.7 - Art. 15`)
 
 ### Text Cleaning
 

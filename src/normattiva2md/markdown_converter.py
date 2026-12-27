@@ -191,6 +191,7 @@ def process_content_with_paragraphs(content_element, ns, cross_references=None, 
     """
     Process a <content> element that may contain multiple <p> elements.
     Treats each <p> as a block-level element with appropriate spacing.
+    Tables are kept in place, separated from the text by an empty line.
 
     Args:
         content_element: The <content> XML element
@@ -204,17 +205,30 @@ def process_content_with_paragraphs(content_element, ns, cross_references=None, 
     if content_element is None:
         return ""
 
-    # Check if content has <p> children
-    p_elements = content_element.findall("./akn:p", ns)
+    # Check if content has <p> or <table> children
+    table_tag = f"{{{ns['akn']}}}table"
+    blocks = [
+        child
+        for child in content_element
+        if child.tag in (f"{{{ns['akn']}}}p", table_tag)
+    ]
 
-    if not p_elements:
-        # No <p> children, process normally
+    if not blocks:
+        # No block children, process normally
         return clean_text_content(content_element, cross_references)
 
-    # Process each <p> separately
+    # Process each block separately
     parts = []
+    after_table = False
     skip_aggiornamento = False
-    for p_elem in p_elements:
+    for p_elem in blocks:
+        if p_elem.tag == table_tag:
+            table = process_table(p_elem, ns, cross_references)
+            if table and not (skip_aggiornamento and no_notes):
+                parts.append(f"\n\n{table}")
+                after_table = True
+            continue
+
         p_text = clean_text_content(p_elem, cross_references).strip()
 
         # Skip empty, dash-only, or parentheses-only lines
@@ -234,10 +248,13 @@ def process_content_with_paragraphs(content_element, ns, cross_references=None, 
                 continue
             skip_aggiornamento = False
             # Regular text - add with space if not first
-            if parts:
+            if after_table:
+                parts.append(f"\n\n{p_text}")
+            elif parts:
                 parts.append(f" {p_text}")
             else:
                 parts.append(p_text)
+        after_table = False
 
     return "".join(parts)
 
@@ -683,7 +700,11 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
             heading_level = "##"
         attachment_fragments.append(f"{heading_level} {clean_heading}\n\n")
     else:
-        attachment_fragments.append("### Allegato\n\n")
+        # "Allegato I.7-art. 15" -> "Allegato I.7 - Art. 15"
+        doc = attachment_element.find("./akn:doc", ns)
+        name = " ".join(doc.get("name", "").split()) if doc is not None else ""
+        name = name.replace("-art. ", " - Art. ")
+        attachment_fragments.append(f"### {name or 'Allegato'}\n\n")
 
     # Process attachment content (similar to body processing)
     main_body = attachment_element.find(".//akn:mainBody", ns)
@@ -694,7 +715,14 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                 # Process paragraph content with support for multiple <p> elements
                 para_content = paragraph.find("./akn:content", ns)
                 text = process_content_with_paragraphs(para_content, ns, cross_references, no_notes=no_notes) if para_content is not None else ""
-                
+                # Dalla prima tabella in poi il testo resta com'è: le regole che
+                # seguono, per i titoli, riducono gli a capo a spazi
+                table_start = re.search(r"\n\n(?=\||```)", text)
+                tail = ""
+                if table_start:
+                    tail = text[table_start.end():]
+                    text = text[:table_start.start()]
+
                 heading_removed = False
                 if text and clean_heading:
                     normalized = re.sub(r"\s+", " ", text).strip()
@@ -721,7 +749,7 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                                 text = normalized[len(title) :].lstrip()
                         if normalized and normalized == normalized.upper() and len(normalized) <= 80:
                             attachment_fragments.append(f"## {normalized}\n\n")
-                            continue
+                            text = ""
                 if text:
                     art_match = re.match(
                         r"^Art\.?\s*(?P<num>\d+[A-Za-z-]*(?:[./]\d+)?)\.?\s*"
@@ -749,6 +777,8 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                             attachment_fragments.append(f"{body}\n\n")
                     else:
                         attachment_fragments.append(f"{text}\n\n")
+                if tail:
+                    attachment_fragments.append(f"{tail}\n\n")
             return attachment_fragments
 
         for child in main_body:
@@ -775,6 +805,8 @@ def process_table(table_element, ns, cross_references=None):
     """
     Convert an Akoma Ntoso table element to basic Markdown table format.
     This is a simplified implementation that extracts text content.
+    A single multi-line cell is a table drawn with characters: it becomes a code
+    block, to keep its columns aligned.
     """
     table_rows = []
 
@@ -783,36 +815,35 @@ def process_table(table_element, ns, cross_references=None):
     if not rows:
         return ""
 
+    cell_tags = (f"{{{ns['akn']}}}td", f"{{{ns['akn']}}}th")
     for row in rows:
-        row_cells = []
-        # Find all cells in this row (td or th)
-        cells = row.findall("./akn:td", ns) + row.findall("./akn:th", ns)
-        if not cells:
-            continue
-
-        for cell in cells:
-            cell_text = clean_text_content(cell, cross_references)
-            # Escape pipe characters in cell content
-            cell_text = cell_text.replace("|", "\\|")
-            row_cells.append(cell_text)
-
-        if row_cells:
-            table_rows.append("| " + " | ".join(row_cells) + " |")
+        cells = [cell for cell in row if cell.tag in cell_tags]
+        if cells:
+            table_rows.append(cells)
 
     if not table_rows:
         return ""
 
-    # Create markdown table with header separator
-    markdown_table = "\n".join(table_rows[:1])  # First row as header
-    if len(table_rows) > 1:
-        # Add separator row
-        num_cols = table_rows[0].count("|") - 1
-        separator = "| " + " | ".join(["---"] * num_cols) + " |"
-        markdown_table += "\n" + separator
-        # Add remaining rows
-        markdown_table += "\n" + "\n".join(table_rows[1:])
+    if len(table_rows) == 1 and len(table_rows[0]) == 1:
+        drawing = "".join(table_rows[0][0].itertext()).strip()
+        lines = [line.rstrip() for line in drawing.splitlines()]
+        if len(lines) > 1 and re.search(r"[-=_]{5}", drawing):
+            return "\n".join(["```", *lines, "```"])
 
-    return markdown_table
+    # Create markdown table: first row as header, short rows filled with empty cells
+    num_cols = max(len(cells) for cells in table_rows)
+    markdown_rows = []
+    for cells in table_rows:
+        # Escape pipe characters in cell content
+        texts = [
+            clean_text_content(cell, cross_references).replace("|", "\\|")
+            for cell in cells
+        ]
+        texts += [""] * (num_cols - len(texts))
+        markdown_rows.append("| " + " | ".join(texts) + " |")
+    markdown_rows.insert(1, "| " + " | ".join(["---"] * num_cols) + " |")
+
+    return "\n".join(markdown_rows)
 
 def process_article(
     article_element, markdown_content_list, ns, level=2, cross_references=None, no_notes=False
@@ -890,7 +921,11 @@ def process_article(
                 if para_num_element is not None and paragraph_text:
                     # Remove double dots from paragraph numbering and ensure single dot
                     para_num = para_num_element.text.strip().rstrip(".")
-                    markdown_content_list.append(f"{para_num}. {paragraph_text}\n\n")
+                    # A paragraph may start with a table, on its own lines
+                    space = "" if paragraph_text.startswith("\n") else " "
+                    markdown_content_list.append(
+                        f"{para_num}.{space}{paragraph_text}\n\n"
+                    )
                 elif paragraph_text:
                     # If no number but there's text, just append the text
                     markdown_content_list.append(f"{paragraph_text}\n\n")

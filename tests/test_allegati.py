@@ -13,13 +13,18 @@ import test_identita_atto as base
 from normattiva2md import convert_url, convert_xml, multi_document
 from normattiva2md.akoma_utils import parse_annex_reference, parse_article_reference
 from normattiva2md.constants import AKN_NAMESPACE
-from normattiva2md.markdown_converter import process_attachment
+from normattiva2md.markdown_converter import (
+    generate_markdown_text,
+    process_attachment,
+    process_table,
+)
 from normattiva2md.validation import StructureComparer
 from normattiva2md.xml_parser import construct_article_eid
 
 CIVILE = "urn:nir:stato:regio.decreto:1942-03-16;262"
 AMMINISTRATIVO = "urn:nir:stato:decreto.legislativo:2010-07-02;104"
 PROCEDURA = "urn:nir:stato:regio.decreto:1940-10-28;1443"
+CONTRATTI = "urn:nir:stato:decreto.legislativo:2023-03-31;36"
 
 
 class TestCliAllegati(base.CliTestCase):
@@ -197,6 +202,119 @@ class TestTitoli(unittest.TestCase):
         markdown = self.convert("Indice generale", text + "Art. 1. Giurisdizione")
         self.assertNotIn("# Art.", markdown)
         self.assertIn("Art. 1. Giurisdizione", markdown)
+
+
+class TestTabelle(base.CliTestCase):
+    """Tabelle e titoli del codice dei contratti pubblici (D.Lgs. 36/2023)"""
+
+    def convert(self, *options):
+        code, stdout, stderr = self.run_cli(
+            CONTRATTI, "contratti_pubblici", "-q", *options
+        )
+        self.assertEqual(code, 0, stderr)
+        return stdout
+
+    def test_tabella_in_un_allegato(self):
+        self.assertIn(
+            "### Allegato I.4-Tabella A\n\n"
+            "Tabella A Valori dell'imposta di bollo\n\n"
+            "| Fascia di importo contratto (valori in euro) "
+            "| Imposta (valori in euro) |\n"
+            "| --- | --- |\n"
+            "| < 40.000 | esente |\n",
+            self.convert(),
+        )
+
+    def test_tabella_disegnata_con_caratteri(self):
+        """Una sola cella con più righe: le righe restano allineate"""
+        markdown = self.convert()
+        self.assertIn("\n\n```\n+=====", markdown)
+        self.assertRegex(
+            markdown,
+            r"\n\|           \| Descrizione singole prestazione +\| Aliquote \|\n",
+        )
+        self.assertIn("\n```\n\nNota di lettura", markdown)
+        self.assertEqual(markdown.count("```"), 2)
+
+    def test_titoli_dal_nome_dell_allegato(self):
+        markdown = self.convert()
+        self.assertIn("### Allegato I.7 - Art. 15\n\nArticolo 15.", markdown)
+        self.assertIn("### Allegato I.13-Tabella A\n", markdown)
+        self.assertNotIn("### Allegato\n", markdown)
+
+    def test_validate_conta_gli_articoli_con_il_nome_dell_allegato(self):
+        code, _, stderr = self.run_cli(
+            CONTRATTI, "contratti_pubblici", "--validate", "-o", self.output
+        )
+        self.assertEqual(code, 0, stderr)
+        self.assertIn("PASS (Article count matches: 2)", stderr)
+
+    def test_senza_nome(self):
+        root = ET.fromstring(
+            f'<attachment xmlns="{AKN_NAMESPACE["akn"]}"><doc><mainBody><paragraph>'
+            "<content><p>Testo</p></content></paragraph></mainBody></doc></attachment>"
+        )
+        markdown = "".join(process_attachment(root, AKN_NAMESPACE))
+        self.assertEqual(markdown, "### Allegato\n\nTesto\n\n")
+
+
+class TestTabelleNeiCommi(unittest.TestCase):
+    TABLE = (
+        "<table><tr><th><p>Livello</p></th><th><p>Riduzione</p></th></tr>"
+        "<tr><td><p>fino al 10|15</p></td><td><p>30 per cento</p></td></tr></table>"
+    )
+    MARKDOWN = (
+        "| Livello | Riduzione |\n| --- | --- |\n| fino al 10\\|15 | 30 per cento |"
+    )
+
+    def convert(self, content, **options):
+        root = ET.fromstring(
+            f'<akomaNtoso xmlns="{AKN_NAMESPACE["akn"]}"><act><body><article>'
+            "<num>Art. 1.</num><paragraph><num>1.</num>"
+            f"<content>{content}</content></paragraph></article></body></act>"
+            "</akomaNtoso>"
+        )
+        return generate_markdown_text(root, **options)
+
+    def test_tabella_fra_due_paragrafi(self):
+        """Come nell'art. 205 del D.Lgs. 152/2006"""
+        self.assertIn(
+            f"1. La misura:\n\n{self.MARKDOWN}\n\nIl resto.\n\n",
+            self.convert(f"<p>La misura:</p>{self.TABLE}<p>Il resto.</p>"),
+        )
+
+    def test_solo_tabella(self):
+        self.assertIn(f"1.\n\n{self.MARKDOWN}\n\n", self.convert(self.TABLE))
+
+    def test_tabella_nelle_note(self):
+        content = f"<p>Testo</p><p>AGGIORNAMENTO (1)</p>{self.TABLE}"
+        self.assertIn(self.MARKDOWN, self.convert(content))
+        self.assertNotIn("Livello", self.convert(content, no_notes=True))
+
+    def test_disegno_e_testo_in_una_sola_cella(self):
+        for text, atteso in (
+            (
+                " +-----+-------+\n|     | Anni  |\n+-----+-------+\n",
+                "```\n+-----+-------+\n|     | Anni  |\n+-----+-------+\n```",
+            ),
+            ("Testo su\ndue righe", "| Testo su due righe |\n| --- |"),
+        ):
+            root = ET.fromstring(
+                f'<table xmlns="{AKN_NAMESPACE["akn"]}">\n  <tr>\n    <td>\n'
+                f"      <p>{text}</p>\n    </td>\n  </tr>\n</table>"
+            )
+            with self.subTest(text):
+                self.assertEqual(process_table(root, AKN_NAMESPACE), atteso)
+
+    def test_righe_corte_e_barra_nell_intestazione(self):
+        root = ET.fromstring(
+            f'<table xmlns="{AKN_NAMESPACE["akn"]}"><tr><th>A|B</th><td>C</td></tr>'
+            "<tr><td>1</td></tr></table>"
+        )
+        self.assertEqual(
+            process_table(root, AKN_NAMESPACE),
+            "| A\\|B | C |\n| --- | --- |\n| 1 |  |",
+        )
 
 
 class TestValidate(base.CliTestCase):

@@ -1,0 +1,573 @@
+<?xml version="1.0" encoding="UTF-8"?><akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:eli="http://data.europa.eu/eli/ontology#" xmlns:fo="urn:oasis:names:tc:opendocument:xmlns:xsl-fo-compatible:1.0" xmlns:gu="http://www.gazzettaufficiale.it/eli/" xmlns:html="http://www.w3.org/1999/xhtml" xmlns:na="http://www.normattiva.it/eli/" xmlns:nakn="http://normattiva.it/akn/vocabulary" xmlns:nrdfa="http://www.normattiva.it/rdfa/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:rdfa="http://www.w3.org/1999/xhtml#">
+<act name="monovigente">
+<meta>
+<identification source="">
+<FRBRWork>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/!main"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36"/>
+<FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legislativo:2023-03-31;36"/>
+<FRBRalias name="eli" value="eli/id/2023/03/31/23G00044/CONSOLIDATED/20261201"/>
+<FRBRdate date="2023-03-31" name=""/>
+<FRBRauthor as="#author" href=""/>
+<preservation>
+<nrdfa:eli about="na:id/2023/03/31/23G00044/CONSOLIDATED/20261201" aknrelname="eli/id/2023/03/31/23G00044/CONSOLIDATED/20261201">
+<nrdfa:span property="rdf:type" resource="eli:LegalResource"/>
+<nrdfa:span content="Codice dei contratti pubblici in attuazione dell'articolo 1 della legge 21 giugno 2022, n. 78, recante delega al Governo in materia di contratti pubblici. (23G00044)  " lang="it" property="eli:title" xml:lang="it"/>
+<nrdfa:span content="http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}" property="eli:uri_schema"/>
+<nrdfa:span content="23G00044" property="eli:id_local"/>
+<nrdfa:span property="eli:type_document" resource="gu:tables/resource-type#DECRETO LEGISLATIVO"/>
+<nrdfa:span content="2023-03-31" datatype="xsd:date" property="eli:date_document"/>
+<nrdfa:span property="eli:version" resource="gu:tables/versions#ORIGINAL"/>
+</nrdfa:eli>
+</preservation>
+<FRBRcountry value="it"/>
+</FRBRWork>
+<FRBRExpression>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01/!main"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01"/>
+<FRBRdate date="2026-12-01" name=""/>
+<FRBRauthor as="#author" href=""/>
+<preservation>
+<nrdfa:eli about="na:id/2023/03/31/23G00044/CONSOLIDATED/20261201/ita">
+<nrdfa:span property="rdf:type" resource="eli:LegalExpression"/>
+<nrdfa:span property="eli:realizes" resource="na:id/2023/03/31/23G00044/CONSOLIDATED/20261201"/>
+<nrdfa:span property="eli:is_embodied_by" resource="na:id/2023/03/31/23G00044/CONSOLIDATED/20261201/ita/akn"/>
+<nrdfa:span property="eli:language" resource="http://publications.europa.eu/resource/authority/language/ITA"/>
+<nrdfa:span property="eli:publisher_agent" resource="http://www.ipzs.it"/>
+</nrdfa:eli>
+</preservation>
+<FRBRlanguage language="ita"/>
+</FRBRExpression>
+<FRBRManifestation>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01/!main.xml"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01.xml"/>
+<FRBRdate date="2023-03-31" name=""/>
+<FRBRauthor as="#author" href=""/>
+<preservation>
+<nrdfa:eli about="na:id/2023/03/31/23G00044/CONSOLIDATED/20261201/ita/akn">
+<nrdfa:span property="rdf:type" resource="eli:Format"/>
+<nrdfa:span property="eli:format" resource="http://www.iana.org/assignments/media-types/xml"/>
+</nrdfa:eli>
+</preservation>
+</FRBRManifestation>
+</identification>
+</meta>
+<preface>
+<p>
+<docType>DECRETO LEGISLATIVO</docType>
+<docDate date="2023-03-31">31 marzo 2023</docDate>
+<docNumber>36</docNumber>
+<docTitle>Codice dei contratti pubblici in attuazione dell'articolo 1 della legge 21 giugno 2022, n. 78, recante delega al Governo in materia di contratti pubblici. (23G00044) 
+</docTitle>
+</p>
+<p>
+<authorialNote eId="atn1" placement="bottom">
+<p>Entrata in vigore del provvedimento: 01/04/2023</p>
+</authorialNote>
+</p>
+</preface>
+<preamble>
+<formula name="formulaInizialePreambolo">
+<p>IL PRESIDENTE DELLA REPUBBLICA</p>
+</formula>
+<citations eId="cits_1">
+<citation eId="cits_1__cit_1">
+<p>Visti gli <ref eId="ref_1" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_76">articoli 76</ref> e <ref eId="ref_2" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_87">87 della Costituzione</ref>;</p>
+</citation>
+</citations>
+<citations eId="cits_2">
+<citation eId="cits_2__cit_1">
+<p>Visto l'<ref eId="ref_3" href="/akn/it/act/legge/stato/1988-08-23/400/!main#art_14">articolo 14 della legge 23 agosto 1988, n. 400</ref>;</p>
+</citation>
+</citations>
+<citations eId="cits_3">
+<citation eId="cits_3__cit_1">
+<p>Vista la <ref eId="ref_4" href="/akn/it/act/direttivaUe/eu/2014/23/!main">direttiva 2014/23/UE del Parlamento europeo e del Consiglio, del 26 febbraio 2014</ref>, sull'aggiudicazione dei contratti di concessione;</p>
+</citation>
+</citations>
+<citations eId="cits_4">
+<citation eId="cits_4__cit_1">
+<p>Vista la <ref eId="ref_5" href="/akn/it/act/direttivaUe/eu/2014/24/!main">direttiva 2014/24/UE del Parlamento europeo e del Consiglio, del 26 febbraio 2014</ref>, sugli appalti pubblici e che abroga la <ref eId="ref_6" href="/akn/it/act/direttivaUe/eu/2004/18/!main">direttiva 2004/18/CE</ref>;</p>
+</citation>
+</citations>
+<citations eId="cits_5">
+<citation eId="cits_5__cit_1">
+<p>Vista la <ref eId="ref_7" href="/akn/it/act/direttivaUe/eu/2014/25/!main">direttiva 2014/25/UE del Parlamento europeo e del Consiglio, del 26 febbraio 2014</ref>, sulle procedure d'appalto degli enti erogatori nei settori dell'acqua, dell'energia, dei trasporti e dei servizi postali e che abroga la <ref eId="ref_8" href="/akn/it/act/direttivaUe/eu/2004/17/!main">direttiva 2004/17/CE</ref>;</p>
+</citation>
+</citations>
+<citations eId="cits_6">
+<citation eId="cits_6__cit_1">
+<p>Vista la <ref eId="ref_9" href="/akn/it/act/legge/stato/2012-12-24/234/!main">legge 24 dicembre 2012, n. 234</ref>, recante «Norme generali sulla partecipazione dell'Italia alla formazione e all'attuazione della normativa e delle politiche dell'Unione europea»;</p>
+</citation>
+</citations>
+<citations eId="cits_7">
+<citation eId="cits_7__cit_1">
+<p>Visto il <ref eId="ref_10" href="/akn/it/act/decretoLegislativo/stato/2016-04-18/50/!main">decreto legislativo 18 aprile 2016, n. 50</ref>, recante «<ref eId="ref_11" href="/akn/it/act/decretoLegislativo/stato/2006-04-12/163/!main">Codice dei contratti pubblici</ref>»;</p>
+</citation>
+</citations>
+<citations eId="cits_8">
+<citation eId="cits_8__cit_1">
+<p>Vista la <ref eId="ref_12" href="/akn/it/act/legge/stato/2022-06-21/78/!main">legge 21 giugno 2022, n. 78</ref>, recante «Delega al Governo in materia di contratti pubblici»;</p>
+</citation>
+</citations>
+<citations eId="cits_9">
+<citation eId="cits_9__cit_1">
+<p>Visto, in particolare, l'articolo 1, comma 4, della citata <ref eId="ref_13" href="/akn/it/act/legge/stato/2022-06-21/78/!main">legge 21 giugno 2022, n. 78</ref>, il quale prevede che il Governo puo' avvalersi della facolta' di cui all'articolo 14, numero 2°, del testo unico delle leggi sul Consiglio di Stato, di cui al <ref eId="ref_14" href="/akn/it/act/regio.decreto/stato/1924-06-26/1054/!main">regio decreto 26 giugno 1924, n. 1054</ref>;</p>
+</citation>
+</citations>
+<citations eId="cits_10">
+<citation eId="cits_10__cit_1">
+<p>Vista la nota in data 28 giugno 2022 con la quale il Presidente del Consiglio dei ministri ha affidato la formulazione del progetto di decreto legislativo recante la disciplina dei contratti pubblici al Consiglio di Stato, ai sensi dell'<ref eId="ref_15" href="/akn/it/act/legge/stato/2022-06-21/78/!main#art_1-com4">articolo 1, comma 4, della legge 21 giugno 2022, n. 78</ref>;</p>
+</citation>
+</citations>
+<citations eId="cits_11">
+<citation eId="cits_11__cit_1">
+<p>Visto il decreto del Presidente del Consiglio di Stato in data 4 luglio 2022, con il quale la formulazione di detto progetto e' stata deferita ad una commissione speciale e ne e' stata stabilita la composizione;</p>
+</citation>
+</citations>
+<citations eId="cits_12">
+<citation eId="cits_12__cit_1">
+<p>Visto lo schema di "<ref eId="ref_16" href="/akn/it/act/decretoLegislativo/stato/2006-04-12/163/!main">Codice dei contratti pubblici</ref> in attuazione dell'<ref eId="ref_17" href="/akn/it/act/legge/stato/2022-06-21/78/!main#art_1">articolo 1 della legge 21 giugno 2022, n. 78</ref>, recante «Delega al Governo in materia di contratti pubblici»", redatto da detta commissione speciale e trasmesso al Governo dal Consiglio di Stato in data 27 ottobre 2022 -7 dicembre 2022;</p>
+</citation>
+</citations>
+<citations eId="cits_13">
+<citation eId="cits_13__cit_1">
+<p>Vista la preliminare deliberazione del Consiglio dei ministri, adottata nella riunione del 16 dicembre 2022;</p>
+</citation>
+</citations>
+<p>Acquisito il parere della Conferenza unificata di cui all'<ref eId="ref_18" href="/akn/it/act/decretoLegislativo/stato/2023-01-26/281/!main#art_8">articolo 8 del decreto legislativo 28 agosto 1997, n. 281, reso in data 26 gennaio 2023</ref>;</p>
+<p>Acquisiti i pareri delle competenti commissioni della Camera dei deputati e del Senato della Repubblica;</p>
+<citations eId="cits_14">
+<citation eId="cits_14__cit_1">
+<p>Vista la deliberazione del Consiglio dei ministri, adottata nella riunione del 28 marzo 2023;</p>
+</citation>
+</citations>
+<formula name="formulaFinalePreambolo">
+<p>Sulla proposta del Presidente del Consiglio dei ministri e del Ministro delle infrastrutture e dei trasporti, di concerto con i Ministri per gli affari europei, il Sud, le politiche di coesione e il PNRR, per le riforme istituzionali e la semplificazione normativa, per le disabilita', degli affari esteri e della cooperazione internazionale, dell'interno, della giustizia, della difesa, dell'economia e delle finanze, delle imprese e del made in Italy, dell'ambiente e della sicurezza energetica, del lavoro e delle politiche sociali, e della cultura; EMANA il seguente decreto legislativo:</p>
+</formula>
+</preamble>
+<body><article eId="art_1">
+<num>Articolo 1. </num>
+<heading> Principio del risultato</heading>
+<paragraph eId="art_1__para_1">
+<num>1.</num>
+<content>
+<p>Le stazioni appaltanti e gli enti concedenti perseguono il risultato dell'affidamento del contratto e della sua esecuzione con la massima tempestivita' e il migliore rapporto possibile tra qualita' e prezzo, nel rispetto dei principi di legalita', trasparenza e concorrenza. 
+</p>
+</content>
+</paragraph>
+<paragraph eId="art_1__para_2">
+<num>2.</num>
+<content>
+<p>La concorrenza tra gli operatori economici e' funzionale a conseguire il miglior risultato possibile nell'affidare ed eseguire i contratti. La trasparenza e' funzionale alla massima semplicita' e celerita' nella corretta applicazione delle regole del presente decreto, di seguito denominato «codice» e ne assicura la piena verificabilita'. 
+</p>
+</content>
+</paragraph>
+<paragraph eId="art_1__para_3">
+<num>3.</num>
+<content>
+<p>Il principio del risultato costituisce attuazione, nel settore dei contratti pubblici, del principio del buon andamento e dei correlati principi di efficienza, efficacia ed economicita'. Esso e' perseguito nell'interesse della comunita' e per il raggiungimento degli obiettivi dell'Unione europea. 
+</p>
+</content>
+</paragraph>
+<paragraph eId="art_1__para_4">
+<num>4.</num>
+<list>
+<intro eId="art_1__para_4__intro_1">
+<p>Il principio del risultato costituisce criterio prioritario per l'esercizio del potere discrezionale e per l'individuazione della regola del caso concreto, nonche' per: 
+</p>
+</intro>
+<point eId="art_1__para_4.__point_a">
+<num>a)</num>
+<content>
+<p>valutare la responsabilita' del personale che svolge funzioni amministrative o tecniche nelle fasi di programmazione, progettazione, affidamento ed esecuzione dei contratti; 
+</p>
+</content>
+</point>
+<point eId="art_1__para_4.__point_b">
+<num>b)</num>
+<content>
+<p>attribuire gli incentivi secondo le modalita' previste dalla contrattazione collettiva. 
+</p>
+</content>
+</point>
+</list>
+</paragraph>
+</article></body>
+<conclusions>
+<formula name="formulaFinaleConclusioni">
+<p>Il presente decreto, munito del sigillo dello Stato, sara' inserito nella Raccolta ufficiale degli atti normativi della Repubblica italiana. E' fatto obbligo a chiunque spetti di osservarlo e di farlo osservare. </p>
+</formula>
+<p> Dato a Roma, addi' 31 marzo 2023 </p>
+<p>MATTARELLA Meloni, Presidente del Consiglio dei ministri Salvini, Ministro delle infrastrutture e dei trasporti Fitto, Ministro per gli affari europei, il Sud, le politiche di coesione e il PNRR Alberti Casellati, Ministro per le riforme istituzionali e la semplificazione normativa Locatelli, Ministro per le disabilita' Tajani, Ministro degli affari esteri e della cooperazione internazionale Piantedosi, Ministro dell'interno Nordio, Ministro della giustizia Crosetto, Ministro della difesa Giorgetti, Ministro dell'economia e delle finanze Urso, Ministro delle imprese e del made in Italy Pichetto Fratin, Ministro dell'ambiente e della sicurezza energetica Calderone, Ministro del lavoro e delle politiche sociali Sangiuliano, Ministro della cultura Visto, il Guardasigilli: Nordio</p>
+</conclusions>
+<attachments>
+<attachment>
+<doc name="Allegato I.4-Tabella A">
+<meta>
+<identification source="">
+<FRBRWork>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/!main/annesso_23"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36"/>
+<FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legislativo:2023-03-31;36"/>
+<FRBRalias name="eli" value="eli/id/2023/03/31/23G00044/CONSOLIDATED/20261201"/>
+<FRBRdate date="2023-04-01" name=""/>
+<FRBRauthor as="#author" href=""/>
+<FRBRcountry value="it"/>
+</FRBRWork>
+<FRBRExpression>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01/!main/annesso_23"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01"/>
+<FRBRdate date="2026-12-01" name=""/>
+<FRBRauthor as="#author" href=""/>
+<FRBRlanguage language="ita"/>
+</FRBRExpression>
+<FRBRManifestation>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01/!main/annesso_23.xml"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01.xml"/>
+<FRBRdate date="2023-03-31" name=""/>
+<FRBRauthor as="#author" href=""/>
+</FRBRManifestation>
+</identification>
+</meta>
+<mainBody>
+<paragraph>
+<content>
+<p> Tabella A 
+ Valori dell'imposta di bollo 
+</p>
+<table>
+<tr>
+<th>
+<p> Fascia di importo contratto (valori in euro) </p>
+</th>
+<th>
+<p>Imposta (valori in euro) </p>
+</th>
+</tr>
+<tr>
+<td>
+<p>&lt; 40.000 </p>
+</td>
+<td>
+<p>esente </p>
+</td>
+</tr>
+<tr>
+<td>
+<p>≥ 40.000 &lt; 150.000 </p>
+</td>
+<td>
+<p>40 </p>
+</td>
+</tr>
+<tr>
+<td>
+<p>≥ 150.000 &lt; 1000000 </p>
+</td>
+<td>
+<p>120 </p>
+</td>
+</tr>
+<tr>
+<td>
+<p>≥ 1.000.000 &lt; 5.000.000 </p>
+</td>
+<td>
+<p>250 </p>
+</td>
+</tr>
+<tr>
+<td>
+<p>≥ 5.000.000 &lt; 25.000.000 </p>
+</td>
+<td>
+<p>500 </p>
+</td>
+</tr>
+<tr>
+<td>
+<p>≥ 25.000.000 </p>
+</td>
+<td>
+<p>1.000 </p>
+</td>
+</tr>
+</table>
+<p/>
+</content>
+</paragraph>
+</mainBody>
+</doc>
+</attachment>
+<attachment>
+<doc name="Allegato I.7-art. 15">
+<meta>
+<identification source="">
+<FRBRWork>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/!main/annesso_61"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36"/>
+<FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legislativo:2023-03-31;36"/>
+<FRBRalias name="eli" value="eli/id/2023/03/31/23G00044/CONSOLIDATED/20261201"/>
+<FRBRdate date="2024-12-31" name=""/>
+<FRBRauthor as="#author" href=""/>
+<FRBRcountry value="it"/>
+</FRBRWork>
+<FRBRExpression>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01/!main/annesso_61"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01"/>
+<FRBRdate date="2026-12-01" name=""/>
+<FRBRauthor as="#author" href=""/>
+<FRBRlanguage language="ita"/>
+</FRBRExpression>
+<FRBRManifestation>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01/!main/annesso_61.xml"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01.xml"/>
+<FRBRdate date="2023-03-31" name=""/>
+<FRBRauthor as="#author" href=""/>
+</FRBRManifestation>
+</identification>
+</meta>
+<mainBody>
+<paragraph>
+<content>
+<p> Articolo 15. 
+ Piano di sicurezza e coordinamento del PFTE. 
+1. Il PFTE contiene le prime indicazioni e misure finalizzate alla tutela della salute e sicurezza dei luoghi di lavoro per la stesura dei piani di sicurezza con i seguenti contenuti minimi: 
+a) identificazione e descrizione dell'opera, esplicitata con: 
+1) localizzazione del cantiere e descrizione del contesto in cui e' prevista l'area di cantiere; 
+2) descrizione sintetica dell'opera, con riferimento alle scelte progettuali effettuate; 
+b) relazione sintetica concernente l'individuazione, l'analisi e la valutazione degli effettivi rischi naturali e antropici, con riferimento all'area e all'organizzazione dello specifico cantiere, nonche' alle lavorazioni interferenti, ivi compresi i rischi derivanti dal possibile rinvenimento di ordigni bellici inesplosi, nei cantieri interessati da attivita' di scavo, nonche' dall'esecuzione della bonifica degli ordigni bellici ai sensi delle disposizioni vigenti in materia, ove valutata necessaria; 
+c) scelte progettuali e organizzative, procedure e misure preventive e protettive, in riferimento all'area di cantiere, all'organizzazione del cantiere e alle lavorazioni; 
+d) stima sommaria dei costi della sicurezza, determinata in relazione all'opera da realizzare, sulla base degli elementi di cui alle lettere da a) a c) del presente comma, e del punto 4 dell'allegato XV al <ref eId="content__ref_626" href="/akn/it/act/decretoLegislativo/stato/2008-04-09/81/!main">decreto legislativo 9 aprile 2008, n. 81</ref>, secondo le modalita' del calcolo sommario di cui all'articolo 16 del presente allegato. 
+1-bis. <ins eId="ins_400">((In caso di adozione dei metodi e degli strumenti di cui all'articolo 43 del codice, la stazione appaltante puo' richiedere che le informazioni di cui al comma 1 vengano integrate nella gestione informativa digitale anche mediante l'elaborazione di modelli informativi del cantiere.))</ins> 
+1-ter. <ins eId="ins_401">((I modelli informativi di cantiere devono possedere una struttura tale da recepire le informazioni del piano di sicurezza e coordinamento, nonche' l'associazione delle informazioni riguardanti le lavorazioni alla variabile temporale.))</ins>. 
+1-quater. <ins eId="ins_402">((Nei casi di cui al comma 1-bis, la relazione specialistica sulla modellazione informativa deve riportare l'equivalenza tra i contenuti informativi presenti nel piano di sicurezza e coordinamento dell'intervento e quelli presenti nei modelli informativi, nonche' la descrizione del processo di generazione degli elaborati predetti a partire dai modelli informativi.))</ins>
+</p>
+</content>
+</paragraph>
+</mainBody>
+</doc>
+</attachment>
+<attachment>
+<doc name="Allegato I.13-Tabella A">
+<meta>
+<identification source="">
+<FRBRWork>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/!main/annesso_112"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36"/>
+<FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legislativo:2023-03-31;36"/>
+<FRBRalias name="eli" value="eli/id/2023/03/31/23G00044/CONSOLIDATED/20261201"/>
+<FRBRdate date="2024-12-31" name=""/>
+<FRBRauthor as="#author" href=""/>
+<FRBRcountry value="it"/>
+</FRBRWork>
+<FRBRExpression>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01/!main/annesso_112"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01"/>
+<FRBRdate date="2026-12-01" name=""/>
+<FRBRauthor as="#author" href=""/>
+<FRBRlanguage language="ita"/>
+</FRBRExpression>
+<FRBRManifestation>
+<FRBRthis value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01/!main/annesso_112.xml"/>
+<FRBRuri value="/akn/it/act/decreto_legislativo/stato/2023-03-31/36/ita@2026-12-01.xml"/>
+<FRBRdate date="2023-03-31" name=""/>
+<FRBRauthor as="#author" href=""/>
+</FRBRManifestation>
+</identification>
+</meta>
+<mainBody>
+<paragraph>
+<content>
+<p> 
+TABELLA A 
+</p>
+<table>
+<tr>
+<td>
+<p> 
++===================================================================+
+|           | Descrizione singole prestazione            | Aliquote |
++===========+============================================+==========+
+|           |Relazioni, planimetrie, elaborati grafici   |  QbI.01  |
+|           +--------------------------------------------+----------+
+|           |Calcolo sommario spesa, quadro economico di |  QbI.02  |
+|           |progetto                                    |          |
+|           +--------------------------------------------+----------+
+|           |Piano particellare preliminare delle aree o |  QbI.03  |
+|           |rilievo di massima degli immobili           |          |
+|           +--------------------------------------------+----------+
+|           |Piano economico e finanziario di massima    |  QbI.04  |
+|           +--------------------------------------------+----------+
+|           |Capitolato speciale descrittivo e           |  QbI.05  |
+|           |prestazionale, schema di contratto          |          |
+|           +--------------------------------------------+----------+
+|           |Relazione geotecnica                        |  QbI.06  |
+|           +--------------------------------------------+----------+
+|           |Relazione idrologica                        |  QbI.07  |
+|           +--------------------------------------------+----------+
+|           |Relazione idraulica                         |  QbI.08  |
+|           +--------------------------------------------+----------+
+|           |Relazione sismica e sulle strutture         |  QbI.09  |
+|           +--------------------------------------------+----------+
+|           |Relazione archeologica                      |  QbI.10  |
+|           +--------------------------------------------+----------+
+|           |Relazione geologica                         |  QbI.11  |
+|           +--------------------------------------------+----------+
+|           |Progettazione integrale e coordinata -      |  QbI.12  |
+|           |integrazione delle prestazioni              |          |
+|           |specialistiche                              |          |
+|           +--------------------------------------------+----------+
+|           |Studio di inserimento urbanistico           |  QbI.13  |
+|           +--------------------------------------------+----------+
+|           |Relazione tecnica sullo stato di consistenza|  QbI.14  |
+|           |degli immobili da ristrutturare             |          |
+|           +--------------------------------------------+----------+
+|           |Prime indicazioni di progettazione          |  QbI.15  |
+|           |antincendio                                 |          |
+|           +--------------------------------------------+----------+
+|           |Prime indicazioni e prescrizione per la     |  QbI.16  |
+|           |stesura dei Piani di sicurezza              |          |
+|           +--------------------------------------------+----------+
+|           |Studi di prefattibilita' ambientale         |  QbI.17  |
+|           +--------------------------------------------+----------+
+|Progetto di|Piano di monitoraggio ambientale            |  QbI.18  |
+| fattibi-  +--------------------------------------------+----------+
+|   lita'   |Supporto al RUP: supervisione e             |  QbI.19  |
+| tecnico-  |coordinamento della progettazione           |          |
+| economica |preliminare                                 |          |
+|           +--------------------------------------------+----------+
+|           |Supporto al RUP: verifica della             |  QbI,20  |
+|           |progettazione preliminare                   |          |
+|           +--------------------------------------------+----------+
+|           |Prime indicazioni piano di manutenzione     |  QbI.21  |
+|           |con Q=0,010                                 |          |
+|           +--------------------------------------------+----------+
+|           |Relazioni generale e tecniche, elaborati    | QbII.01  |
+|           |grafici, calcolo delle strutture e degli    |          |
+|           |impianti, eventuali relazioni sulla         |          |
+|           |risoluzione delle interferenze e relazione  |          |
+|           |sulla gestione materie                      |          |
+|           +--------------------------------------------+----------+
+|           |Rilievi dei manufatti                       | QbII.02  |
+|           +--------------------------------------------+----------+
+|           |Disciplinare descrittivo e prestazionale    | QbII.03  |
+|           +--------------------------------------------+----------+
+|           |Piano particellare d'esproprio              | QbII.04  |
+|           +--------------------------------------------+----------+
+|           |Elenco prezzi unitari ed eventuali analisi, | QbII.05  |
+|           |computo metrico estimativo, quadro economico|          |
+|           +--------------------------------------------+----------+
+|           |Studio di inserimento urbanistico           | QbII.06  |
+|           +--------------------------------------------+----------+
+|           |Rilievi planoaltimetrici                    | QbII.07  |
+|           +--------------------------------------------+----------+
+|           |Schema di contratto, capitolato speciale    | QbII.08  |
+|           |d'appalto                                   |          |
+|           +--------------------------------------------+----------+
+|           |Relazione geotecnica                        | QbII.09  |
+|           +--------------------------------------------+----------+
+|           |Relazione idrologica                        | QbII.10  |
+|           +--------------------------------------------+----------+
+|           |Relazione idraulica                         | QbII.11  |
+|           +--------------------------------------------+----------+
+|           |Relazione sismica e sulle strutture         | QbII.12  |
+|           +--------------------------------------------+----------+
+|           |Relazione geologica                         | QbII.13  |
+|           +--------------------------------------------+----------+
+|           |Analisi storico-critica e relazione sulle   | QbII.14  |
+|           |strutture esistenti                         |          |
+|           +--------------------------------------------+----------+
+|           |Relazione sulle indagini dei materiali e    | QbII.15  |
+|           |delle strutture per edifici esistenti       |          |
+|           +--------------------------------------------+----------+
+|           |Verifica sismica delle strutture esistenti  | QbII.16  |
+|           |ed individuazione delle carenze strutturali |          |
+|           +--------------------------------------------+----------+
+|           |Progettazione integrale e coordinata -      | QbII.17  |
+|           |integrazione delle prestazioni              |          |
+|           |specialistiche                              |          |
+|           +--------------------------------------------+----------+
+|           |Elaborati di progettazione antincendio      | QbII.18  |
+|           +--------------------------------------------+----------+
+|           |Relazione paesaggistica                     | QbII.19  |
+|           +--------------------------------------------+----------+
+|           |Elaborati e relazioni per requisiti acustici| QbII.20  |
+|           +--------------------------------------------+----------+
+|           |Relazione energetica                        | QbII.21  |
+|           +--------------------------------------------+----------+
+|           |Diagnosi energetica degli edifici esistenti,| QbII.22  |
+|           |esclusi i rilievi e le indagini             |          |
+|           +--------------------------------------------+----------+
+|           |Aggiornamento delle prime indicazioni e     | QbII.23  |
+|           |prescrizioni per la redazione del PSC       |          |
+|           +--------------------------------------------+----------+
+|           |Studio di impatto ambientale o di           | QbII.24  |
+|           |fattibilita' ambientale                     |          |
+|           +--------------------------------------------+----------+
+|           |Piano di monitoraggio ambientale            | QbII.25  |
+|           +--------------------------------------------+----------+
+|           |Supporto al RUP: supervisione e             | QbII.26  |
+|           |coordinamento della progettazione definitiva|          |
+|           +--------------------------------------------+----------+
+|           |Supporto al RUP: verifica della             | QbII.27  |
+|           |progettazione definitiva                    |          |
++-----------+--------------------------------------------+----------+
+|           |Relazione generale e specialistiche,        | QbIII.01 |
+|           |elaborati grafici, calcoli esecutivi        |          |
+|           +--------------------------------------------+----------+
+|           |Particolari costruttivi e decorativi        | QbIII.02 |
+|           +--------------------------------------------+----------+
+|           |Computo metrico estimativo, quadro          | QbIII.03 |
+|           |economico, elenco prezzi ed eventuale       |          |
+|           |analisi, quadro dell'incidenza percentuale  |          |
+|           |della quantita' di manodopera               |          |
+|           +--------------------------------------------+----------+
+|           |Schema di contratto, capitolato speciale    | QbIII.04 |
+|           |d'appalto, cronoprogramma                   |          |
+|           +--------------------------------------------+----------+
+| Progetta- |Piano di manutenzione dell'opera            | QbIII.05 |
+|   zione   +--------------------------------------------+----------+
+| esecutiva |Progettazione integrale e coordinata -      | QbIII.06 |
+|           |integrazione delle prestazioni              |          |
+|           |specialistiche                              |          |
+|           +--------------------------------------------+----------+
+|           |Piano di sicurezza e coordinamento          | QbIII.07 |
+|           +--------------------------------------------+----------+
+|           |Supporto al RUP: supervisione e             | QbIII.08 |
+|           |coordinamento della progettazione esecutiva |          |
+|           +--------------------------------------------+----------+
+|           |Supporto al RUP: verifica della             | QbIII.09 |
+|           |progettazione esecutiva                     |          |
+|           +--------------------------------------------+----------+
+|           |Supporto al RUP: per la programmazione e    | QbIII.10 |
+|           |progettazione d'appalto                     |          |
+|           +--------------------------------------------+----------+
+|           |Supporto al RUP: per la validazione del     | QbIII.11 |
+|           |progetto                                    |          |
++-----------+--------------------------------------------+----------+
+</p>
+</td>
+</tr> </table>
+<p>
+Nota di lettura 
+1) Le aliquote afferenti all'ex progettazione preliminare sono tutte confermate nel nuovo PFTE. 
+2) Le aliquote afferenti all'ex definitivo sono trasferite al nuovo PFTE, ad eccezione delle seguenti: 
+ 2.1) QbII.05: si trasferisce all'esecutivo nel caso non ci sia l'affidamento congiunto della progettazione e dell'esecuzione delle opere oppure al nuovo PFTE in caso di appalto integrato; 
+ 2.2) QbII.08: non e' piu' da utilizzare. 
+ Col nuovo Codice, il PFTE deve raggiungere un approfondimento tale da conseguire tutte le autorizzazioni di carattere ambientale, paesaggistico e tecnico, che prima erano riservate alla fase definitiva. Con tali obiettivi il nuovo PFTE di fatto assorbe tutti i contenuti tecnici, relazionali e grafici della superata progettazione definitiva. 
+3) Le aliquote afferenti all'ex progettazione esecutiva sono tutte confermate nella nuova progettazione esecutiva, con la seguente eccezione: 
+ 3.1) QbIII.03, QbIII.04, QbIII.05, QbIII.07: nel caso di appalto integrato, il 50 per cento delle suddette aliquote e' ricondotto al nuovo PFTE, mentre il restante 50 per cento e' di competenza dell'esecutivo a compensare la revisione esecutiva degli elaborati anticipati al PFTE; nei casi ordinari, senza appalto integrato, restano interamente di competenza della progettazione esecutiva. 
+ Nell'eventualita' che il PFTE venga redatto per l'espletamento dell'appalto integrato, la norma richiede l'anticipazione di alcuni elaborati (PSC, PdM, computi di approfondimento spinto con relative analisi, cronoprogramma e capitolati) che dovranno essere compensati in tale fase. Poiche', tuttavia, in fase di progetto esecutivo gli stessi documenti dovranno essere revisionati e adeguati a carico dell'aggiudicatario, l'ipotesi di lavoro ha previsto la ripartizione di dette aliquote in due componenti paritetiche, da ricondurre per meta' al nuovo PFTE e per meta' al progetto esecutivo, per l'onere di revisione e aggiornamento. 
+4) Introduzione di una nuova aliquota al PFTE: QbI.21 - Prime indicazioni piano di manutenzione - con Q=0,010, come per le prime indicazioni e prescrizioni per la stesura dei Piani di sicurezza. Si tratta di un elaborato non precedentemente previsto dalle norme, introdotto dal nuovo Codice, la cui elaborazione e' di complessita' non banale e che dovra' essere equamente compensato. 
+5) Introduzione, relativamente agli appalti per cui <ins eId="ins_495">((si adottano i metodi e strumenti di gestione informativa digitale delle costruzioni))</ins>, di un incremento percentuale del 10 per cento da applicare al complessivo di calcolo degli onorari prima del calcolo delle spese e degli oneri accessori (i quali vanno calcolati anche sull'incremento <ins eId="ins_496">((percentuale relativo all'adozione dei metodi e strumenti di gestione informativa digitale) ))</ins>. 
+</p>
+</content>
+</paragraph>
+</mainBody>
+</doc>
+</attachment>
+</attachments>
+</act>
+</akomaNtoso>

@@ -46,6 +46,7 @@ Convertire le norme legali da XML Akoma Ntoso a Markdown offre vantaggi signific
 - ✅ **Machine-to-machine ready** per LLM, RAG e parsing automatici
 - ✅ **CLI flessibile** con argomenti posizionali e nominati
 - ✅ **Gestione errori robusta** con messaggi informativi
+- ✅ **Tabelle e allegati**: tabelle in Markdown, anche negli allegati; ogni allegato ha il nome dato da Normattiva
 - ✅ **Dipendenze minime**: requests (URL fetch), rich (output terminalizzato)
 - ✅ **Ricerca in linguaggio naturale** con la ricerca ufficiale di Normattiva; una chiave [Exa AI API](https://exa.ai) serve per la scelta automatica
 - ✅ **Modalità debug interattiva** (v2.0.16+) con download guidato e nomi file intelligenti
