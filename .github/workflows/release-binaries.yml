@@ -32,7 +32,10 @@ jobs:
         run: echo "AKOMA_VERSION=$(python setup.py --version)" >> $GITHUB_ENV
 
       - name: Build binary
-        run: pyinstaller --onefile --name normattiva2md __main__.py
+        run: pyinstaller --onefile --name normattiva2md --copy-metadata normattiva2md __main__.py
+
+      - name: Check binary version
+        run: test "$(./dist/normattiva2md --version)" = "normattiva2md $AKOMA_VERSION"
 
       - name: Copy XML fixture
         run: cp test_data/20050516_005G0104_VIGENZA_20250130.xml .
@@ -82,7 +85,13 @@ jobs:
 
       - name: Build binary
         shell: pwsh
-        run: pyinstaller --onefile --name normattiva2md __main__.py
+        run: pyinstaller --onefile --name normattiva2md --copy-metadata normattiva2md __main__.py
+
+      - name: Check binary version
+        shell: pwsh
+        run: |
+          $found = ./dist/normattiva2md.exe --version
+          if ($found -ne "normattiva2md $env:AKOMA_VERSION") { throw "Versione: $found" }
 
       - name: Copy XML fixture
         shell: pwsh

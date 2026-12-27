@@ -4,6 +4,16 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-27
 
+### Installazione dal sorgente e file di riferimento
+
+- Installando da uno ZIP di GitHub, senza git, mancava `validation_report_schema.json`: ora lo include `MANIFEST.in`. `setuptools_scm`, che lo includeva solo con git, è stato tolto
+- `make package` falliva in un ambiente pulito: ora usa `python -m build`. Strumenti di sviluppo con `pip install -e ".[dev]"`
+- Versione e dati del pacchetto solo in `pyproject.toml`; `setup.py` resta per compatibilità
+- Tolta `license = {text = ...}`, che setuptools non accetterà più dal 2027-02-18: la licenza MIT è nei classifiers
+- I binari pubblicati rispondevano "normattiva2md unknown" a `--version`: PyInstaller ora include i metadati, e la CI di rilascio lo controlla
+- Pacchetto dei sorgenti da 4,2 MB a circa 250 KB: codice, test e un XML di prova, senza i documenti del repo
+- `README.md`, `DEVELOPMENT.md`, `AGENTS.md`, `.claude/CLAUDE.md` e skill `release` riallineati: citavano file spariti. `tests/test_riferimenti.py` fallisce se succede di nuovo
+
 ### Fix v2.1.20: titoli degli articoli negli allegati
 
 - Negli allegati l'XML di Normattiva non ha `num` e `heading`: il titolo si ricava dal testo. Se il testo non inizia con "Art." ora si usa il nome dell'allegato ("Codice Penale-art. 519"): 24 articoli del codice penale e il 149-bis c.p.c. uscivano come "### Allegato"

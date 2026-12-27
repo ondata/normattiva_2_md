@@ -31,7 +31,7 @@ Controllo: `OK` e nessun `FAIL`. Poi `deactivate`.
 
 ## 3. Versione e LOG.md
 
-- Nuova versione in **due** file: `pyproject.toml` (`version = "X.Y.Z"`) e `setup.py` (`version="X.Y.Z"`). Controllo: `grep -n 'X.Y.Z' pyproject.toml setup.py` restituisce due righe.
+- Nuova versione solo in `pyproject.toml` (`version = "X.Y.Z"`). Controllo: `grep -n 'X.Y.Z' pyproject.toml` restituisce una riga.
 - `LOG.md`: voce in testa sotto `## AAAA-MM-GG` (data di oggi), titolo `### Fix vX.Y.Z: ...` o `### Feature vX.Y.Z: ...`, punti brevi presi dai commit dopo l'ultimo tag. Ogni punto su una riga sola.
 
 ## 4. Reinstallazione e smoke test della CLI installata
@@ -72,15 +72,16 @@ git push && git push origin vX.Y.Z
 ## 7. PyPI
 
 ```bash
-source .venv/bin/activate
-rm -f dist/*
-python3 setup.py sdist bdist_wheel
-twine check dist/*.tar.gz dist/*.whl
-twine upload dist/*.tar.gz dist/*.whl
-deactivate
+B=$(mktemp -d)
+git clone -q . "$B/src"            # solo ciò che è nel commit, senza residui di build
+uv build --out-dir "$B/dist" "$B/src"
+unzip -q "$B"/dist/*.whl -d "$B/wheel"
+diff -r "$B/src/src/normattiva2md" "$B/wheel/normattiva2md"   # nessuna differenza
+twine check "$B"/dist/*.tar.gz "$B"/dist/*.whl
+twine upload "$B"/dist/*.tar.gz "$B"/dist/*.whl
 ```
 
-Controllo: `twine check` restituisce `PASSED` per entrambi i file, e l'upload stampa `https://pypi.org/project/normattiva2md/X.Y.Z/`.
+Controllo: `diff` non stampa nulla, `twine check` restituisce `PASSED` per entrambi i file, e l'upload stampa `https://pypi.org/project/normattiva2md/X.Y.Z/`.
 
 ## 8. Release GitHub
 

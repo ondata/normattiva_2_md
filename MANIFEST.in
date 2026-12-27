@@ -1,4 +1,6 @@
 include README.md
 include LICENSE
-recursive-include src/normattiva2md *.py
+recursive-include src/normattiva2md *.py *.json
 include src/normattiva2md/py.typed
+recursive-include tests *.py *.json *.html *.xml
+include test_data/20050516_005G0104_VIGENZA_20250130.xml

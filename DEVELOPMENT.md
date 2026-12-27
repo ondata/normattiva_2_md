@@ -22,12 +22,12 @@ source .venv/bin/activate
 # Activate (Windows)
 .venv\Scripts\activate
 
-# Install editable
-pip3 install -e .
+# Install editable, with test and packaging tools
+pip3 install -e ".[dev]"
 
 # On WSL/Linux, if you get "Invalid cross-device link" error:
 # (This happens when /tmp is on a different filesystem)
-TMPDIR=$PWD/tmp pip3 install -e .
+TMPDIR=$PWD/tmp pip3 install -e ".[dev]"
 
 # Test
 normattiva2md test_data/20050516_005G0104_VIGENZA_20250130.xml test.md
@@ -35,12 +35,13 @@ normattiva2md test_data/20050516_005G0104_VIGENZA_20250130.xml test.md
 
 ## Dependencies
 
-**Core** (from setup.py):
+**Core** (from `pyproject.toml`):
 - `requests>=2.25.0`: URL fetching
 - `rich>=13.0.0,<14.0.0`: Terminal formatting
 
-**Optional**:
-- `exa_py`: natural language search (requires API key)
+**Development** (extra `dev`): `build`, `pytest`, `pytest-cov`, `pyinstaller`, `twine`
+
+An Exa API key (`EXA_API_KEY`) is optional: only `--auto-select` needs it, when the query has no act number and year.
 
 ## Project Structure
 
@@ -49,17 +50,21 @@ normattiva_2_md/
 ├── __main__.py                    # Entrypoint
 ├── src/normattiva2md/
 │   ├── cli.py                    # Main CLI
-│   ├── api.py                    # Normattiva API
+│   ├── api.py                    # Python API
+│   ├── act_identity.py           # Checks that the act received is the one requested
 │   ├── xml_parser.py             # XML parser
 │   ├── markdown_converter.py     # Converter
 │   ├── models.py                 # Data models
 │   ├── akoma_utils.py            # Akoma Ntoso utilities
-│   ├── normattiva_api.py         # Legacy API
+│   ├── normattiva_api.py         # Download from Normattiva
+│   ├── official_search.py        # Normattiva official search
+│   ├── multi_document.py         # --with-references
+│   ├── validation.py             # --validate
 │   ├── provvedimenti_api.py      # Provvedimenti API
 │   ├── exa_api.py                # Exa search API
 │   └── ...                       # Altri moduli
-├── setup.py                      # PyPI config
-├── pyproject.toml                # Modern Python config
+├── pyproject.toml                # Version, dependencies, build
+├── setup.py                      # Compatibility stub
 ├── test_data/                    # Sample XML files
 └── tests/                        # Test suite
 ```
@@ -83,12 +88,7 @@ make test
 
 **Always activate venv before testing, building, or running any development command.**
 
-**Note**: Tests may show warnings for missing `EXA_API_KEY` environment variable. To suppress:
-```bash
-export EXA_API_KEY=your_key_here
-make test
-```
-(Or skip EXA tests entirely if you don't have API access.)
+Tests use saved responses: no network and no `EXA_API_KEY` needed.
 
 ### Alternative: unittest (no extra deps)
 
@@ -107,11 +107,9 @@ pip3 install pytest
 python3 -m pytest tests/ -v
 ```
 
-### Note on network-dependent tests
+### Live checks
 
-- Some tests hit external services (Normattiva, Exa API, programmagoverno.gov.it).
-- These can fail due to network or API availability; in that case, the failures are not necessarily regressions.
-- For consistent results, ensure network access and configure `EXA_API_KEY` if running Exa tests.
+`.claude/skills/release/scripts/smoke.sh` runs the installed CLI against Normattiva and Exa. Run it before every release.
 
 ### Coverage Testing
 
@@ -159,7 +157,6 @@ pytest --cov=src/normattiva2md --cov-report=json tests/
 1. Check `htmlcov/index.html` for red/yellow lines
 2. Add tests for uncovered code paths
 3. Focus on high-impact modules first (api.py, xml_parser.py, normattiva_api.py)
-4. See `tmp/coverage_analysis.md` for detailed gap analysis
 
 ### Manual testing
 
@@ -186,9 +183,8 @@ source .venv/bin/activate  # Linux/macOS
 # or
 .venv\Scripts\activate  # Windows
 
-# Then build
-pip3 install pyinstaller
-python3 -m PyInstaller --onefile --name normattiva2md __main__.py
+# Then build (PyInstaller comes with the `dev` extra)
+python3 -m PyInstaller --onefile --name normattiva2md --copy-metadata normattiva2md __main__.py
 # Output: dist/normattiva2md
 ```
 
@@ -202,13 +198,11 @@ source .venv/bin/activate  # Linux/macOS
 # or
 .venv\Scripts\activate  # Windows
 
-# Clean dist before building/uploading (avoid non-PyPI artifacts)
-rm -f dist/*
+# Clean and build in an isolated environment
+make package
 
-# Build
-python3 setup.py sdist bdist_wheel
-
-# Upload (twine already installed)
+# Check and upload
+twine check dist/*
 twine upload dist/*.tar.gz dist/*.whl
 ```
 
@@ -261,4 +255,4 @@ git commit -m "fix: your message"
 5. Commit
 
 ### Release new version
-See `CLAUDE.md`: use release-publisher agent or manual twine upload
+Use the `release` skill (`.claude/skills/release/SKILL.md`), which lists every check.
