@@ -9,11 +9,25 @@ DOCS = (
     "README.md",
     "DEVELOPMENT.md",
     "AGENTS.md",
+    "CLAUDE.md",
     ".claude/CLAUDE.md",
     ".claude/skills/release/SKILL.md",
-    "docs/API_REFERENCE.md",
-    "docs/QUICKSTART.md",
-    "docs/URL_NORMATTIVA.md",
+    "scripts/README.md",
+    "site/README.md",
+)
+# Analisi, valutazioni e piani raccontano il progetto a una certa data: non si
+# aggiornano. Tutto il resto di docs/ sì, compresi i documenti nuovi
+HISTORICAL = (
+    "docs/archive/",
+    "docs/EUROLEX/",
+    "docs/EURLEX_CONVERSION_ANALYSIS.md",
+    "docs/COMPATIBILITY_ROADMAP.md",
+    "docs/LAUNCH_ANNOUNCEMENT.md",
+    "docs/api-opendata/JSON_VS_XML_EVALUATION.md",
+    "docs/api-opendata/M2M_API_EVALUATION.md",
+    "docs/atti-correlati-analisi.md",
+    "docs/evaluation",
+    "docs/valutazione",
 )
 FOLDERS = (
     "",
@@ -23,6 +37,17 @@ FOLDERS = (
     "docs",
     ".claude/skills/release/scripts",
 )
+
+
+def reference_files():
+    """
+    Elenca i documenti da tenere allineati al codice.
+
+    Returns:
+        list: percorsi relativi alla radice del repo
+    """
+    guides = (p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/**/*.md"))
+    return [*DOCS, *(p for p in guides if not p.startswith(HISTORICAL))]
 
 
 class TestRiferimenti(unittest.TestCase):
@@ -35,16 +60,27 @@ class TestRiferimenti(unittest.TestCase):
         pattern = re.compile(
             r"(?<![\w/.-])([\w./-]*?(?:\w+\.(?:py|sh)|[A-Z_]{4,}\.md))\b"
         )
-        for doc in DOCS:
-            for name in set(pattern.findall((ROOT / doc).read_text("utf-8"))):
+        for doc in reference_files():
+            path = ROOT / doc
+            folders = [ROOT / folder for folder in FOLDERS]
+            folders += [path.parent, path.parent / "scripts"]
+            for name in set(pattern.findall(path.read_text("utf-8"))):
+                # Gli URL di GitHub indicano file del repo
+                name = name.split("/blob/main/")[-1].lstrip("/")
                 with self.subTest(doc=doc, file=name):
                     self.assertTrue(
-                        any(
-                            (ROOT / folder / name.lstrip("/")).exists()
-                            for folder in FOLDERS
-                        ),
+                        any((folder / name).exists() for folder in folders),
                         f"{doc} cita {name}, che non esiste",
                     )
+
+    @unittest.skipUnless((ROOT / "docs").exists(), "pacchetto dei sorgenti")
+    def test_i_documenti_storici_esistono(self):
+        """Un'esclusione che non serve più va tolta"""
+        found = [p.relative_to(ROOT).as_posix() for p in ROOT.glob("docs/**/*.md")]
+        for prefix in HISTORICAL:
+            if prefix != "docs/valutazione":  # file locali, non versionati
+                with self.subTest(prefix):
+                    self.assertTrue(any(p.startswith(prefix) for p in found))
 
     def test_versione_in_un_solo_file(self):
         self.assertNotIn("version=", (ROOT / "setup.py").read_text("utf-8"))

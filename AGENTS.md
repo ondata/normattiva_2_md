@@ -44,4 +44,5 @@ Keep this managed block so 'openspec update' can refresh the instructions.
 
 ## Reference Files
 - When behaviour, options, files or build steps change, update in the same PR every reference file that mentions them: `README.md`, `DEVELOPMENT.md`, this file, `.claude/CLAUDE.md`, `docs/`, `--help` and the `release` skill. Try the examples they show.
-- `tests/test_riferimenti.py` fails when these files mention scripts or documents that do not exist.
+- Analyses, evaluations and plans in `docs/` describe the project at a given date and are not updated: they are listed in `HISTORICAL` in `tests/test_riferimenti.py`.
+- `tests/test_riferimenti.py` fails when any other reference file, new ones included, mentions scripts or documents that do not exist.
