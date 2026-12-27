@@ -10,7 +10,7 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 - Estensioni scritte con lo spazio ("Art. 35 bis", "Art. 223-vicies bis") non vengono più tagliate
 - Tolti due titoli di troppo: l'indice del processo amministrativo e il richiamo "Art. 60 T.U. 1926" del TULPS
 - Dove testo e nome non concordano (609-nonies e "609 novies") vale il testo
-- `--validate` ora torna su tutti i dieci atti provati
+- `--validate` ora torna su tutti i nove atti provati
 
 ### Fix: `--validate` contava male gli articoli
 
