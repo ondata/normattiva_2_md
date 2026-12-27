@@ -4,7 +4,7 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-27
 
-### Fix: atto diverso da quello richiesto
+### Fix v2.1.17: atto diverso da quello richiesto
 
 - Se un'URN non esiste, Normattiva può rispondere 200 con un altro atto dello stesso numero e anno: prima veniva convertito con exit 0, ora exit 1, nessun file e messaggio con le due URN e il titolo
 - Nuovo `act_identity.py`: confronta tipo, data e numero con l'alias `urn:nir` di `FRBRWork`. Vale per CLI, API (`ActMismatchError`), `--with-references` e ripieghi OpenData/export
