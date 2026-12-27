@@ -99,13 +99,20 @@ def _auto_select_url(act_query, acts, article, exa_api_key, debug_json):
             return act_url(act, article)
 
     pages = []
-    if acts and exa_api_key:
+    if exa_api_key:
         pages = _exa_search(act_query, exa_api_key, None, debug_json, 10) or []
         for page in pages:
-            if cites_act(f"{page.get('url')} {page.get('title')}", acts[0]):
+            text = f"{page.get('url')} {page.get('title')}"
+            if acts and cites_act(text, acts[0]):
                 return act_url(acts[0], article)
 
-    if not acts:
+    candidates = [(act["descrizioneAtto"], act_url(act)) for act in acts]
+    candidates += [
+        (page.get("title") or "", page["url"])
+        for page in pages
+        if _is_act_url(page.get("url"))
+    ]
+    if not candidates:
         print(f"❌ Nessun atto trovato per: {act_query}", file=sys.stderr)
         return None
 
@@ -113,18 +120,12 @@ def _auto_select_url(act_query, acts, article, exa_api_key, debug_json):
         _print_missing_key()
     print(
         f"❌ La scelta automatica per '{act_query}' non è sicura: "
-        "nessuna conferma per il primo risultato.",
+        "nessun atto confermato.",
         file=sys.stderr,
     )
     print(
         "   Candidati (usa l'URL, oppure ripeti senza --auto-select):", file=sys.stderr
     )
-    candidates = [(act["descrizioneAtto"], act_url(act)) for act in acts]
-    candidates += [
-        (page.get("title") or "", page["url"])
-        for page in pages
-        if _is_act_url(page.get("url"))
-    ]
     for title, url in candidates:
         print(f"   - {title[:80]}\n     {url}", file=sys.stderr)
     return None
@@ -187,19 +188,18 @@ def lookup_normattiva_url(
         results = []
         if exa_api_key:
             # Prima ricerca limitata a normattiva.it
-            results = (
-                _exa_search(search_query, exa_api_key, ["normattiva.it"], debug_json)
-                or []
+            results = _exa_search(
+                search_query, exa_api_key, ["normattiva.it"], debug_json
             )
 
             # Col filtro di dominio Exa può restituire solo pagine generiche del sito
             # (home, guide, ricerca) anche quando l'atto è nell'indice.
             # In quel caso si ripete la ricerca sul web aperto, tenendo solo gli atti.
-            if results and not any(_is_act_url(r.get("url")) for r in results):
-                open_results = (
-                    _exa_search(search_query, exa_api_key, None, debug_json) or []
-                )
-                results = [r for r in open_results if _is_act_url(r.get("url"))]
+            if results is not None and not any(
+                _is_act_url(r.get("url")) for r in results
+            ):
+                results = _exa_search(search_query, exa_api_key, None, debug_json)
+            results = [r for r in results or [] if _is_act_url(r.get("url"))]
         elif not acts:
             _print_missing_key()
             return None

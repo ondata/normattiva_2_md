@@ -48,7 +48,14 @@ def act(**changes):
 
 class RicercaTest(unittest.TestCase):
     def search(
-        self, query, case, key="k", auto_select=True, cli_key=None, **errors
+        self,
+        query,
+        case,
+        key="k",
+        auto_select=True,
+        cli_key=None,
+        debug_json=False,
+        **errors,
     ):
         self.calls = []
         self.stderr = io.StringIO()
@@ -57,7 +64,10 @@ class RicercaTest(unittest.TestCase):
             "requests.post", side_effect=fake_post(case, self.calls, **errors)
         ), contextlib.redirect_stderr(self.stderr):
             return lookup_normattiva_url(
-                query, auto_select=auto_select, exa_api_key=cli_key
+                query,
+                debug_json=debug_json,
+                auto_select=auto_select,
+                exa_api_key=cli_key,
             )
 
     def engines(self):
@@ -117,8 +127,10 @@ class RicercaTest(unittest.TestCase):
         """Exa da sola non basta per scegliere in automatico"""
         error = requests.exceptions.ConnectionError()
         self.assertIsNone(
-            self.search("legge stanca", "legge_stanca", official_error=error)
+            self.search("legge gelmini", "legge_gelmini", official_error=error)
         )
+        # Gli atti trovati da Exa restano fra i candidati
+        self.assertIn("LEGGE/2010/12/30/240", self.stderr.getvalue())
 
     def test_estremi_nella_query_senza_exa(self):
         for query in ("legge 241/1990", "Legge 7 agosto 1990, n. 241"):
@@ -148,21 +160,32 @@ class RicercaTest(unittest.TestCase):
         self.assertIn("006G0256", self.stderr.getvalue())
 
     def test_interattiva_ripiego_web_aperto(self):
-        """Col filtro solo pagine generiche: Exa si ripete sul web aperto"""
-        generic = {"results": [{"url": "https://www.normattiva.it/", "title": "N"}]}
+        """Col filtro nessun atto: Exa si ripete sul web aperto"""
+        home = {"url": "https://www.normattiva.it/", "title": "Normattiva"}
         load_saved = load
+        for filtered in ([home], []):
 
-        def load_generic(name):
-            return generic if name.endswith("exa_filtro") else load_saved(name)
+            def load_filtered(name):
+                if name.endswith("exa_filtro"):
+                    return {"results": filtered}
+                return load_saved(name)
 
-        with mock.patch("builtins.input", return_value="6"), mock.patch(
-            f"{__name__}.load", side_effect=load_generic
-        ):
+            with self.subTest(filtered), mock.patch(
+                "builtins.input", return_value="6"
+            ), mock.patch(f"{__name__}.load", side_effect=load_filtered):
+                result = self.search(
+                    "legge spazzacorrotti", "spazzacorrotti", auto_select=False
+                )
+                self.assertEqual(self.engines(), ["normattiva", "exa", "exa"])
+                self.assertIn("18G00170", result["url"])
+
+    def test_interattiva_debug_search(self):
+        with mock.patch("builtins.input", return_value="1"):
             result = self.search(
-                "legge spazzacorrotti", "spazzacorrotti", auto_select=False
+                "legge stanca", "legge_stanca", auto_select=False, debug_json=True
             )
-        self.assertEqual(self.engines(), ["normattiva", "exa", "exa"])
-        self.assertIn("18G00170", result["url"])
+        self.assertEqual(result["url"], URN + "legge:2004-01-09;4")
+        self.assertIn("JSON completo da Exa API", self.stderr.getvalue())
 
     def test_interattiva_senza_chiave_exa(self):
         with mock.patch("builtins.input", return_value="1"):
