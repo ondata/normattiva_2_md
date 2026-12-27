@@ -4,20 +4,20 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-27
 
-### Fix: articoli con estensione nell'URL
+### Fix v2.1.18: articoli con estensione nell'URL
 
 - `~art16bis` produceva un file con la sola intestazione ed exit 0: si cercava `art_16bis`, ma l'eId di Normattiva è `art_16-bis`. Difetto precedente alla v2.1.16; `--art 16bis` funzionava
 - `~art14undecies` e "art. 14-undecies" nella ricerca venivano letti come articolo 14
 
-### Fix ricerca: scelta automatica solo con una conferma
+### Fix v2.1.18: ricerca, scelta automatica solo con una conferma
 
 - `--search "legge stanca" --auto-select` convertiva un atto estraneo con exit 0. Per questa query Exa, col filtro su normattiva.it, non restituisce la L. 4/2004; il ripiego sul web aperto partiva solo senza nessun URL di atto, e il punteggio premiava posizione e parole generiche ("legge")
 - Nuovo `official_search.py`: gli atti arrivano da `ricerca/semplice` di Normattiva, senza `orderType` (ordine per pertinenza, non documentato)
 - La scelta automatica richiede una conferma: gli estremi dell'atto nella query, oppure il primo risultato di Normattiva citato anche da una pagina trovata da Exa sul web aperto. Altrimenti candidati su stderr, exit 1, nessun file
 - Serve la conferma perché anche la ricerca ufficiale sbaglia il primo posto: "legge gelmini", "codice della privacy", "legge 104"
 - La ricerca interattiva mostra prima gli atti di Normattiva, poi quelli di Exa, e funziona anche senza chiave Exa
-- "art. 7 legge 241/1990": l'articolo non entra più nella ricerca dell'atto
-- `Converter.search_and_convert` usa la stessa scelta; `search_law` non cambia
+- "art. 7 legge 241/1990": l'articolo non entra più nella ricerca dell'atto; "art. 7-bis" non viene più letto come "art. 7"
+- `Converter.search_and_convert` usa la stessa scelta, funziona senza chiave Exa se la query contiene gli estremi ed estrae l'articolo indicato nella query; `search_law` non cambia
 - Risolto anche "legge spazzacorrotti" (limite noto della v2.1.16). Limite nuovo: "codice della privacy" ora dà errore con i candidati, perché la ricerca ufficiale non trova il d.lgs. 196/2003
 
 ### Fix v2.1.17: atto diverso da quello richiesto
