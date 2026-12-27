@@ -26,6 +26,7 @@ from typing import Dict, List, Optional
 
 from .act_identity import verify_downloaded_act
 from .constants import AKN_NAMESPACE
+from .exa_api import lookup_normattiva_url
 from .exceptions import (
     APIKeyError,
     ConversionError,
@@ -603,10 +604,11 @@ class Converter:
             query: Query di ricerca
             article: Articolo specifico da estrarre
             with_urls: Genera link markdown
-            use_best: Se True usa miglior risultato automaticamente
+            use_best: Senza effetto, mantenuto per compatibilità
 
         Returns:
-            ConversionResult del miglior match, oppure None se ricerca fallisce
+            ConversionResult dell'atto trovato, oppure None se la ricerca fallisce
+            o se la scelta non è sicura (candidati su stderr)
 
         Raises:
             APIKeyError: API key non configurata
@@ -616,14 +618,15 @@ class Converter:
             >>> result = conv.search_and_convert("legge stanca")
             >>> result.save("legge_stanca.md")
         """
-        results = self.search(query)
-        if not results:
-            return None
+        load_env_file()
+        if not (self.exa_api_key or os.getenv("EXA_API_KEY")):
+            raise APIKeyError(
+                "Exa API key non configurata. "
+                "Configura con: export EXA_API_KEY='your-key'"
+            )
 
-        if use_best:
-            url = results[0].url
-        else:
-            # For now, use best result (interactive selection could be added later)
-            url = results[0].url
+        url = lookup_normattiva_url(query, exa_api_key=self.exa_api_key)
+        if not url:
+            return None
 
         return self.convert_url(url, article=article, with_urls=with_urls)

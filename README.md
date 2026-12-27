@@ -47,7 +47,7 @@ Convertire le norme legali da XML Akoma Ntoso a Markdown offre vantaggi signific
 - ✅ **CLI flessibile** con argomenti posizionali e nominati
 - ✅ **Gestione errori robusta** con messaggi informativi
 - ✅ **Dipendenze minime**: requests (URL fetch), rich (output terminalizzato)
-- ✅ **Ricerca in linguaggio naturale** richiede [Exa AI API](https://exa.ai) per l'integrazione AI
+- ✅ **Ricerca in linguaggio naturale** con la ricerca ufficiale di Normattiva; una chiave [Exa AI API](https://exa.ai) serve per la scelta automatica
 - ✅ **Modalità debug interattiva** (v2.0.16+) con download guidato e nomi file intelligenti
 
 ## 📦 Installazione
@@ -69,7 +69,7 @@ normattiva2md input.xml output.md
 
 ### Configurazione Exa AI API (opzionale - per ricerca in linguaggio naturale)
 
-Per utilizzare la funzionalità di ricerca in linguaggio naturale (`--search`), è necessario configurare una [API key di Exa AI](https://exa.ai).
+La ricerca in linguaggio naturale (`--search`) usa la ricerca ufficiale di Normattiva, che non richiede chiavi. Una [API key di Exa AI](https://exa.ai) serve per la scelta automatica (`--auto-select`) quando la query non contiene gli estremi dell'atto, e aggiunge risultati alla selezione interattiva.
 
 #### Metodo 1: File .env (Raccomandato)
 
@@ -327,17 +327,22 @@ normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1973;2
 - Nome file: `{anno}_{numero}_provvedimenti.csv`
 - Posizione: stessa directory del file markdown
 
-### Metodo 4: Ricerca in linguaggio naturale (con Exa AI)
+### Metodo 4: Ricerca in linguaggio naturale
 
-**⚠️ Richiede API key Exa AI configurata**
+La ricerca usa quella ufficiale di Normattiva. Senza `--auto-select` mostra i risultati e chiede quale scaricare.
 
-Prima di utilizzare questa funzionalità, assicurati di aver configurato l'[API key di Exa AI](#configurazione-exa-ai-api-opzionale---per-ricerca-in-linguaggio-naturale).
+Con `--auto-select` l'atto viene convertito solo se la scelta è confermata:
+
+- la query ne contiene gli estremi (es. `"legge 241/1990"`): non serve nessuna chiave;
+- oppure è il primo risultato di Normattiva e lo cita anche una pagina trovata da Exa sul web: serve l'[API key di Exa AI](#configurazione-exa-ai-api-opzionale---per-ricerca-in-linguaggio-naturale).
+
+Negli altri casi il comando elenca i candidati su stderr, esce con codice 1 e non scrive nessun file.
 
 **Importante**: Per la ricerca in linguaggio naturale devi **sempre usare il flag `-s` o `--search`**:
 
 ```bash
 # Di default la ricerca mostra i risultati e chiede quale scaricare.
-# Usa --auto-select per evitare i prompt interattivi e usare il primo risultato suggerito.
+# Usa --auto-select per evitare i prompt interattivi: converte solo se la scelta è confermata.
 normattiva2md -s "legge stanca accessibilità" output.md
 normattiva2md -s "codice amministrazione digitale" --auto-select > cad.md
 normattiva2md --search "decreto dignità" --exa-api-key "your-key" > decreto.md
@@ -452,7 +457,7 @@ opzioni:
    -o OUTPUT, --output OUTPUT
                          File Markdown di output (default: stdout)
    -s SEARCH, --search SEARCH
-                         Cerca documento in linguaggio naturale (richiede Exa AI API)
+                         Cerca documento in linguaggio naturale
   --keep-xml            Mantiene il file XML temporaneo dopo la conversione
   --opendata            Forza download Akoma Ntoso via API OpenData (ZIP AKN)
    -q, --quiet           Modalità silenziosa (nessun output su stderr)
@@ -461,7 +466,7 @@ opzioni:
    --with-urls           Genera link markdown agli articoli citati su normattiva.it
    --provvedimenti       Esporta provvedimenti attuativi in CSV (richiede URL normattiva.it)
    --debug-search        Modalità debug interattiva per la ricerca (mostra tutti i risultati)
-   --auto-select         Seleziona automaticamente il miglior risultato (default: selezione interattiva)
+   --auto-select         Sceglie da solo l'atto, solo se confermato; altrimenti elenca i candidati ed esce con 1 (default: selezione interattiva)
    --exa-api-key EXA_API_KEY
                          API key di Exa AI (alternativa a EXA_API_KEY env var)
 
@@ -469,8 +474,9 @@ nota: per ricerca in linguaggio naturale usare -s/--search
 ```
 
 **Modalità ricerca:**
-- **Automatica** (default): `-s "query"` seleziona automaticamente il miglior risultato
-- **Interattiva**: `-s "query" --debug-search` mostra tutti i risultati e permette selezione manuale con download interattivo
+- **Interattiva** (default): `-s "query"` mostra i risultati e chiede quale scaricare
+- **Automatica**: `-s "query" --auto-select` converte l'atto solo se la scelta è confermata
+- **Debug**: `-s "query" --debug-search` mostra anche il JSON di Exa e permette selezione manuale con download interattivo
 
 ## 📋 Formato di input supportato
 

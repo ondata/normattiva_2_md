@@ -4,6 +4,7 @@ import sys
 import json
 import requests
 from .normattiva_api import is_normattiva_url, is_normattiva_export_url # Per la validazione URL
+from .official_search import act_url, cites_act, is_citation_of, search_official
 
 ACT_URL_MARKERS = ("/uri-res/N2Ls?", "/eli/", "/atto/caricaDettaglioAtto?")
 
@@ -18,7 +19,9 @@ def _is_act_url(url):
     )
 
 
-def _exa_search(search_query, exa_api_key, include_domains, debug_json):
+def _exa_search(
+    search_query, exa_api_key, include_domains, debug_json, num_results=5
+):
     """
     Esegue una chiamata a Exa /search.
 
@@ -26,13 +29,20 @@ def _exa_search(search_query, exa_api_key, include_domains, debug_json):
         list or None: i risultati, oppure None in caso di errore
     """
     headers = {"x-api-key": exa_api_key, "Content-Type": "application/json"}
-    payload = {"query": search_query, "numResults": 5, "type": "auto"}
+    payload = {"query": search_query, "numResults": num_results, "type": "auto"}
     if include_domains:
         payload["includeDomains"] = include_domains
 
-    response = requests.post(
-        "https://api.exa.ai/search", headers=headers, json=payload, timeout=30
-    )
+    try:
+        response = requests.post(
+            "https://api.exa.ai/search", headers=headers, json=payload, timeout=30
+        )
+    except requests.exceptions.Timeout:
+        print("❌ Timeout nella chiamata a Exa API", file=sys.stderr)
+        return None
+    except requests.exceptions.RequestException as e:
+        print(f"❌ Errore di connessione a Exa API: {e}", file=sys.stderr)
+        return None
 
     if response.status_code != 200:
         print(
@@ -56,51 +66,145 @@ def _exa_search(search_query, exa_api_key, include_domains, debug_json):
     return data.get("results", [])
 
 
+def _print_missing_key():
+    print("❌ Exa API key non configurata", file=sys.stderr)
+    print(
+        "   Configura con: --exa-api-key 'your-api-key' oppure export EXA_API_KEY='your-api-key'",
+        file=sys.stderr,
+    )
+    print("   Registrati su: https://exa.ai", file=sys.stderr)
+
+
+def _auto_select_url(act_query, acts, article, exa_api_key, debug_json):
+    """
+    Sceglie un atto solo se c'è una conferma, altrimenti elenca i candidati.
+
+    Nessuno dei due motori dice quanto è sicuro del primo risultato, e tutti e due
+    possono mettere in testa un atto estraneo. L'atto è confermato se la query ne
+    cita gli estremi, o se è il primo per Normattiva e lo cita anche una pagina
+    trovata da Exa sul web aperto.
+
+    Args:
+        act_query (str): Query senza il riferimento all'articolo
+        acts (list): Atti trovati da search_official
+        article (str or None): Articolo richiesto nella query
+        exa_api_key (str or None): Exa API key
+        debug_json (bool): Se True, mostra il JSON della risposta di Exa
+
+    Returns:
+        str or None: URL dell'atto confermato, None se la scelta non è sicura
+    """
+    for act in acts:
+        if is_citation_of(act_query, act):
+            return act_url(act, article)
+
+    pages = []
+    if acts and exa_api_key:
+        pages = _exa_search(act_query, exa_api_key, None, debug_json, 10) or []
+        for page in pages:
+            if cites_act(f"{page.get('url')} {page.get('title')}", acts[0]):
+                return act_url(acts[0], article)
+
+    if not acts:
+        print(f"❌ Nessun atto trovato per: {act_query}", file=sys.stderr)
+        return None
+
+    if not exa_api_key:
+        _print_missing_key()
+    print(
+        f"❌ La scelta automatica per '{act_query}' non è sicura: "
+        "nessuna conferma per il primo risultato.",
+        file=sys.stderr,
+    )
+    print(
+        "   Candidati (usa l'URL, oppure ripeti senza --auto-select):", file=sys.stderr
+    )
+    candidates = [(act["descrizioneAtto"], act_url(act)) for act in acts]
+    candidates += [
+        (page.get("title") or "", page["url"])
+        for page in pages
+        if _is_act_url(page.get("url"))
+    ]
+    for title, url in candidates:
+        print(f"   - {title[:80]}\n     {url}", file=sys.stderr)
+    return None
+
+
 def lookup_normattiva_url(
     search_query, debug_json=False, auto_select=True, exa_api_key=None
 ):
     """
-    Usa Exa AI API per cercare l'URL normattiva.it corrispondente alla query di ricerca.
+    Cerca l'URL normattiva.it corrispondente alla query di ricerca.
+
+    Usa la ricerca ufficiale di Normattiva, con Exa per confermare la scelta
+    automatica e per aggiungere risultati alla selezione interattiva.
 
     Args:
         search_query (str): La stringa di ricerca naturale (es. "legge stanca")
         debug_json (bool): Se True, mostra il JSON completo della risposta
-        auto_select (bool): Se True, seleziona automaticamente il miglior risultato
+        auto_select (bool): Se True, sceglie da solo, ma solo un atto confermato
         exa_api_key (str): Exa API key (se None, usa EXA_API_KEY environment variable)
 
     Returns:
-        str or None: L'URL trovato, oppure None se non trovato o errore
+        str, dict or None: L'URL trovato (dict con url e title se la selezione è
+            interattiva), None se non trovato, non sicuro o errore
     """
     try:
-        # Verifica che l'API key di Exa sia configurata
         if not exa_api_key:
             exa_api_key = os.getenv("EXA_API_KEY")
-        if not exa_api_key:
-            print("❌ Exa API key non configurata", file=sys.stderr)
-            print(
-                "   Configura con: --exa-api-key 'your-api-key' oppure export EXA_API_KEY='your-api-key'",
-                file=sys.stderr,
+
+        query_lower = search_query.lower()
+
+        # Riconosce: "articolo 7", "art 7", "art. 7", "articolo 16bis", etc.
+        article_match = re.search(
+            r"\b(?:articolo|art\.?|art)\s+(\d+(?:\s*(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|vices|tricies|quadragies))?)\b",
+            query_lower,
+            re.IGNORECASE,
+        )
+        requested_article = (
+            article_match.group(1).replace(" ", "") if article_match else None
+        )
+
+        # L'articolo confonde la ricerca dell'atto: "art 7 legge 241/1990"
+        act_query = search_query
+        if article_match:
+            before = search_query[: article_match.start()].strip(" ,")
+            after = re.sub(
+                r"^[\s,]*(?:(?:della|dello|del|di)\s+|dell['’]\s*)?",
+                "",
+                search_query[article_match.end() :],
+                flags=re.IGNORECASE,
             )
-            print("   Registrati su: https://exa.ai", file=sys.stderr)
+            act_query = f"{before} {after}".strip() or search_query
+
+        acts = search_official(act_query)
+
+        if auto_select:
+            return _auto_select_url(
+                act_query, acts, requested_article, exa_api_key, debug_json
+            )
+
+        results = []
+        if exa_api_key:
+            # Prima ricerca limitata a normattiva.it
+            results = (
+                _exa_search(search_query, exa_api_key, ["normattiva.it"], debug_json)
+                or []
+            )
+
+            # Col filtro di dominio Exa può restituire solo pagine generiche del sito
+            # (home, guide, ricerca) anche quando l'atto è nell'indice.
+            # In quel caso si ripete la ricerca sul web aperto, tenendo solo gli atti.
+            if results and not any(_is_act_url(r.get("url")) for r in results):
+                open_results = (
+                    _exa_search(search_query, exa_api_key, None, debug_json) or []
+                )
+                results = [r for r in open_results if _is_act_url(r.get("url"))]
+        elif not acts:
+            _print_missing_key()
             return None
 
-        # Prima ricerca limitata a normattiva.it
-        results = _exa_search(search_query, exa_api_key, ["normattiva.it"], debug_json)
-        if results is None:
-            return None
-
-        # Col filtro di dominio Exa può restituire solo pagine generiche del sito
-        # (home, guide, ricerca) anche quando l'atto è nell'indice: es. "legge stanca".
-        # In quel caso si ripete la ricerca sul web aperto, tenendo solo gli atti.
-        if not any(_is_act_url(r.get("url")) for r in results):
-            open_results = _exa_search(search_query, exa_api_key, None, debug_json)
-            if open_results is None:
-                return None
-            open_acts = [r for r in open_results if _is_act_url(r.get("url"))]
-            if open_acts:
-                results = open_acts
-
-        if not results:
+        if not results and not acts:
             print(f"❌ Nessun risultato trovato per: {search_query}", file=sys.stderr)
             return None
 
@@ -118,20 +222,6 @@ def lookup_normattiva_url(
 
         # Logica di selezione migliorata: preferisci URL senza riferimenti ad articoli specifici
         valid_results = []
-        query_lower = search_query.lower()
-
-        # Controlla se l'utente vuole un articolo specifico
-        import re
-
-        # Riconosce: "articolo 7", "art 7", "art. 7", "articolo 16bis", etc.
-        article_match = re.search(
-            r"\b(?:articolo|art\.?|art)\s+(\d+(?:\s*(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|vices|tricies|quadragies))?)\b",
-            query_lower,
-            re.IGNORECASE,
-        )
-        requested_article = (
-            article_match.group(1).replace(" ", "") if article_match else None
-        )
 
         for i, result in enumerate(results):
             url = result.get("url")
@@ -204,6 +294,25 @@ def lookup_normattiva_url(
                     }
                 )
 
+        # Ordina per punteggio di preferenza decrescente prima di mostrare
+        valid_results.sort(
+            key=lambda x: (x["preference_score"], x["score"]), reverse=True
+        )
+
+        # Prima gli atti della ricerca ufficiale, poi quelli di Exa
+        valid_results = [
+            {
+                "url": act_url(act, requested_article),
+                "name": act["descrizioneAtto"],  # per il nome del file
+                "title": "{} {}".format(
+                    act["descrizioneAtto"],
+                    " ".join(act["titoloAtto"].strip("[] \r\n").split()),
+                ),
+                "preference_score": "ricerca ufficiale Normattiva",
+            }
+            for act in acts
+        ] + valid_results
+
         if not valid_results:
             print(
                 f"❌ Nessun URL normattiva.it valido trovato nei risultati",
@@ -211,81 +320,42 @@ def lookup_normattiva_url(
             )
             return None
 
-        # Ordina per punteggio di preferenza decrescente prima di mostrare
-        valid_results.sort(
-            key=lambda x: (x["preference_score"], x["score"]), reverse=True
+        # Mostra i risultati e chiedi all'utente di scegliere
+        print(f"🔍 Risultati trovati per: {search_query}", file=sys.stderr)
+        print(
+            f"Seleziona il numero del risultato desiderato (1-{len(valid_results)}), o 0 per annullare:",
+            file=sys.stderr,
         )
-
-        # Se auto_select è False, mostra i risultati e chiedi all'utente di scegliere
-        if not auto_select:
-            print(f"🔍 Risultati trovati per: {search_query}", file=sys.stderr)
+        for i, result in enumerate(valid_results, 1):
+            print(f"  [{i}] {result['title'][:80]}...", file=sys.stderr)
+            print(f"      URL: {result['url']}", file=sys.stderr)
             print(
-                f"Seleziona il numero del risultato desiderato (1-{len(valid_results)}), o 0 per annullare:",
-                file=sys.stderr,
+                f"      Preferenza: {result['preference_score']}", file=sys.stderr
             )
-            for i, result in enumerate(valid_results, 1):
-                print(f"  [{i}] {result['title'][:80]}...", file=sys.stderr)
-                print(f"      URL: {result['url']}", file=sys.stderr)
-                print(
-                    f"      Preferenza: {result['preference_score']}", file=sys.stderr
-                )
-                print(file=sys.stderr)
+            print(file=sys.stderr)
 
-            try:
-                choice = int(input("Scelta: ").strip())
-                if choice == 0:
-                    print("❌ Ricerca annullata dall'utente", file=sys.stderr)
-                    return None
-                elif 1 <= choice <= len(valid_results):
-                    selected = valid_results[choice - 1]
-                    print(
-                        f"✅ URL selezionato manualmente: {selected['url']}",
-                        file=sys.stderr,
-                    )
-                    return {"url": selected["url"], "title": selected["title"]}
-                else:
-                    print(f"❌ Scelta non valida: {choice}", file=sys.stderr)
-                    return None
-            except (ValueError, EOFError, KeyboardInterrupt):
-                print("\r❌ Ricerca annullata dall'utente", file=sys.stderr)
+        try:
+            choice = int(input("Scelta: ").strip())
+            if choice == 0:
+                print("❌ Ricerca annullata dall'utente", file=sys.stderr)
                 return None
-
-        # Selezione automatica
-        # Ordina per punteggio di preferenza decrescente, poi per score Exa
-        valid_results.sort(
-            key=lambda x: (x["preference_score"], x["score"]), reverse=True
-        )
-
-        selected = valid_results[0]
-
-        # Se l'utente non ha specificato un articolo ma il risultato selezionato è un articolo specifico,
-        # convertilo automaticamente nella legge completa
-        if not requested_article and "~art" in selected["url"]:
-            complete_url = selected["url"].split("~art")[0]
-            if (
-                not debug_json
-            ):  # Solo in modalità non-debug mostra il messaggio di conversione
+            elif 1 <= choice <= len(valid_results):
+                selected = valid_results[choice - 1]
                 print(
-                    f"🔄 Convertito URL articolo specifico in URL legge completa: {complete_url}",
+                    f"✅ URL selezionato manualmente: {selected['url']}",
                     file=sys.stderr,
                 )
-            selected["url"] = complete_url
+                return {
+                    "url": selected["url"],
+                    "title": selected.get("name", selected["title"]),
+                }
+            else:
+                print(f"❌ Scelta non valida: {choice}", file=sys.stderr)
+                return None
+        except (ValueError, EOFError, KeyboardInterrupt):
+            print("\r❌ Ricerca annullata dall'utente", file=sys.stderr)
+            return None
 
-        if debug_json:
-            print(
-                f"✅ URL selezionato automaticamente (preferenza: {selected['preference_score']}, score: {selected['score']}): {selected['url']}",
-                file=sys.stderr,
-            )
-            print(f"   Titolo: {selected['title']}", file=sys.stderr)
-
-        return selected["url"]
-
-    except requests.exceptions.Timeout:
-        print("❌ Timeout nella chiamata a Exa API", file=sys.stderr)
-        return None
-    except requests.exceptions.RequestException as e:
-        print(f"❌ Errore di connessione a Exa API: {e}", file=sys.stderr)
-        return None
     except Exception as e:
         print(f"❌ Errore nella ricerca URL: {e}", file=sys.stderr)
         return None

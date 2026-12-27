@@ -127,7 +127,7 @@ Ricerca leggi in linguaggio naturale.
 
 #### `search_and_convert(query, num_results=1)`
 
-Ricerca e converte automaticamente il miglior risultato.
+Ricerca e converte l'atto trovato. Restituisce `None` se la ricerca fallisce o se la scelta non è sicura: in quel caso i candidati sono su stderr.
 
 **Esempio:**
 

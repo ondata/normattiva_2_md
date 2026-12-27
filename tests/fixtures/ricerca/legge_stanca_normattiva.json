@@ -1,0 +1,64 @@
+{
+ "listaAtti": [
+  {
+   "codiceRedazionale": "004G0015",
+   "dataGU": "2004-01-17",
+   "denominazioneAtto": "LEGGE",
+   "descrizioneAtto": "LEGGE 9 gennaio 2004, n. 4",
+   "titoloAtto": "[((Disposizioni per favorire e semplificare l'accesso degli  utenti  e,\r in  particolare,  delle  persone  con  disabilita'   agli   strumenti\r informatici)).\r ]",
+   "giornoProvvedimento": "9",
+   "meseProvvedimento": "1",
+   "meseProvvedimentoIta": "gennaio",
+   "annoProvvedimento": "2004",
+   "numeroProvvedimento": "4"
+  },
+  {
+   "codiceRedazionale": "005G0187",
+   "dataGU": "2005-08-22",
+   "denominazioneAtto": "LEGGE",
+   "descrizioneAtto": "LEGGE 17 agosto 2005, n. 166",
+   "titoloAtto": "[Istituzione  di  un sistema di prevenzione delle frodi sulle carte di pagamento. ]",
+   "giornoProvvedimento": "17",
+   "meseProvvedimento": "8",
+   "meseProvvedimentoIta": "agosto",
+   "annoProvvedimento": "2005",
+   "numeroProvvedimento": "166"
+  },
+  {
+   "codiceRedazionale": "002G0103",
+   "dataGU": "2002-04-29",
+   "denominazioneAtto": "LEGGE",
+   "descrizioneAtto": "LEGGE 22 aprile 2002, n. 76",
+   "titoloAtto": "[Conversione   in  legge,  con  modificazioni,  del  decreto-legge  25 febbraio 2002, n. 17, recante misure urgenti per lo svolgimento della Conferenza   internazionale   di  Palermo  sull'e-government  per  lo sviluppo. ]",
+   "giornoProvvedimento": "22",
+   "meseProvvedimento": "4",
+   "meseProvvedimentoIta": "aprile",
+   "annoProvvedimento": "2002",
+   "numeroProvvedimento": "76"
+  },
+  {
+   "codiceRedazionale": "004G0223",
+   "dataGU": "2004-08-20",
+   "denominazioneAtto": "DECRETO-LEGGE",
+   "descrizioneAtto": "DECRETO-LEGGE 3 agosto 2004, n. 220",
+   "titoloAtto": "[Disposizioni urgenti in materia di personale del Centro nazionale per\r l'informatica nella pubblica amministrazione (CNIPA), di applicazione\r delle  imposte sui mutui e di agevolazioni per imprese danneggiate da\r eventi alluvionali ((nonche' di personale  di  pubbliche amministrazioni, di differimento di termini, di  gestione  commissariale  della  associazione italiana della Croce Rossa   e   di   disciplina   tributaria   concernente  taluni  fondi immobiliari)).\r \r ]",
+   "giornoProvvedimento": "3",
+   "meseProvvedimento": "8",
+   "meseProvvedimentoIta": "agosto",
+   "annoProvvedimento": "2004",
+   "numeroProvvedimento": "220"
+  },
+  {
+   "codiceRedazionale": "002G0045",
+   "dataGU": "2002-02-27",
+   "denominazioneAtto": "DECRETO-LEGGE",
+   "descrizioneAtto": "DECRETO-LEGGE 25 febbraio 2002, n. 17",
+   "titoloAtto": "[Misure  urgenti per lo svolgimento della Conferenza internazionale di\r Palermo sull'e-government per lo sviluppo.\r ]",
+   "giornoProvvedimento": "25",
+   "meseProvvedimento": "2",
+   "meseProvvedimentoIta": "febbraio",
+   "annoProvvedimento": "2002",
+   "numeroProvvedimento": "17"
+  }
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "listaAtti": [
+  {
+   "codiceRedazionale": "090G0294",
+   "dataGU": "1990-08-18",
+   "denominazioneAtto": "LEGGE",
+   "descrizioneAtto": "LEGGE 7 agosto 1990, n. 241",
+   "titoloAtto": "[  Nuove norme in materia di procedimento amministrativo e di diritto\r di accesso ai documenti amministrativi.\r ]",
+   "giornoProvvedimento": "7",
+   "meseProvvedimento": "8",
+   "meseProvvedimentoIta": "agosto",
+   "annoProvvedimento": "1990",
+   "numeroProvvedimento": "241"
+  },
+  {
+   "codiceRedazionale": "13G00124",
+   "dataGU": "2013-07-03",
+   "denominazioneAtto": "DECRETO",
+   "descrizioneAtto": "DECRETO 14 febbraio 2013, n. 79",
+   "titoloAtto": "[Regolamento  recante  «Disciplina  del  procedimento  di  rilascio  e rinnovo dell'autorizzazione all'esercizio di impianti di acquacoltura in mare posti ad  una  distanza  superiore  ad  un  chilometro  dalla costa». (13G00124)  ]",
+   "giornoProvvedimento": "14",
+   "meseProvvedimento": "2",
+   "meseProvvedimentoIta": "febbraio",
+   "annoProvvedimento": "2013",
+   "numeroProvvedimento": "79"
+  },
+  {
+   "codiceRedazionale": "094G0303",
+   "dataGU": "1994-05-06",
+   "denominazioneAtto": "DECRETO",
+   "descrizioneAtto": "DECRETO 14 dicembre 1993, n. 602",
+   "titoloAtto": "[  Regolamento di attuazione degli articoli 2 e 4 della legge 7 agosto 1990,  n.  241,  recante  nuove  norme  in  materia  di  procedimento amministrativo,  relativamente  ai  procedimenti  di  competenza  del Ministero  del  bilancio  e  della  programmazione  economica  e  dei Comitati interministeriali operanti presso il Ministero stesso. ]",
+   "giornoProvvedimento": "14",
+   "meseProvvedimento": "12",
+   "meseProvvedimentoIta": "dicembre",
+   "annoProvvedimento": "1993",
+   "numeroProvvedimento": "602"
+  },
+  {
+   "codiceRedazionale": "001G0349",
+   "dataGU": "2001-07-18",
+   "denominazioneAtto": "DECRETO",
+   "descrizioneAtto": "DECRETO 14 marzo 2001, n. 292",
+   "titoloAtto": "[Regolamento  per la disciplina delle categorie di documenti sottratti al diritto di accesso, in attuazione dell'articolo 24, comma 4, della legge n. 241/1990. ]",
+   "giornoProvvedimento": "14",
+   "meseProvvedimento": "3",
+   "meseProvvedimentoIta": "marzo",
+   "annoProvvedimento": "2001",
+   "numeroProvvedimento": "292"
+  },
+  {
+   "codiceRedazionale": "011G0103",
+   "dataGU": "2011-05-03",
+   "denominazioneAtto": "DECRETO DEL PRESIDENTE DEL CONSIGLIO DEI MINISTRI",
+   "descrizioneAtto": "DECRETO DEL PRESIDENTE DEL CONSIGLIO DEI MINISTRI 23 dicembre 2010, n. 277",
+   "titoloAtto": "[Regolamento recante  criteri  e  modalita'  per  la  concessione  dei contributi di cui all'articolo 9 della legge 8  marzo  2000,  n.  53. (11G0103)  ]",
+   "giornoProvvedimento": "23",
+   "meseProvvedimento": "12",
+   "meseProvvedimentoIta": "dicembre",
+   "annoProvvedimento": "2010",
+   "numeroProvvedimento": "277"
+  }
+ ]
+}
