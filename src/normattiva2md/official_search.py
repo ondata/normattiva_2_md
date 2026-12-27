@@ -72,6 +72,7 @@ def act_url(act, article=None):
     """
     suffix = f"~art{article}" if article else ""
     if act["denominazioneAtto"] in UNIQUE_NUMBERING_TYPES:
+        # "DECRETO-LEGGE" -> "decreto.legge"
         act_type = re.sub(r"[ -]", ".", act["denominazioneAtto"].lower())
         date = "{}-{:0>2}-{:0>2}".format(
             act["annoProvvedimento"],
@@ -108,6 +109,7 @@ def cites_act(text, act):
     month_name = act["meseProvvedimentoIta"]
     day = act["giornoProvvedimento"]
     patterns = (
+        # 004G0015
         re.escape(act["codiceRedazionale"]),
         # 4/2004, ma non 14/2004 né la data 1/4/2004
         rf"(?<![\d/.-]){number}/{year}(?!\d)",
@@ -132,14 +134,19 @@ def is_citation_of(query, act):
     """
     if act["denominazioneAtto"] not in UNIQUE_NUMBERING_TYPES:
         return False
+    # Tipo e query senza punteggiatura: "decreto-legge" -> "decreto legge"
     act_type = re.sub(r"\W+", " ", act["denominazioneAtto"].lower())
     number = re.escape(act["numeroProvvedimento"].lower())
+    # Anno, con giorno e mese facoltativi: "1990" o "7 agosto 1990"
     date = (
         f"(?:0?{act['giornoProvvedimento']} {act['meseProvvedimentoIta']} )?"
         f"{act['annoProvvedimento']}"
     )
+    # "Legge 7 agosto 1990, n. 241" -> "legge 7 agosto 1990 n 241"
     words = " ".join(re.findall(r"\w+", query.lower()))
     return bool(
+        # "legge 241 1990", "legge n 241 del 7 agosto 1990"
         re.fullmatch(f"{act_type} (?:n )?{number} (?:del )?{date}", words)
+        # "legge 7 agosto 1990 n 241", "legge del 1990 n 241"
         or re.fullmatch(f"{act_type} (?:del )?{date} (?:n )?{number}", words)
     )

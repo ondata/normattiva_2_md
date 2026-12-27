@@ -164,6 +164,7 @@ def lookup_normattiva_url(
             query_lower,
             re.IGNORECASE,
         )
+        # "16-bis" e "16 bis" -> "16bis"
         requested_article = (
             re.sub(r"[\s-]", "", article_match.group(1)) if article_match else None
         )
@@ -172,6 +173,7 @@ def lookup_normattiva_url(
         act_query = search_query
         if article_match:
             before = search_query[: article_match.start()].strip(" ,")
+            # Toglie il raccordo dopo l'articolo: ", della legge", "dell'atto"
             after = re.sub(
                 r"^[\s,]*(?:(?:della|dello|del|di)\s+|dell['’]\s*)?",
                 "",
