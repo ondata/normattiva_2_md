@@ -4,6 +4,17 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-27
 
+### Fix ricerca: scelta automatica solo con una conferma
+
+- `--search "legge stanca" --auto-select` convertiva un atto estraneo con exit 0. Per questa query Exa, col filtro su normattiva.it, non restituisce la L. 4/2004; il ripiego sul web aperto partiva solo senza nessun URL di atto, e il punteggio premiava posizione e parole generiche ("legge")
+- Nuovo `official_search.py`: gli atti arrivano da `ricerca/semplice` di Normattiva, senza `orderType` (ordine per pertinenza, non documentato)
+- La scelta automatica richiede una conferma: gli estremi dell'atto nella query, oppure il primo risultato di Normattiva citato anche da una pagina trovata da Exa sul web aperto. Altrimenti candidati su stderr, exit 1, nessun file
+- Serve la conferma perché anche la ricerca ufficiale sbaglia il primo posto: "legge gelmini", "codice della privacy", "legge 104"
+- La ricerca interattiva mostra prima gli atti di Normattiva, poi quelli di Exa, e funziona anche senza chiave Exa
+- "art. 7 legge 241/1990": l'articolo non entra più nella ricerca dell'atto
+- `Converter.search_and_convert` usa la stessa scelta; `search_law` non cambia
+- Risolto anche "legge spazzacorrotti" (limite noto della v2.1.16). Limite nuovo: "codice della privacy" ora dà errore con i candidati, perché la ricerca ufficiale non trova il d.lgs. 196/2003
+
 ### Fix v2.1.17: atto diverso da quello richiesto
 
 - Se un'URN non esiste, Normattiva può rispondere 200 con un altro atto dello stesso numero e anno: prima veniva convertito con exit 0, ora exit 1, nessun file e messaggio con le due URN e il titolo

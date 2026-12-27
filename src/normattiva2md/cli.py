@@ -111,7 +111,7 @@ def print_rich_help():
     search_table.add_row("--exa-api-key", "Chiave API per Exa AI")
     search_table.add_row("--debug-search", "Mostra JSON ricerca e selezione manuale")
     search_table.add_row(
-        "--auto-select", "Seleziona automaticamente il miglior risultato"
+        "--auto-select", "Sceglie da solo l'atto, solo se confermato"
     )
     console.print(search_table)
     console.print()
@@ -385,7 +385,11 @@ def main():
     parser.add_argument(
         "--auto-select",
         action="store_true",
-        help="Seleziona automaticamente il miglior risultato dalla ricerca naturale (default: selezione interattiva; ignorato con --debug-search)",
+        help=(
+            "Sceglie da solo l'atto trovato dalla ricerca, solo se confermato; "
+            "altrimenti elenca i candidati ed esce con 1 (default: selezione "
+            "interattiva; ignorato con --debug-search)"
+        ),
     )
     parser.add_argument(
         "--validate",

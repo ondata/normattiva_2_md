@@ -1,0 +1,64 @@
+{
+ "listaAtti": [
+  {
+   "codiceRedazionale": "18G00170",
+   "dataGU": "2019-01-16",
+   "denominazioneAtto": "LEGGE",
+   "descrizioneAtto": "LEGGE 9 gennaio 2019, n. 3",
+   "titoloAtto": "[Misure per il contrasto dei reati contro la pubblica amministrazione, nonche' in  materia  di  prescrizione  del  reato  e  in  materia  di trasparenza dei partiti e movimenti politici. (18G00170)  ]",
+   "giornoProvvedimento": "9",
+   "meseProvvedimento": "1",
+   "meseProvvedimentoIta": "gennaio",
+   "annoProvvedimento": "2019",
+   "numeroProvvedimento": "3"
+  },
+  {
+   "codiceRedazionale": "010G0089",
+   "dataGU": "2010-05-08",
+   "denominazioneAtto": "DECRETO LEGISLATIVO",
+   "descrizioneAtto": "DECRETO LEGISLATIVO 15 marzo 2010, n. 66",
+   "titoloAtto": "[  Codice dell'ordinamento militare. (10G0089)\r ]",
+   "giornoProvvedimento": "15",
+   "meseProvvedimento": "3",
+   "meseProvvedimentoIta": "marzo",
+   "annoProvvedimento": "2010",
+   "numeroProvvedimento": "66"
+  },
+  {
+   "codiceRedazionale": "001G0372",
+   "dataGU": "2001-08-16",
+   "denominazioneAtto": "DECRETO DEL PRESIDENTE DELLA REPUBBLICA",
+   "descrizioneAtto": "DECRETO DEL PRESIDENTE DELLA REPUBBLICA 8 giugno 2001, n. 327",
+   "titoloAtto": "[  Testo unico delle disposizioni legislative e regolamentari in materia\r di espropriazione per pubblica utilita'. (Testo A)\r ]",
+   "giornoProvvedimento": "8",
+   "meseProvvedimento": "6",
+   "meseProvvedimentoIta": "giugno",
+   "annoProvvedimento": "2001",
+   "numeroProvvedimento": "327"
+  },
+  {
+   "codiceRedazionale": "092G0306",
+   "dataGU": "1992-05-18",
+   "denominazioneAtto": "DECRETO LEGISLATIVO",
+   "descrizioneAtto": "DECRETO LEGISLATIVO 30 aprile 1992, n. 285",
+   "titoloAtto": "[  Nuovo codice della strada.\r ]",
+   "giornoProvvedimento": "30",
+   "meseProvvedimento": "4",
+   "meseProvvedimentoIta": "aprile",
+   "annoProvvedimento": "1992",
+   "numeroProvvedimento": "285"
+  },
+  {
+   "codiceRedazionale": "010G0236",
+   "dataGU": "2010-12-15",
+   "denominazioneAtto": "DECRETO LEGISLATIVO",
+   "descrizioneAtto": "DECRETO LEGISLATIVO 13 dicembre 2010, n. 212",
+   "titoloAtto": "[Abrogazione   di   disposizioni   legislative   statali,   a    norma dell'articolo 14, comma 14-quater, della legge 28 novembre  2005,  n. 246. (10G0236)  ]",
+   "giornoProvvedimento": "13",
+   "meseProvvedimento": "12",
+   "meseProvvedimentoIta": "dicembre",
+   "annoProvvedimento": "2010",
+   "numeroProvvedimento": "212"
+  }
+ ]
+}
