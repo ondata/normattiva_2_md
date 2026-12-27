@@ -213,11 +213,17 @@ class RicercaTest(unittest.TestCase):
                     convert.assert_not_called()
 
     def test_articolo_con_estensione(self):
-        for query in ("art. 7-bis legge 241/1990", "art. 7 bis legge 241/1990"):
-            with self.subTest(query):
+        for article, expected in (
+            ("7-bis", "7bis"),
+            ("7 bis", "7bis"),
+            ("7-undecies", "7undecies"),
+        ):
+            with self.subTest(article):
                 self.assertEqual(
-                    self.search(query, "legge_241_1990", key=None),
-                    URN + "legge:1990-08-07;241~art7bis",
+                    self.search(
+                        f"art. {article} legge 241/1990", "legge_241_1990", key=None
+                    ),
+                    URN + "legge:1990-08-07;241~art" + expected,
                 )
 
     def test_search_and_convert_estremi_senza_chiave(self):

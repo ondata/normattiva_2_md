@@ -13,23 +13,21 @@ def parse_article_reference(url):
         url: URL da analizzare
 
     Returns:
-        str or None: identificatore articolo (es. "art_3", "art_16bis") o None se non presente
+        str or None: identificatore articolo (es. "art_3", "art_16-bis") o None se
+            non presente
     """
     if not isinstance(url, str):
         return None
 
-    # Cerca pattern ~artN o ~artNbis etc.
-    import re
-
+    # ~art3, ~art16bis, ~art16-bis; in ~art2-com1 "com1" è il comma, non
+    # un'estensione dell'articolo
     match = re.search(
-        r"~art(\d+(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|vices|tricies|quadragies)?)",
-        url,
-        re.IGNORECASE,
+        r"~art(\d+)(?:-?(?!com|let|num)([a-z]+))?", url, re.IGNORECASE
     )
     if match:
-        article_num = match.group(1)
-        # Converti in formato eId: art_3, art_16bis, etc.
-        return f"art_{article_num}"
+        number, extension = match.groups()
+        # Formato eId di Normattiva: art_3, art_16-bis
+        return f"art_{number}" + (f"-{extension.lower()}" if extension else "")
 
     return None
 
