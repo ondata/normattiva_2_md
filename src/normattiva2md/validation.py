@@ -161,9 +161,14 @@ class StructureComparer:
 
         # Markdown counting
         # "## Art. 1.", "#### Art. 3-bis.", "## Articolo unico": il livello dipende
-        # dalla posizione dell'articolo nell'atto
+        # dalla posizione dell'articolo nell'atto. "### Allegato I.7 - Art. 15" se il
+        # titolo viene dal nome dell'allegato
         md_count = len(
-            re.findall(r"^#+ Art(?:\.|icolo\b)", markdown_text, re.MULTILINE)
+            re.findall(
+                r"^#+ (?:Art(?:\.|icolo\b)|.+ - Art\. \d)",
+                markdown_text,
+                re.MULTILINE,
+            )
         )
 
         if xml_count == md_count:
