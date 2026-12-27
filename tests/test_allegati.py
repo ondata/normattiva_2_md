@@ -218,7 +218,8 @@ class TestTabelle(base.CliTestCase):
         self.assertIn(
             "### Allegato I.4-Tabella A\n\n"
             "Tabella A Valori dell'imposta di bollo\n\n"
-            "| Fascia di importo contratto (valori in euro) | Imposta (valori in euro) |\n"
+            "| Fascia di importo contratto (valori in euro) "
+            "| Imposta (valori in euro) |\n"
             "| --- | --- |\n"
             "| < 40.000 | esente |\n",
             self.convert(),
@@ -229,7 +230,8 @@ class TestTabelle(base.CliTestCase):
         markdown = self.convert()
         self.assertIn("\n\n```\n+=====", markdown)
         self.assertRegex(
-            markdown, r"\n\|           \| Descrizione singole prestazione +\| Aliquote \|\n"
+            markdown,
+            r"\n\|           \| Descrizione singole prestazione +\| Aliquote \|\n",
         )
         self.assertIn("\n```\n\nNota di lettura", markdown)
         self.assertEqual(markdown.count("```"), 2)
@@ -269,7 +271,8 @@ class TestTabelleNeiCommi(unittest.TestCase):
         root = ET.fromstring(
             f'<akomaNtoso xmlns="{AKN_NAMESPACE["akn"]}"><act><body><article>'
             "<num>Art. 1.</num><paragraph><num>1.</num>"
-            f"<content>{content}</content></paragraph></article></body></act></akomaNtoso>"
+            f"<content>{content}</content></paragraph></article></body></act>"
+            "</akomaNtoso>"
         )
         return generate_markdown_text(root, **options)
 
