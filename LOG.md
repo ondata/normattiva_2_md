@@ -4,7 +4,7 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-27
 
-### Fix: articoli negli allegati (codici)
+### Fix v2.1.19: articoli negli allegati (codici)
 
 - Codice civile, penale, di procedura civile e altri: gli articoli sono allegati, che il filtro non leggeva. `;262:2~art1` dava l'art. 1 del regio decreto invece di quello del codice, `;262:2~art2043` nessun articolo
 - `:N` dell'URN è l'N-esimo gruppo di allegati nell'ordine dell'XML, contando anche quelli senza articoli (es. "Indice generale"): verificato su Normattiva per codice civile, penale, procedura civile e processo amministrativo
@@ -14,7 +14,7 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 - `--help`, README e `docs/URL_NORMATTIVA.md` aggiornati con allegati, ricerca per estremi e codici di uscita; tolto l'esempio `53~art16bis`, articolo che non esiste. Smoke test di rilascio: cinque controlli in più
 - Articoli con sotto-numero (`473bis.1`, `518.1`, `314/2`): `~art473bis.1` veniva letto come 473-bis, e nella conversione intera il titolo era "Art. 473-bis."
 
-### Fix: articolo inesistente
+### Fix v2.1.19: articolo inesistente
 
 - Con `--art 999` o `~art999` la CLI scriveva un file con la sola intestazione e usciva con 0: ora errore su stderr, nessun file, exit 1. Un file di output già presente non viene toccato
 - Era previsto dalle specifiche: cambiate con la proposta OpenSpec `fail-on-missing-article`
