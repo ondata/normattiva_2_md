@@ -63,16 +63,15 @@ e attendere il via esplicito.
 
 ## 6. Commit e pacchetto
 
-Il pacchetto si costruisce e si controlla **prima** di pubblicare il tag. `uvx twine` funziona anche senza ambiente virtuale attivo.
+Il pacchetto si costruisce e si controlla **prima** di pubblicare il tag. `uvx twine` funziona anche senza ambiente virtuale attivo. La cartella ha un nome fisso perché il passo 7 può girare in un'altra shell; `tmp/` è ignorata da git.
 
 ```bash
 git commit -m "<tipo>: <sintesi> (vX.Y.Z)"   # conciso, più le righe di attribuzione previste
-B=$(mktemp -d)
-git clone -q . "$B/src"            # solo ciò che è nel commit, senza residui di build
-uv build --out-dir "$B/dist" "$B/src"
-unzip -q "$B"/dist/*.whl -d "$B/wheel"
-diff -r "$B/src/src/normattiva2md" "$B/wheel/normattiva2md"   # nessuna differenza
-uvx twine check "$B"/dist/*.tar.gz "$B"/dist/*.whl
+git clone -q . tmp/release-X.Y.Z/src   # solo ciò che è nel commit, senza residui di build
+uv build --out-dir tmp/release-X.Y.Z/dist tmp/release-X.Y.Z/src
+unzip -q tmp/release-X.Y.Z/dist/*.whl -d tmp/release-X.Y.Z/wheel
+diff -r tmp/release-X.Y.Z/src/src/normattiva2md tmp/release-X.Y.Z/wheel/normattiva2md
+uvx twine check tmp/release-X.Y.Z/dist/*.tar.gz tmp/release-X.Y.Z/dist/*.whl
 ```
 
 Controllo: `diff` non stampa nulla e `twine check` restituisce `PASSED` per entrambi i file. Altrimenti ci si ferma: finora non è stato pubblicato niente.
@@ -82,7 +81,7 @@ Controllo: `diff` non stampa nulla e `twine check` restituisce `PASSED` per entr
 ```bash
 git tag vX.Y.Z
 git push && git push origin vX.Y.Z
-uvx twine upload "$B"/dist/*.tar.gz "$B"/dist/*.whl
+uvx twine upload tmp/release-X.Y.Z/dist/*.tar.gz tmp/release-X.Y.Z/dist/*.whl
 ```
 
 Controllo: l'upload stampa `https://pypi.org/project/normattiva2md/X.Y.Z/`.
