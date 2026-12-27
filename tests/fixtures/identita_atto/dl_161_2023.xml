@@ -1,0 +1,140 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:ns2="http://data.europa.eu/eli/ontology#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+    <act name="monovigente">
+        <meta>
+            <identification source="">
+                <FRBRWork>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/2023-11-15/161/!main" />
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/2023-11-15/161" />
+                    <FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legge:2023-11-15;161" />
+                    <FRBRalias name="eli" value="eli/id/2023/11/15/23G00173/CONSOLIDATED/20250514" />
+                    <FRBRdate date="2023-11-15" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <FRBRcountry value="it" />
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/2023-11-15/161/ita@2025-05-14/!main" />
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/2023-11-15/161/ita@2025-05-14" />
+                    <FRBRdate date="2025-05-14" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <FRBRlanguage language="ita" />
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/it/act/decreto-legge/stato/2023-11-15/161/ita@2025-05-14/!main.xml" />
+                    <FRBRuri value="/akn/it/act/decreto-legge/stato/2023-11-15/161/ita@2025-05-14.xml" />
+                    <FRBRdate date="2023-11-15" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    </FRBRManifestation>
+            </identification>
+            <publication date="2023-11-15" name="" number="267" showAs="" />
+            <proprietary source="">
+                <rdf:RDF>
+                    <rdf:Description rdf:about="na:id/2023/11/15/23G00173/CONSOLIDATED/20250514">
+                        <rdf:type rdf:resource="eli:LegalResource" />
+                        <ns2:title xml:lang="it">Disposizioni urgenti per il «Piano Mattei» per lo sviluppo in Stati del Continente africano. (23G00173)  </ns2:title>
+                        <ns2:uri_schema>http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}</ns2:uri_schema>
+                        <ns2:id_local>23G00173</ns2:id_local>
+                        <ns2:type_document rdf:resource="gu:tables/resource-type#DECRETO-LEGGE" />
+                        <ns2:date_document rdf:datatype="xsd:date">2023-11-15</ns2:date_document>
+                        <ns2:version rdf:resource="gu:tables/versions#ORIGINAL" />
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2023/11/15/23G00173/CONSOLIDATED/20250514/ita">
+                        <rdf:type rdf:resource="eli:LegalExpression" />
+                        <ns2:realizes rdf:resource="na:id/2023/11/15/23G00173/CONSOLIDATED/20250514" />
+                        <ns2:is_embodied_by rdf:resource="na:id/2023/11/15/23G00173/CONSOLIDATED/20250514/ita/akn" />
+                        <ns2:language rdf:resource="http://publications.europa.eu/resource/authority/language/ITA" />
+                        <ns2:publisher_agent rdf:resource="http://www.ipzs.it" />
+                    </rdf:Description>
+                    <rdf:Description rdf:about="na:id/2023/11/15/23G00173/CONSOLIDATED/20250514/ita/akn">
+                        <rdf:type rdf:resource="eli:format" />
+                        <ns2:format rdf:resource="http://www.iana.org/assignments/media-types/xml" />
+                    </rdf:Description>
+                </rdf:RDF>
+            </proprietary>
+        </meta>
+        <preface>
+            <p>
+                <docType>DECRETO-LEGGE</docType>
+                <docDate date="2023-11-15">15 novembre 2023</docDate>
+                <docNumber>161</docNumber>
+                <docTitle>Disposizioni urgenti per il «Piano Mattei» per lo sviluppo in Stati del Continente africano. (23G00173) 
+</docTitle>
+            </p>
+            <p>
+                <authorialNote eId="atn1" placement="bottom">
+                    <p>Entrata in vigore del provvedimento: 16/11/2023
+ Decreto-Legge convertito con modificazioni dalla <ref eId="content__ref_1" href="/akn/it/act/legge/stato/2024-01-11/2/!main">L. 11 gennaio 2024, n. 2</ref> (in G.U. 13/01/2024, n. 10).</p>
+                </authorialNote>
+            </p>
+        </preface>
+        <preamble>
+            <formula name="formulaInizialePreambolo">
+                <p>IL PRESIDENTE DELLA REPUBBLICA</p>
+            </formula>
+            <citations eId="cits_1">
+                <citation eId="cits_1__cit_1">
+                    <p>Visti gli <ref eId="ref_2" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_77">articoli 77</ref> e <ref eId="ref_3" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_87">87 della Costituzione</ref>;</p>
+                </citation>
+            </citations>
+            <p>Ritenuta la straordinaria necessita' e urgenza di potenziare le iniziative di collaborazione tra Italia e Stati del Continente africano, al fine di promuovere lo sviluppo economico e sociale e di prevenire le cause profonde delle migrazioni irregolari;</p>
+            <p>Ritenuta la straordinaria necessita' e urgenza di rafforzare il coordinamento delle iniziative pubbliche e private, anche finanziate o garantite dallo Stato italiano, rivolte a Stati del Continente africano;</p>
+            <p>Ritenuta la rilevanza strategica del nesso tra sviluppo sociale ed economico condiviso e responsabilita' compartecipate per la stabilita' e la sicurezza, quale fondamento di rapporti duraturi di reciproco beneficio tra Italia e Stati del Continente africano;</p>
+            <p>Ritenuta la necessita' e l'urgenza di definire un piano complessivo per lo sviluppo della collaborazione tra Italia e Stati del Continente africano, che si inserisca nella piu' ampia strategia italiana di tutela e promozione della sicurezza nazionale in tutte le sue dimensioni, inclusa quella economica, energetica, climatica, alimentare e della prevenzione e del contrasto ai flussi migratori irregolari;</p>
+            <citations eId="cits_2">
+                <citation eId="cits_2__cit_1">
+                    <p>Vista, altresi', l'esigenza di un piano che persegua la costruzione di un nuovo partenariato tra Italia e Stati del Continente africano, volto a promuovere uno sviluppo comune, sostenibile e duraturo, nella dimensione politica, economica, sociale, culturale e di sicurezza e che favorisca la condivisione e la partecipazione degli Stati africani interessati all'individuazione, alla definizione e all'attuazione degli interventi previsti dal piano, nonche' l'impegno compartecipato alla stabilita' e alla sicurezza regionali e globali;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_3">
+                <citation eId="cits_3__cit_1">
+                    <p>Vista la deliberazione del Consiglio dei ministri, adottata nella riunione del 3 novembre 2023;</p>
+                </citation>
+            </citations>
+            <p>Sulla proposta del Presidente del Consiglio dei ministri e del Ministro degli affari esteri e della cooperazione internazionale, di concerto con i Ministri dell'interno, della giustizia, della difesa, dell'economia e delle finanze, delle imprese e del made in Italy, dell'agricoltura, della sovranita' alimentare e delle foreste, dell'ambiente e della sicurezza energetica, delle infrastrutture e dei trasporti, del lavoro e delle politiche sociali, dell'istruzione e del merito, dell'universita' e della ricerca, della cultura, della salute, del turismo, per i rapporti con il Parlamento, per la pubblica amministrazione, per gli affari regionali e le autonomie, per la protezione civile e le politiche del mare, per gli affari europei, il Sud, le politiche di coesione e il PNRR, per lo sport e i giovani, per la famiglia, la natalita' e le pari opportunita', per le disabilita' e per le riforme istituzionali e la semplificazione normativa;</p>
+            <formula name="formulaFinalePreambolo">
+                <p>Emana il seguente decreto-legge:</p>
+            </formula>
+        </preamble>
+        <body>
+            <article eId="art_1">
+                <num>Art. 1.</num>
+                <heading> Piano Mattei</heading>
+                <paragraph>
+                    <content>
+                        <p>
+                            <ins eId="ins_1">((1. Al fine di rafforzare la collaborazione tra l'Italia e Stati del Continente africano, con decreto del Presidente del Consiglio dei ministri, previo parere delle Commissioni parlamentari competenti, e' adottato il Piano strategico Italia-Africa: Piano Mattei, di seguito denominato "Piano Mattei", documento programmatico-strategico volto a promuovere lo sviluppo in Stati africani. Le Commissioni parlamentari si esprimono con le modalita' e nelle forme stabilite dai regolamenti delle Camere. Il termine per l'espressione del parere e' di trenta giorni dalla richiesta, decorso il quale il Piano e' approvato anche in assenza del parere))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Il Piano Mattei individua ambiti di intervento e priorita' di azione, con particolare riferimento ai seguenti settori: cooperazione allo sviluppo, promozione delle esportazioni e degli investimenti, istruzione, formazione superiore e formazione professionale, ricerca e innovazione, salute, agricoltura e sicurezza alimentare, approvvigionamento e sfruttamento sostenibile delle risorse naturali, incluse quelle idriche ed energetiche, tutela dell'ambiente e adattamento ai cambiamenti climatici, ammodernamento e potenziamento delle infrastrutture anche digitali, <ins eId="ins_2">((partenariato nel settore aerospaziale,))</ins> valorizzazione e sviluppo del partenariato energetico anche nell'ambito delle fonti rinnovabili, <ins eId="ins_3">((dell'economia circolare e del riciclo,))</ins> sostegno all'imprenditoria e in particolare a quella giovanile e femminile, promozione dell'occupazione, turismo, cultura, prevenzione e contrasto dell'immigrazione irregolare e gestione dei flussi migratori legali. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_3">
+                    <num>3.</num>
+                    <content>
+                        <p>Il Piano Mattei prevede strategie territoriali riferite a specifiche aree del Continente africano, anche differenziate a seconda dei settori di azione. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_4">
+                    <num>4.</num>
+                    <content>
+                        <p>Il Piano Mattei ha durata quadriennale e puo' essere aggiornato anche prima della scadenza. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_5">
+                    <num>5.</num>
+                    <content>
+                        <p>Le amministrazioni statali conformano le attivita' di programmazione <ins eId="ins_4">((, di valutazione di impatto))</ins> e di attuazione delle politiche pubbliche di propria competenza al Piano Mattei con le modalita' previste dagli ordinamenti di settore, nell'ambito delle competenze stabilite dalla normativa vigente. 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+            </body>
+        </act>
+</akomaNtoso>

@@ -1,9 +1,12 @@
 import os
+import shutil
 import sys
 import time
 import tempfile
 from .normattiva_api import extract_params_from_normattiva_url, download_akoma_ntoso
+from .act_identity import verify_downloaded_act
 from .akoma_utils import extract_cited_laws
+from .exceptions import ActMismatchError
 from .markdown_converter import convert_akomantoso_to_markdown_improved
 
 
@@ -73,6 +76,26 @@ def convert_with_references(
             )
             return False
 
+        # Scarica legge principale: la cartella si crea solo se è l'atto richiesto
+        temp_fd, xml_download_path = tempfile.mkstemp(suffix=".xml")
+        os.close(temp_fd)
+        try:
+            if not download_akoma_ntoso(
+                params, xml_download_path, session, quiet=quiet
+            ):
+                print(
+                    "❌ Errore durante il download della legge principale",
+                    file=sys.stderr,
+                )
+                os.remove(xml_download_path)
+                return False
+            for warning in verify_downloaded_act(url, xml_download_path):
+                print(f"⚠️  {warning}", file=sys.stderr)
+        except ActMismatchError as e:
+            print(f"❌ {e}", file=sys.stderr)
+            os.remove(xml_download_path)
+            return False
+
         # Crea nome cartella basato sui parametri della legge o usa directory specificata
         if output_dir:
             folder_path = os.path.abspath(output_dir)
@@ -88,13 +111,8 @@ def convert_with_references(
         refs_path = os.path.join(folder_path, "refs")
         os.makedirs(refs_path, exist_ok=True)
 
-        # Scarica legge principale
         xml_temp_path = os.path.join(folder_path, f"{params['codiceRedaz']}.xml")
-        if not download_akoma_ntoso(params, xml_temp_path, session, quiet=quiet):
-            print(
-                "❌ Errore durante il download della legge principale", file=sys.stderr
-            )
-            return False
+        shutil.move(xml_download_path, xml_temp_path)
 
         # Estrai riferimenti dalla legge principale
         if not quiet:
@@ -161,9 +179,6 @@ def convert_with_references(
                 )
                 cited_md_path = os.path.join(refs_path, cited_filename)
 
-                # Mappa l'URL originale al percorso del file
-                url_to_file_mapping[cited_url] = f"refs/{cited_filename}"
-
                 # Scarica XML temporaneo per la legge citata
                 cited_xml_temp = os.path.join(
                     folder_path, f"temp_{cited_params['codiceRedaz']}.xml"
@@ -171,6 +186,15 @@ def convert_with_references(
                 if download_akoma_ntoso(
                     cited_params, cited_xml_temp, cited_session, quiet=True
                 ):
+                    try:
+                        for warning in verify_downloaded_act(
+                            cited_url, cited_xml_temp
+                        ):
+                            print(f"⚠️  {warning}", file=sys.stderr)
+                    except ActMismatchError:
+                        os.remove(cited_xml_temp)
+                        raise
+
                     # Converti a markdown
                     cited_metadata = {
                         "dataGU": cited_params["dataGU"],
@@ -184,6 +208,8 @@ def convert_with_references(
                         cited_xml_temp, cited_md_path, cited_metadata
                     ):
                         successful_downloads += 1
+                        # Mappa l'URL originale al percorso del file
+                        url_to_file_mapping[cited_url] = f"refs/{cited_filename}"
                         if not quiet:
                             print(f"✅ Convertita: {cited_filename}", file=sys.stderr)
                     else:
