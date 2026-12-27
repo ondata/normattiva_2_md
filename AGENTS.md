@@ -17,14 +17,15 @@ Keep this managed block so 'openspec update' can refresh the instructions.
 
 <!-- OPENSPEC:END -->
 
-# Agent Guidelines for akoma2md
+# Agent Guidelines for normattiva2md
 
 ## Build/Test Commands
 - **All tests**: `make test` or `python -m unittest discover -s tests`
 - **Single test**: `python -m unittest tests.test_convert.ConvertAkomaNtosoTest.test_document_title_is_rendered`
-- **Quick conversion test**: `python convert_akomantoso.py test_data/20050516_005G0104_VIGENZA_20250130.xml output.md`
+- **Quick conversion test**: `normattiva2md test_data/20050516_005G0104_VIGENZA_20250130.xml output.md`
 - **Build executable**: `make build`
 - **Install package**: `make install`
+- **Build packages**: `make package`
 
 ## Code Style Guidelines
 - **Formatting**: PEP 8, 4-space indentation, 88-char line length
@@ -33,11 +34,15 @@ Keep this managed block so 'openspec update' can refresh the instructions.
 - **Types**: No type hints (maintains Python 3.7+ compatibility)
 - **Docstrings**: Google-style with Args/Returns for public functions
 - **Error handling**: Use try/except, print errors to stderr, return None/False on failure
-- **Dependencies**: Keep minimal; only add to setup.py if essential
+- **Dependencies**: Keep minimal; only add to `pyproject.toml` if essential
 - **Regex/XPath**: Comment non-obvious patterns inline
 - **CLI args**: Use argparse, support both positional and named flags
 
 ## Version Bump Checklist
-- Update the declared version string in `pyproject.toml` and `setup.py` so packaging metadata stays aligned.
-- Mirror the same version in `convert_akomantoso.py` (the CLI reads it for `--version` and User-Agent). If the `build/lib/convert_akomantoso.py` artifact is committed, keep it in sync during the same change.
-- After editing, run `normattiva2md --version` (from the local install) or `python convert_akomantoso.py --version` to verify the new number appears, then commit all touched files together.
+- Update the version only in `pyproject.toml`: the CLI reads it from the package metadata.
+- Reinstall and run `normattiva2md --version` to verify the new number appears.
+
+## Reference Files
+- When behaviour, options, files or build steps change, update in the same PR every reference file that mentions them: `README.md`, `DEVELOPMENT.md`, this file, `.claude/CLAUDE.md`, `docs/`, `--help` and the `release` skill. Try the examples they show.
+- Analyses, evaluations and plans in `docs/` describe the project at a given date and are not updated: they are listed in `HISTORICAL` in `tests/test_riferimenti.py`.
+- `tests/test_riferimenti.py` fails when any other reference file, new ones included, mentions scripts or documents that do not exist.

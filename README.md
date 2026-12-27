@@ -116,9 +116,12 @@ normattiva2md input.xml output.md
 
 ### Esecuzione diretta (senza installazione)
 
+Servono comunque le due dipendenze, meglio se in un ambiente virtuale:
+
 ```bash
 git clone https://github.com/ondata/normattiva_2_md.git
 cd normattiva_2_md
+pip install "requests>=2.25" "rich>=13,<14"
 python3 __main__.py input.xml output.md
 ```
 
@@ -575,16 +578,15 @@ git clone https://github.com/ondata/normattiva_2_md.git
 cd normattiva_2_md
 python3 -m venv .venv
 source .venv/bin/activate  # Su Windows: .venv\Scripts\activate
-pip3 install -e .
+pip3 install -e ".[dev]"  # con gli strumenti per test e pacchetti
 ```
 
 ### Creazione di un eseguibile autonomo (opzionale)
 
-Per creare un eseguibile autonomo per uso locale:
+Per creare un eseguibile autonomo per uso locale, nell'ambiente di sviluppo configurato sopra:
 
 ```bash
-pip install pyinstaller
-python3 -m PyInstaller --onefile --name normattiva2md __main__.py
+python3 -m PyInstaller --onefile --name normattiva2md --copy-metadata normattiva2md __main__.py
 # L'eseguibile sarà in dist/normattiva2md
 ```
 
@@ -592,8 +594,8 @@ python3 -m PyInstaller --onefile --name normattiva2md __main__.py
 
 Ogni tag `v*` scatena la GitHub Action [`Build Releases`](.github/workflows/release-binaries.yml) che genera gli eseguibili standalone PyInstaller per **Linux x86_64** e **Windows x86_64**. I pacchetti (`.tar.gz` per Linux, `.zip` per Windows) vengono caricati come asset della release corrispondente e sono disponibili anche come artifact quando il workflow viene avviato manualmente (`workflow_dispatch`). Per pubblicare una nuova release:
 
-1. Aggiorna il numero di versione in `setup.py` (e negli altri file pertinenti, se necessario).
-2. Esegui i test locali (`make test`) e documenta eventuali cambiamenti in `LOG.md` e `VERIFICATION.md`.
+1. Aggiorna il numero di versione in `pyproject.toml`.
+2. Esegui i test locali (`make test`) e documenta i cambiamenti in `LOG.md`.
 3. Crea un tag Git `vX.Y.Z` e pushalo su GitHub (`git tag vX.Y.Z && git push origin vX.Y.Z`), oppure avvia manualmente il workflow specificando lo stesso tag già pubblicato.
 4. Verifica che la release su GitHub contenga gli asset `normattiva2md-X.Y.Z-linux-x86_64.tar.gz` e `normattiva2md-X.Y.Z-windows-x86_64.zip`.
 

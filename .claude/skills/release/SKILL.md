@@ -31,7 +31,7 @@ Controllo: `OK` e nessun `FAIL`. Poi `deactivate`.
 
 ## 3. Versione e LOG.md
 
-- Nuova versione in **due** file: `pyproject.toml` (`version = "X.Y.Z"`) e `setup.py` (`version="X.Y.Z"`). Controllo: `grep -n 'X.Y.Z' pyproject.toml setup.py` restituisce due righe.
+- Nuova versione solo in `pyproject.toml` (`version = "X.Y.Z"`). Controllo: `grep -n 'X.Y.Z' pyproject.toml` restituisce una riga.
 - `LOG.md`: voce in testa sotto `## AAAA-MM-GG` (data di oggi), titolo `### Fix vX.Y.Z: ...` o `### Feature vX.Y.Z: ...`, punti brevi presi dai commit dopo l'ultimo tag. Ogni punto su una riga sola.
 
 ## 4. Reinstallazione e smoke test della CLI installata
@@ -61,26 +61,30 @@ Da qui in poi le azioni sono pubbliche e non si annullano (una versione caricata
 
 e attendere il via esplicito.
 
-## 6. Commit, tag, push
+## 6. Commit e pacchetto
+
+Il pacchetto si costruisce e si controlla **prima** di pubblicare il tag. `uvx twine` funziona anche senza ambiente virtuale attivo. La cartella ha un nome fisso perché il passo 7 può girare in un'altra shell; `tmp/` è ignorata da git.
 
 ```bash
 git commit -m "<tipo>: <sintesi> (vX.Y.Z)"   # conciso, più le righe di attribuzione previste
-git tag vX.Y.Z
-git push && git push origin vX.Y.Z
+git clone -q . tmp/release-X.Y.Z/src   # solo ciò che è nel commit, senza residui di build
+uv build --out-dir tmp/release-X.Y.Z/dist tmp/release-X.Y.Z/src
+unzip -q tmp/release-X.Y.Z/dist/*.whl -d tmp/release-X.Y.Z/wheel
+diff -r tmp/release-X.Y.Z/src/src/normattiva2md tmp/release-X.Y.Z/wheel/normattiva2md
+uvx twine check tmp/release-X.Y.Z/dist/*.tar.gz tmp/release-X.Y.Z/dist/*.whl
 ```
 
-## 7. PyPI
+Controllo: `diff` non stampa nulla e `twine check` restituisce `PASSED` per entrambi i file. Altrimenti ci si ferma: finora non è stato pubblicato niente.
+
+## 7. Tag, push e PyPI
 
 ```bash
-source .venv/bin/activate
-rm -f dist/*
-python3 setup.py sdist bdist_wheel
-twine check dist/*.tar.gz dist/*.whl
-twine upload dist/*.tar.gz dist/*.whl
-deactivate
+git tag vX.Y.Z
+git push && git push origin vX.Y.Z
+uvx twine upload tmp/release-X.Y.Z/dist/*.tar.gz tmp/release-X.Y.Z/dist/*.whl
 ```
 
-Controllo: `twine check` restituisce `PASSED` per entrambi i file, e l'upload stampa `https://pypi.org/project/normattiva2md/X.Y.Z/`.
+Controllo: l'upload stampa `https://pypi.org/project/normattiva2md/X.Y.Z/`.
 
 ## 8. Release GitHub
 

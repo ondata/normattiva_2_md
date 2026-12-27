@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=45", "wheel", "setuptools_scm[toml]>=6.2"]
+requires = ["setuptools>=61"]  # prima versione che legge [project]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,8 @@ version = "2.1.20"
 description = "Convertitore da XML Akoma Ntoso a formato Markdown con download automatico delle leggi citate e cross-references inline (CLI: normattiva2md)"
 readme = "README.md"
 requires-python = ">=3.7"
-license = {text = "MIT"}
+# Licenza MIT: dichiarata nei classifiers. setuptools non accetterà più la tabella
+# {text = ...} dal 2027-02-18, e la forma "MIT" non funziona con Python 3.7 e 3.8
 authors = [
     {name = "Andrea Borruso", email = "aborruso@gmail.com"}
 ]
@@ -26,6 +27,7 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Text Processing :: Markup",
     "Topic :: Text Processing :: Markup :: XML",
     "Topic :: Software Development :: Libraries :: Python Modules",
@@ -34,6 +36,9 @@ dependencies = [
     "requests>=2.25.0",
     "rich>=13.0.0,<14.0.0",
 ]
+
+[project.optional-dependencies]
+dev = ["build", "pytest", "pytest-cov", "pyinstaller", "twine"]
 
 [project.urls]
 Homepage = "https://github.com/ondata/normattiva_2_md"

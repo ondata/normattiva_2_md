@@ -4,7 +4,7 @@
 
 # Variabili
 PYTHON := python3
-PIP := pip3
+PIP := $(PYTHON) -m pip
 PACKAGE_NAME := normattiva2md
 SCRIPT_NAME := __main__.py
 MAIN_SCRIPT := __main__.py
@@ -28,19 +28,18 @@ clean:
 	@echo "🧹 Pulizia file temporanei..."
 	rm -rf build/
 	rm -rf dist/
-	rm -rf *.egg-info/
+	rm -rf *.egg-info/ src/*.egg-info/
 	rm -rf __pycache__/
 	rm -f *.pyc
 	rm -f *.pyo
 	rm -f *.spec
-	find . -name "*.pyc" -delete
-	find . -name "__pycache__" -type d -exec rm -rf {} +
+	find src tests -name "__pycache__" -type d -exec rm -rf {} +
 	@echo "✅ Pulizia completata"
 
 # Build dell'eseguibile standalone
 build: clean
 	@echo "🔨 Creazione eseguibile standalone..."
-	$(PYTHON) -m PyInstaller --onefile --name $(PACKAGE_NAME) $(MAIN_SCRIPT)
+	$(PYTHON) -m PyInstaller --onefile --name $(PACKAGE_NAME) --copy-metadata $(PACKAGE_NAME) $(MAIN_SCRIPT)
 	@echo "✅ Eseguibile creato: dist/$(PACKAGE_NAME)"
 	@echo "📊 Dimensione file:"
 	@ls -lh dist/$(PACKAGE_NAME)
@@ -74,7 +73,7 @@ test:
 # Creazione pacchetti per la distribuzione
 package: clean
 	@echo "📦 Creazione pacchetti per la distribuzione..."
-	$(PYTHON) setup.py sdist bdist_wheel
+	$(PYTHON) -m build
 	@echo "✅ Pacchetti creati:"
 	@ls -la dist/
 
@@ -102,7 +101,7 @@ all: clean build test package
 check-deps:
 	@echo "🔍 Verifica dipendenze..."
 	@command -v $(PYTHON) >/dev/null 2>&1 || { echo "❌ Python non trovato"; exit 1; }
-	@command -v $(PIP) >/dev/null 2>&1 || { echo "❌ pip non trovato"; exit 1; }
+	@$(PIP) --version >/dev/null 2>&1 || { echo "❌ pip non trovato"; exit 1; }
 	@$(PYTHON) -c "import PyInstaller" 2>/dev/null || { echo "❌ PyInstaller non installato. Esegui: pip install pyinstaller"; exit 1; }
 	@echo "✅ Tutte le dipendenze sono presenti"
 
