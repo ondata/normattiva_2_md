@@ -1,12 +1,26 @@
+import io
 import os
 import tempfile
 import unittest
+from contextlib import redirect_stdout
 from unittest import mock
 
 from normattiva2md import cli
 
 
 class TestCliMore(unittest.TestCase):
+    def test_version_same_on_every_platform(self):
+        """Il binario Windows si chiama normattiva2md.exe"""
+        for name in ("normattiva2md", "normattiva2md.exe", "cli.py"):
+            with self.subTest(name), mock.patch(
+                "sys.argv", [name, "--version"]
+            ), redirect_stdout(io.StringIO()) as stdout:
+                with self.assertRaises(SystemExit):
+                    cli.main()
+                self.assertEqual(
+                    stdout.getvalue().strip(), f"normattiva2md {cli.VERSION}"
+                )
+
     def test_provvedimenti_requires_url(self):
         with mock.patch("sys.argv", ["normattiva2md", "input.xml", "--provvedimenti"]):
             with self.assertRaises(SystemExit):

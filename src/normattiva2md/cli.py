@@ -7,6 +7,14 @@ import xml.etree.ElementTree as ET
 from .constants import VERSION
 
 
+def _command_name():
+    """Nome del comando per help e versione, uguale su ogni sistema."""
+    name = os.path.basename(sys.argv[0])
+    if name.endswith(".exe"):
+        name = name[: -len(".exe")]
+    return name if name and not name.endswith(".py") else "normattiva2md"
+
+
 def print_rich_help():
     """
     Display Rich-formatted help information.
@@ -23,8 +31,7 @@ def print_rich_help():
 
     console = Console(file=StringIO(), record=True)
 
-    cmd = os.path.basename(sys.argv[0]) or "normattiva2md"
-    cmd_display = cmd if not cmd.endswith(".py") else "normattiva2md"
+    cmd_display = _command_name()
 
     # Title panel
     title_text = Text()
@@ -326,8 +333,7 @@ def main():
     Funzione principale che gestisce gli argomenti della riga di comando
     Supporta sia file XML locali che URL normattiva.it
     """
-    cmd = os.path.basename(sys.argv[0]) or "normattiva2md"
-    cmd_display = cmd if not cmd.endswith(".py") else "normattiva2md"
+    cmd_display = _command_name()
 
     # Check if help is requested or no arguments
     if len(sys.argv) == 1 or "--help" in sys.argv or "-h" in sys.argv:

@@ -61,27 +61,31 @@ Da qui in poi le azioni sono pubbliche e non si annullano (una versione caricata
 
 e attendere il via esplicito.
 
-## 6. Commit, tag, push
+## 6. Commit e pacchetto
+
+Il pacchetto si costruisce e si controlla **prima** di pubblicare il tag. `uvx twine` funziona anche senza ambiente virtuale attivo.
 
 ```bash
 git commit -m "<tipo>: <sintesi> (vX.Y.Z)"   # conciso, più le righe di attribuzione previste
-git tag vX.Y.Z
-git push && git push origin vX.Y.Z
-```
-
-## 7. PyPI
-
-```bash
 B=$(mktemp -d)
 git clone -q . "$B/src"            # solo ciò che è nel commit, senza residui di build
 uv build --out-dir "$B/dist" "$B/src"
 unzip -q "$B"/dist/*.whl -d "$B/wheel"
 diff -r "$B/src/src/normattiva2md" "$B/wheel/normattiva2md"   # nessuna differenza
-twine check "$B"/dist/*.tar.gz "$B"/dist/*.whl
-twine upload "$B"/dist/*.tar.gz "$B"/dist/*.whl
+uvx twine check "$B"/dist/*.tar.gz "$B"/dist/*.whl
 ```
 
-Controllo: `diff` non stampa nulla, `twine check` restituisce `PASSED` per entrambi i file, e l'upload stampa `https://pypi.org/project/normattiva2md/X.Y.Z/`.
+Controllo: `diff` non stampa nulla e `twine check` restituisce `PASSED` per entrambi i file. Altrimenti ci si ferma: finora non è stato pubblicato niente.
+
+## 7. Tag, push e PyPI
+
+```bash
+git tag vX.Y.Z
+git push && git push origin vX.Y.Z
+uvx twine upload "$B"/dist/*.tar.gz "$B"/dist/*.whl
+```
+
+Controllo: l'upload stampa `https://pypi.org/project/normattiva2md/X.Y.Z/`.
 
 ## 8. Release GitHub
 
