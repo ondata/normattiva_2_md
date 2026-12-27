@@ -120,11 +120,10 @@ The system SHALL handle conflicts between URL-embedded article references and th
 - **AND** system SHALL download the full document (not filtered by URL)
 
 #### Scenario: Nonexistent Article
-- **WHEN** user specifies `--art 999` for a document without article 999
-- **THEN** system SHALL output empty body (no articles)
-- **AND** print warning to stderr: "Warning: Article 999 not found in document"
-- **AND** metadata/frontmatter SHALL still be included
-- **AND** exit code SHALL be 0 (success)
+- **WHEN** user specifies `--art 999`, or a URL with `~art999`, for a document without article 999
+- **THEN** system SHALL print an error to stderr: "Articolo 999 non trovato nell'atto"
+- **AND** no output SHALL be written, to file or stdout
+- **AND** exit code SHALL be 1
 
 ### Requirement: Help Documentation
 The system SHALL document the `--art` flag in help text with clear examples.
