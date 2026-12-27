@@ -4,7 +4,7 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-27
 
-### Installazione dal sorgente e file di riferimento
+### Fix v2.1.21: installazione dal sorgente e file di riferimento
 
 - Installando da uno ZIP di GitHub, senza git, mancava `validation_report_schema.json`: ora lo include `MANIFEST.in`. `setuptools_scm`, che lo includeva solo con git, è stato tolto
 - `make package` falliva in un ambiente pulito: ora usa `python -m build`. Strumenti di sviluppo con `pip install -e ".[dev]"`
