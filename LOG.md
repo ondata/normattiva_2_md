@@ -4,7 +4,7 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-27
 
-### Fix: tabelle perse e allegati senza nome
+### Fix v2.1.22: tabelle perse e allegati senza nome
 
 - Le tabelle dentro un comma o un allegato sparivano senza avviso: si leggevano solo i paragrafi. Nel D.Lgs. 36/2023 erano 5, nel 152/2006 151, nel 118/2011 210. Ora restano al loro posto, come tabelle Markdown
 - Le tabelle disegnate con caratteri in una sola cella diventano un blocco di codice, con le colonne allineate
