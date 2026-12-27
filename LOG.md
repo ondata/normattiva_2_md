@@ -4,11 +4,18 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-27
 
+### Fix: titoli degli articoli negli allegati
+
+- Negli allegati l'XML di Normattiva non ha `num` e `heading`: il titolo si ricava dal testo. Se il testo non inizia con "Art." ora si usa il nome dell'allegato ("Codice Penale-art. 519"): 24 articoli del codice penale e il 149-bis c.p.c. uscivano come "### Allegato"
+- Estensioni scritte con lo spazio ("Art. 35 bis", "Art. 223-vicies bis") non vengono più tagliate
+- Tolti due titoli di troppo: l'indice del processo amministrativo e il richiamo "Art. 60 T.U. 1926" del TULPS
+- Dove testo e nome non concordano (609-nonies e "609 novies") vale il testo
+- `--validate` ora torna su tutti i dieci atti provati
+
 ### Fix: `--validate` contava male gli articoli
 
 - Contava solo i titoli `#### Art.`, ma il livello dipende da dove sta l'articolo: sul CAD di prova 88 invece di 121, con la conversione completa. Ora conta i titoli di ogni livello
 - Codici: conta anche gli articoli negli allegati. Con un solo articolo (`--art`, `~artN`) confronta quello, e non pretende il titolo dell'atto
-- Differenze che restano, vere: nel codice penale 24 articoli abrogati escono come "### Allegato" invece che "### Art. 519"
 
 ### Fix v2.1.19: articoli negli allegati (codici)
 

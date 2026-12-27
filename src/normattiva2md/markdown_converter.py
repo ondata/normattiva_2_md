@@ -597,6 +597,41 @@ def process_part(part_element, ns, cross_references=None, no_notes=False):
 
     return part_fragments
 
+def _heading_from_name(attachment_element, raw_text, ns):
+    """
+    Ricava il titolo dal nome dell'allegato, se il testo non inizia con "Art.".
+
+    Per esempio "Codice Penale-art. 519 ((ARTICOLO ABROGATO...))" o "149-bis. (...)".
+
+    Args:
+        attachment_element: elemento attachment
+        raw_text: testo del primo paragrafo, con gli spazi normalizzati
+        ns: namespace Akoma Ntoso
+
+    Returns:
+        tuple: (titolo, parte del testo che corrisponde al titolo), stringhe vuote se
+            il nome non indica un articolo o il testo non inizia con il suo numero
+    """
+    doc = attachment_element.find("./akn:doc", ns)
+    name = doc.get("name", "") if doc is not None else ""
+    article = name.partition("-art. ")[2]
+    if not article:
+        return "", ""
+    # "149 bis" nel nome, "149-bis" nel testo
+    number = r"[\s-]+".join(re.escape(part) for part in re.split(r"[\s-]+", article))
+    match = re.match(
+        rf"(?:{re.escape(name)}|{number})(?![\w-])\.?\s*"
+        r"(\(\([^)]*\)\)|\([^)]*\))?",
+        raw_text,
+    )
+    if not match:
+        return "", ""
+    heading = f"Art. {re.sub(r'[ ]+', '-', article)}."
+    if match.group(1):
+        heading += f" {match.group(1)}"
+    return heading, match.group(0)
+
+
 def process_attachment(attachment_element, ns, cross_references=None, no_notes=False):
     """
     Convert an attachment element to Markdown fragments.
@@ -607,6 +642,7 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
     clean_heading = ""
     heading_from_prefix = False
     heading_from_paragraph = False
+    source_heading = ""  # il titolo com'è nel testo, da non ripetere sotto
     if heading_element is not None and heading_element.text:
         clean_heading = clean_text_content(heading_element, cross_references)
 
@@ -617,8 +653,10 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
             raw_text = "".join(first_p.itertext())
             raw_text = re.sub(r"\s+", " ", raw_text).strip()
             match = re.match(
-                # "Art. 2043.", "Art. 155-bis.", "Art. 473-bis.1", "Art. 314/2."
-                r"(Art\.?\s*\d+(?:-\w+)?(?:[./]\d+)?\.?\s*"
+                # "Art. 2043.", "Art. 155-bis.", "Art. 473-bis.1", "Art. 314/2.",
+                # "Art. 35 bis.", "Art. 223-vicies bis."
+                r"(Art\.?\s*\d+(?:-\w+)?(?:\s+(?:semel|bis|ter|quater)\b)?"
+                r"(?:[./]\d+)?\.?\s*"
                 r"(\(\([^)]*\)\)|\([^)]*\))?)",
                 raw_text,
             )
@@ -627,10 +665,17 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                 heading_from_paragraph = True
             else:
                 prefix_match = re.match(r"^(.*?)(?:\s+Art\.)", raw_text)
-                if prefix_match:
+                # Un prefisso lungo non è un titolo: è un testo che cita un articolo
+                if prefix_match and len(prefix_match.group(1)) <= 80:
                     clean_heading = prefix_match.group(1).strip()
                     heading_from_prefix = True
                     heading_from_paragraph = True
+                else:
+                    clean_heading, source_heading = _heading_from_name(
+                        attachment_element, raw_text, ns
+                    )
+                    heading_from_paragraph = bool(clean_heading)
+    source_heading = source_heading or clean_heading
 
     if clean_heading:
         heading_level = "###"
@@ -650,10 +695,12 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                 para_content = paragraph.find("./akn:content", ns)
                 text = process_content_with_paragraphs(para_content, ns, cross_references, no_notes=no_notes) if para_content is not None else ""
                 
+                heading_removed = False
                 if text and clean_heading:
                     normalized = re.sub(r"\s+", " ", text).strip()
-                    if normalized.startswith(clean_heading):
-                        trimmed = normalized[len(clean_heading):].lstrip()
+                    if normalized.startswith(source_heading):
+                        heading_removed = not heading_from_prefix
+                        trimmed = normalized[len(source_heading):].lstrip()
                         if heading_from_paragraph:
                             if trimmed.startswith("."):
                                 trimmed = trimmed[1:].lstrip()
@@ -681,7 +728,8 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                         r"(?P<title>\([^)]*\))?\s*(?P<body>.*)$",
                         text,
                     )
-                    if art_match:
+                    # Dopo il titolo dell'articolo, "Art. 60 T.U. 1926" è un richiamo
+                    if art_match and not heading_removed:
                         num = art_match.group("num")
                         title = art_match.group("title") or ""
                         body = art_match.group("body").lstrip()
