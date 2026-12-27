@@ -2,6 +2,7 @@ import re
 import datetime
 import json
 from .constants import AKN_NAMESPACE
+from .xml_parser import select_article
 
 class MarkdownValidator:
     """
@@ -10,7 +11,18 @@ class MarkdownValidator:
 
     REQUIRED_METADATA = ["url", "dataGU", "codiceRedaz", "dataVigenza"]
 
-    def validate(self, markdown_text):
+    def validate(self, markdown_text, single_article=False):
+        """
+        Controlla front matter e titoli del Markdown.
+
+        Args:
+            markdown_text: Markdown da controllare
+            single_article: True se contiene un solo articolo, che non ha il titolo
+                dell'atto
+
+        Returns:
+            dict: esito, controlli ed errori
+        """
         markdown_text = markdown_text.lstrip()
         errors = []
         checks = []
@@ -23,7 +35,7 @@ class MarkdownValidator:
 
         # 2. Header Structure Check
         if fm_check["status"] == "PASS":
-            hh_check = self._check_header_structure(markdown_text)
+            hh_check = self._check_header_structure(markdown_text, single_article)
             checks.append(hh_check)
             if hh_check["status"] != "PASS":
                 errors.append({"type": "HEADER_STRUCTURE", "message": hh_check["message"]})
@@ -68,7 +80,7 @@ class MarkdownValidator:
 
         return {"check_name": "Front Matter", "status": "PASS", "message": "Front matter is present and valid"}
 
-    def _check_header_structure(self, text):
+    def _check_header_structure(self, text, single_article=False):
         headers = re.findall(r"^(#+)\s", text, re.MULTILINE)
         if not headers:
             return {"check_name": "Header Structure", "status": "PASS", "message": "No headers found"}
@@ -84,7 +96,7 @@ class MarkdownValidator:
         
         # Check 2: Exactly one H1
         h1_count = len([h for h in headers if len(h) == 1])
-        if h1_count == 0:
+        if h1_count == 0 and not single_article:
              return {
                 "check_name": "Header Structure", 
                 "status": "FAIL", 
@@ -105,7 +117,26 @@ class StructureComparer:
     Compares the structure of the source XML with the generated Markdown.
     """
     
-    def compare(self, xml_root, markdown_text):
+    def compare(self, xml_root, markdown_text, article_ref=None, annex=None):
+        """
+        Confronta il numero di articoli nell'XML e nel Markdown.
+
+        Args:
+            xml_root: elemento root del documento XML
+            markdown_text: Markdown prodotto
+            article_ref: eId dell'articolo, se ne è stato estratto uno solo
+            annex: numero dell'allegato in cui è stato cercato l'articolo
+
+        Returns:
+            dict: esito, messaggio e conteggi
+        """
+        if article_ref:
+            article_root, _ = select_article(
+                xml_root, article_ref, AKN_NAMESPACE, annex
+            )
+            if article_root is not None:
+                xml_root = article_root
+
         # XML counting
         # Try finding with namespace
         articles_xml = xml_root.findall(".//akn:article", AKN_NAMESPACE)
@@ -119,11 +150,21 @@ class StructureComparer:
              if not articles_xml:
                  articles_xml = xml_root.findall(".//art")
         
-        xml_count = len(articles_xml)
+        # Nei codici gli articoli sono allegati: "CODICE CIVILE-art. 2043"
+        attached = [
+            doc
+            for doc in xml_root.iterfind(".//akn:attachment/akn:doc", AKN_NAMESPACE)
+            if "-art. " in doc.get("name", "")
+            and doc.find(".//akn:article", AKN_NAMESPACE) is None
+        ]
+        xml_count = len(articles_xml) + len(attached)
 
         # Markdown counting
-        # Count lines starting with "#### Art."
-        md_count = len(re.findall(r"^#### Art.", markdown_text, re.MULTILINE))
+        # "## Art. 1.", "#### Art. 3-bis.", "## Articolo unico": il livello dipende
+        # dalla posizione dell'articolo nell'atto
+        md_count = len(
+            re.findall(r"^#+ Art(?:\.|icolo\b)", markdown_text, re.MULTILINE)
+        )
 
         if xml_count == md_count:
             return {

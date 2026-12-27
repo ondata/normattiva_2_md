@@ -4,6 +4,12 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-27
 
+### Fix: `--validate` contava male gli articoli
+
+- Contava solo i titoli `#### Art.`, ma il livello dipende da dove sta l'articolo: sul CAD di prova 88 invece di 121, con la conversione completa. Ora conta i titoli di ogni livello
+- Codici: conta anche gli articoli negli allegati. Con un solo articolo (`--art`, `~artN`) confronta quello, e non pretende il titolo dell'atto
+- Differenze che restano, vere: nel codice penale 24 articoli abrogati escono come "### Allegato" invece che "### Art. 519"
+
 ### Fix v2.1.19: articoli negli allegati (codici)
 
 - Codice civile, penale, di procedura civile e altri: gli articoli sono allegati, che il filtro non leggeva. `;262:2~art1` dava l'art. 1 del regio decreto invece di quello del codice, `;262:2~art2043` nessun articolo

@@ -272,9 +272,19 @@ def discard_temp_xml(xml_path, keep_xml):
         )
 
 
-def perform_validation(xml_path, md_path, quiet=False):
+def perform_validation(xml_path, md_path, quiet=False, article_ref=None, annex=None):
     """
     Esegue la validazione strutturale e il confronto tra XML e Markdown.
+
+    Args:
+        xml_path: file XML di partenza
+        md_path: file Markdown prodotto
+        quiet: se True non mostra i risultati
+        article_ref: eId dell'articolo, se ne è stato estratto uno solo
+        annex: numero dell'allegato in cui è stato cercato l'articolo
+
+    Returns:
+        bool: True se tutti i controlli passano
     """
     if not os.path.exists(md_path):
         return False
@@ -289,8 +299,8 @@ def perform_validation(xml_path, md_path, quiet=False):
         tree = ET.parse(xml_path)
         root = tree.getroot()
 
-        v_report = validator.validate(md_text)
-        c_report = comparer.compare(root, md_text)
+        v_report = validator.validate(md_text, single_article=bool(article_ref))
+        c_report = comparer.compare(root, md_text, article_ref, annex)
 
         if not quiet:
             print("\n🔍 Risultati Validazione:", file=sys.stderr)
@@ -866,7 +876,13 @@ def main():
                 # Validazione strutturale
                 if args.validate:
                     if output_file:
-                        perform_validation(xml_temp_path, output_file, quiet_mode)
+                        perform_validation(
+                            xml_temp_path,
+                            output_file,
+                            quiet_mode,
+                            article_ref=article_ref,
+                            annex=parse_annex_reference(input_source),
+                        )
                     elif not quiet_mode:
                         print(
                             "⚠️ Validazione saltata: output a stdout non supportato con --validate",
@@ -924,7 +940,12 @@ def main():
             # Validazione strutturale
             if args.validate:
                 if output_file:
-                    perform_validation(input_source, output_file, quiet_mode)
+                    perform_validation(
+                        input_source,
+                        output_file,
+                        quiet_mode,
+                        article_ref=article_filter_eid,
+                    )
                 elif not quiet_mode:
                     print(
                         "⚠️ Validazione saltata: output a stdout non supportato con --validate",
