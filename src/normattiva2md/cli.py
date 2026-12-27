@@ -215,8 +215,8 @@ from .normattiva_api import (
     download_akoma_ntoso_via_export,
     download_akoma_ntoso_via_opendata,
 )
-from .exceptions import ActMismatchError
 from .exa_api import lookup_normattiva_url
+from .exceptions import ActMismatchError
 from .akoma_utils import parse_article_reference
 from .xml_parser import construct_article_eid
 from .markdown_converter import convert_akomantoso_to_markdown_improved
