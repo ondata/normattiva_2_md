@@ -189,6 +189,20 @@ class TestCli(unittest.TestCase):
                     self.assertEqual(os.listdir(tmp), [])
                     self.assertTrue(os.path.exists(xml))
 
+    def test_xml_temporaneo_non_rimovibile(self):
+        """L'errore vero resta visibile anche se la pulizia fallisce"""
+        for urn, atto, errore in (
+            (CAD + "~art999", "cad", "Articolo 999 non trovato"),
+            (DM_108, "dlgs_108_2024", "decreto.legislativo:2024-08-05;108"),
+        ):
+            with self.subTest(urn), mock.patch(
+                "normattiva2md.cli.os.remove", side_effect=PermissionError("negato")
+            ):
+                code, _, stderr = self.run_cli(urn, atto, "-o", self.output)
+                self.assertEqual(code, 1)
+                self.assertIn(errore, stderr)
+                self.assertIn("impossibile rimuovere file temporaneo", stderr)
+
     def test_articolo_in_un_allegato(self):
         """Nei codici gli articoli sono allegati, che il filtro non legge"""
         path = os.path.join(self.dir, "codice.xml")
