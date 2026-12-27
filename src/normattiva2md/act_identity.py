@@ -30,6 +30,9 @@ def parse_act_urn(text):
 
     Articolo (~), versione (@), vigenza (!) e allegati (:N) vengono ignorati.
 
+    Args:
+        text: URL normattiva.it o URN che contiene "urn:nir:"
+
     Returns:
         ActUrn, con stringa vuota per le parti assenti, o None se non c'è un'URN
     """
@@ -54,7 +57,7 @@ def parse_act_urn(text):
     date, _, number = (parts[2] if len(parts) > 2 else "").partition(";")
     date_match = re.match(r"\d{4}(-\d{2}-\d{2})?", date)
     return ActUrn(
-        text=":".join(parts[:3]),
+        text="urn:nir:" + ":".join(parts[:3]),
         authority=authority,
         type=act_type,
         date=date_match.group(0) if date_match else "",

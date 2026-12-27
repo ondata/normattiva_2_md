@@ -95,7 +95,7 @@ class ActMismatchError(Normattiva2MDError):
         ...     print(f"Ricevuto {e.received} invece di {e.requested}")
     """
 
-    def __init__(self, requested: str, received: str, title: str = ""):
+    def __init__(self, requested, received, title=""):
         self.requested = requested
         self.received = received
         self.title = title

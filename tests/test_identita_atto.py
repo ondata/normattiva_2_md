@@ -109,8 +109,8 @@ class TestCli(unittest.TestCase):
                 code, _, stderr = self.run_cli(richiesta, atto, "-o", self.output)
                 self.assertNotEqual(code, 0)
                 self.assertFalse(os.path.exists(self.output))
-                self.assertIn(richiesta[len("urn:nir:"):], stderr)
-                self.assertIn(ricevuta[len("urn:nir:"):], stderr)
+                self.assertIn(richiesta, stderr)
+                self.assertIn(ricevuta, stderr)
                 self.assertIn(titolo, stderr)
                 self.assertNotIn("Conversione completata", stderr)
 
@@ -182,6 +182,12 @@ class TestApi(unittest.TestCase):
                     "decreto.legislativo:2024-08-05;108", str(ctx.exception)
                 )
 
+    def test_errore_espone_urn_complete(self):
+        with serve("dlgs_108_2024"), self.assertRaises(ActMismatchError) as ctx:
+            convert_url(BASE + DM_108 + "~art1", quiet=True)
+        self.assertEqual(ctx.exception.requested, DM_108)
+        self.assertEqual(ctx.exception.received, DLGS_108)
+
     def test_atto_corretto(self):
         with serve("dm_55_2013"):
             self.assertIsNotNone(convert_url(BASE + DM_55, quiet=True))
@@ -249,7 +255,8 @@ class TestConfronto(unittest.TestCase):
             ("stato:decreto.presidente.repubblica:2000-12-28;445", self.DPR),
             (
                 "presidente.consiglio.ministri:decreto:2013;105",
-                "stato:decreto.del.presidente.del.consiglio.dei.ministri:2013-02-27;105",
+                "stato:decreto.del.presidente.del.consiglio.dei.ministri:"
+                "2013-02-27;105",
             ),
             ("ministero.economia.finanze:decreto:2013-04-03;55", self.MEF),
             ("ministero.economia.e.finanze:decreto:2013-04-03", self.MEF),
