@@ -43,13 +43,13 @@ deactivate 2>/dev/null; uv tool install . --reinstall
 .claude/skills/release/scripts/smoke.sh X.Y.Z
 ```
 
-Lo script usa `~/.local/bin/normattiva2md`, lavora in una cartella temporanea e controlla versione, file XML locale, `--no-notes`, conversione da URL, `--art`, URN codificato, vigenza storica, `--provvedimenti` e `--search` (L. 4/2004 per "legge stanca", DL 87/2018 per "decreto dignità").
+Lo script usa `~/.local/bin/normattiva2md`, lavora in una cartella temporanea e controlla versione, file XML locale, `--no-notes`, conversione da URL, `--art`, URN codificato, vigenza storica, `--provvedimenti`, atto diverso da quello richiesto e articolo inesistente (exit 1, nessun file), `~art14bis`, articolo di un codice (`:2~art1` del codice civile), ricerca per estremi senza chiave Exa e `--search` (L. 4/2004 per "legge stanca", DL 87/2018 per "decreto dignità").
 
 - Exit `0`: tutto passato.
 - Exit `1`: qualcosa è fallito. Ci si ferma.
 - Exit `2`: ricerca saltata per `EXA_API_KEY` assente. Lo smoke test non è completo: chiedere all'utente se procedere comunque.
 
-Se il rilascio introduce una funzione nuova, provarla anche a mano con la CLI installata e riportare il comando e l'esito.
+Se il rilascio introduce o cambia una funzione, controllare che `--help`, README e `docs/` la descrivano e che gli esempi funzionino. Poi provarla anche a mano con la CLI installata e riportare il comando e l'esito.
 
 ## 5. Conferma prima di pubblicare
 

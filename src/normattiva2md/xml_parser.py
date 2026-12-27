@@ -1,3 +1,4 @@
+import re
 import xml.etree.ElementTree as ET
 from datetime import datetime
 from .constants import AKN_NAMESPACE, GU_NAMESPACE, ELI_NAMESPACE
@@ -122,21 +123,21 @@ def construct_article_eid(user_input):
     Costruisce l'eId di un articolo dal formato user-friendly.
 
     Args:
-        user_input: stringa con numero articolo ed eventuale estensione (es: "4", "16bis", "3ter")
+        user_input: stringa con numero articolo ed eventuale estensione
+            (es: "4", "16bis", "3ter", "473bis.1", "314/2")
 
     Returns:
-        str: eId formato Akoma Ntoso (es: "art_4", "art_16bis") o None se formato invalido
+        str: eId formato Akoma Ntoso (es: "art_4", "art_16-bis") o None se
+            formato invalido
     """
-    import re
-
     if not user_input:
         return None
 
     # Normalizza input: trim e lowercase
     user_input = user_input.strip().lower()
 
-    # Valida formato: numero seguito da lettere opzionali
-    pattern = r'^(\d+)([a-z]*)$'
+    # Valida formato: numero, lettere opzionali, sotto-numero opzionale (.1 o /2)
+    pattern = r'^(\d+)([a-z]*)([./]\d+)?$'
     match = re.match(pattern, user_input)
 
     if not match:
@@ -144,12 +145,13 @@ def construct_article_eid(user_input):
 
     numero = match.group(1)
     estensione = match.group(2)
+    sotto_numero = match.group(3) or ""
 
     # Costruisci eId (con trattino per estensioni, formato Akoma Ntoso)
     if estensione:
-        return f"art_{numero}-{estensione}"
+        return f"art_{numero}-{estensione}{sotto_numero}"
     else:
-        return f"art_{numero}"
+        return f"art_{numero}{sotto_numero}"
 
 
 def filter_xml_to_article(root, article_eid, ns):
@@ -194,4 +196,104 @@ def filter_xml_to_article(root, article_eid, ns):
         body = ET.SubElement(new_root, "body")
     body.append(article)
 
+    return new_root
+
+
+def _find_in_attachments(root, article_eid, ns):
+    """
+    Cerca un articolo fra gli allegati.
+
+    Nei codici ogni articolo è un allegato con il nome "GRUPPO-art. N", per esempio
+    "CODICE CIVILE-art. 155 bis". L'allegato :N dell'URN è l'N-esimo gruppo, contando
+    anche quelli senza articoli (es. "Indice generale").
+
+    Args:
+        root: elemento root del documento XML
+        article_eid: eId dell'articolo da cercare (es. "art_155-bis")
+        ns: namespace Akoma Ntoso
+
+    Returns:
+        list: tuple (numero dell'allegato, nome del gruppo, elemento attachment)
+    """
+
+    def key(article):
+        # "155 bis", "275-bis" e "155bis" indicano la stessa forma
+        return re.sub(r"[\s-]+", "", article).lower()
+
+    wanted = key(article_eid[len("art_") :])
+    groups = {}
+    found = []
+    for attachment in root.iterfind(".//akn:attachments/akn:attachment", ns):
+        doc = attachment.find("akn:doc", ns)
+        name = doc.get("name", "") if doc is not None else ""
+        group, _, article = name.partition("-art. ")
+        number = groups.setdefault(group, len(groups) + 1)
+        if key(article) == wanted:
+            found.append((number, group.strip(), attachment))
+    return found
+
+
+def select_article(root, article_eid, ns, annex=None):
+    """
+    Estrae un articolo dal corpo dell'atto o da un allegato.
+
+    Con l'allegato indicato cerca solo lì. Senza, vale prima il corpo dell'atto, come
+    su Normattiva, poi l'unico allegato che contiene l'articolo.
+
+    Args:
+        root: elemento root del documento XML
+        article_eid: eId dell'articolo da estrarre (es. "art_3")
+        ns: namespace Akoma Ntoso
+        annex: numero dell'allegato indicato dall'URN (es. 2 per ;262:2), o None
+
+    Returns:
+        tuple: (nuovo root con solo l'articolo, o None se non trovato o ambiguo;
+            messaggio per l'utente, o None se non c'è nulla da segnalare)
+    """
+    article = article_eid[len("art_") :]
+    found = _find_in_attachments(root, article_eid, ns)
+    places = ", ".join(
+        f":{number}~art{article.replace('-', '')} ({group})"
+        for number, group, _ in found
+    )
+
+    if annex is not None:
+        for number, _, attachment in found:
+            if number == annex:
+                return _root_with_attachment(root, attachment, ns), None
+        message = f"Articolo {article} non trovato nell'allegato {annex}"
+        if places:
+            message += f". È in: {places}"
+        return None, message
+
+    filtered_root = filter_xml_to_article(root, article_eid, ns)
+    if filtered_root is not None:
+        message = None
+        if places:
+            message = (
+                f"L'articolo {article} estratto è quello del corpo dell'atto. Per "
+                f"quello di un allegato aggiungi all'URN: {places}"
+            )
+        return filtered_root, message
+    if not found:
+        return None, f"Articolo {article} non trovato nell'atto"
+    if len(found) > 1:
+        return None, (
+            f"Articolo {article} presente in più allegati. "
+            f"Indica quale aggiungendo all'URN: {places}"
+        )
+    return (
+        _root_with_attachment(root, found[0][2], ns),
+        f"Articolo {article} estratto da un allegato: {places}",
+    )
+
+
+def _root_with_attachment(root, attachment, ns):
+    """Crea un documento con i soli metadati e un allegato."""
+    new_root = ET.Element(root.tag, root.attrib)
+    meta = root.find(".//akn:meta", ns)
+    if meta is not None:
+        new_root.append(meta)
+    container = ET.SubElement(new_root, f"{{{ns['akn']}}}attachments")
+    container.append(attachment)
     return new_root

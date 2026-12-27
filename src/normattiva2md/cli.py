@@ -108,10 +108,12 @@ def print_rich_help():
     search_table.add_column("Description")
 
     search_table.add_row("-s, --search", "Cerca documento in linguaggio naturale")
-    search_table.add_row("--exa-api-key", "Chiave API per Exa AI")
+    search_table.add_row(
+        "--exa-api-key", "Chiave Exa AI, serve solo ad --auto-select senza estremi"
+    )
     search_table.add_row("--debug-search", "Mostra JSON ricerca e selezione manuale")
     search_table.add_row(
-        "--auto-select", "Sceglie da solo l'atto, solo se confermato"
+        "--auto-select", "Sceglie da solo l'atto, solo se confermato (altrimenti exit 1)"
     )
     console.print(search_table)
     console.print()
@@ -124,7 +126,10 @@ def print_rich_help():
     filter_table.add_column("Option", style="bold yellow")
     filter_table.add_column("Description")
 
-    filter_table.add_row("--art", "Filtra a singolo articolo (es: 4, 16bis)")
+    filter_table.add_row("--art", "Filtra a singolo articolo (es: 4, 16bis, 473bis.1)")
+    filter_table.add_row(
+        "URL con :N", "Nei codici, allegato in cui cercare (es: ;262:2~art2043)"
+    )
     filter_table.add_row("-c, --completo", "Forza conversione completa con URL ~artN")
     console.print(filter_table)
     console.print()
@@ -161,6 +166,22 @@ def print_rich_help():
     console.print(debug_table)
     console.print()
 
+    # Exit codes
+    exit_table = Table(
+        title="[bold cyan]Codici di uscita[/bold cyan]", show_header=False, box=ROUNDED
+    )
+    exit_table.add_column("Code", style="bold yellow")
+    exit_table.add_column("Description")
+
+    exit_table.add_row("0", "Conversione riuscita (avvisi su stderr, anche con -q)")
+    exit_table.add_row(
+        "1",
+        "Errore, nessun file scritto. Per esempio: atto ricevuto diverso da quello "
+        "richiesto, articolo inesistente, --auto-select senza conferma",
+    )
+    console.print(exit_table)
+    console.print()
+
     # Examples section
     console.print(Rule("[bold blue]Examples[/bold blue]"))
     console.print()
@@ -169,7 +190,9 @@ def print_rich_help():
         f"{cmd_display} input.xml output.md",
         f'{cmd_display} "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53" output.md',
         f'{cmd_display} --search "legge stanca" -o output.md',
+        f'{cmd_display} --search "legge 241/1990" --auto-select -o output.md',
         f"{cmd_display} --art 16bis input.xml > output.md",
+        f'{cmd_display} "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2043" output.md',
         f"{cmd_display} --with-references <url> laws_dir/",
     ]
 
@@ -217,7 +240,7 @@ from .normattiva_api import (
 )
 from .exa_api import lookup_normattiva_url
 from .exceptions import ActMismatchError
-from .akoma_utils import parse_article_reference
+from .akoma_utils import parse_annex_reference, parse_article_reference
 from .xml_parser import construct_article_eid
 from .markdown_converter import convert_akomantoso_to_markdown_improved
 from .multi_document import convert_with_references
@@ -329,22 +352,31 @@ def main():
 
     # Da URL normattiva.it con articolo specifico
     {cmd_display} "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto-legge:2018-07-12;87~art3" output.md
-    {cmd_display} "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53~art16bis" output.md
+    {cmd_display} "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241~art14bis" output.md
+
+    # Articolo di un codice: gli articoli sono negli allegati, :N indica quale
+    # (codice civile: 262~art1 regio decreto, 262:1 preleggi, 262:2 codice)
+    {cmd_display} "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1942-03-16;262:2~art2043" output.md
+    {cmd_display} "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:regio.decreto:1930-10-19;1398:1~art575" output.md
 
     # Forza conversione completa anche con URL articolo-specifico
     {cmd_display} --completo "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto-legge:2018-07-12;87~art3" -o output.md
-    {cmd_display} -c "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53~art16bis" -o output.md
+    {cmd_display} -c "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241~art14bis" -o output.md
 
-    # Ricerca in linguaggio naturale (richiede Exa API key)
+    # Ricerca in linguaggio naturale, con scelta fra i risultati
     {cmd_display} -s "legge stanca accessibilità" -o output.md
-    {cmd_display} --search "decreto dignità" --exa-api-key "your-key" > output.md
+
+    # Ricerca con scelta automatica: con gli estremi non serve la chiave Exa
+    {cmd_display} -s "legge 241/1990" --auto-select -o output.md
+    {cmd_display} -s "art. 14-bis legge 241/1990" --auto-select -o output.md
+    {cmd_display} -s "decreto dignità" --auto-select --exa-api-key "your-key" > output.md
 
     # Mantenere XML scaricato da URL
     {cmd_display} "URL" --keep-xml -o output.md
     {cmd_display} "URL" --keep-xml > output.md
 
     # Scaricare anche tutte le leggi citate (output in directory)
-    {cmd_display} --with-references "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2005-03-07;82" legge_82_2005/
+    {cmd_display} --with-references "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legislativo:2005-03-07;82" cad/
 
     # Generare link markdown agli articoli citati su normattiva.it
     {cmd_display} --with-urls "input.xml" -o output.md
@@ -355,8 +387,15 @@ def main():
 
     # Filtrare un singolo articolo
     {cmd_display} --art 4 input.xml output.md
-    {cmd_display} --art 16bis "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;53" output.md
+    {cmd_display} --art 14bis "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:1990-08-07;241" output.md
     {cmd_display} --art 3 --with-urls "input.xml" > output.md
+
+  Codici di uscita:
+
+    0  conversione riuscita (eventuali avvisi su stderr, anche con -q)
+    1  errore, nessun file scritto. Fra i casi: Normattiva ha restituito un atto
+       diverso da quello richiesto, l'articolo non esiste, la scelta automatica
+       non è confermata
             """,
     )
 
@@ -395,7 +434,7 @@ def main():
         help='Cerca documento legale in linguaggio naturale (es. "legge stanca")',
     )
     parser.add_argument(
-        "--exa-api-key", dest="exa_api_key", help="Chiave API per Exa AI"
+        "--exa-api-key", dest="exa_api_key", help="Chiave API per Exa AI (serve per --auto-select se la ricerca non contiene gli estremi)"
     )
     parser.add_argument(
         "--debug-search",
@@ -458,7 +497,10 @@ def main():
     parser.add_argument(
         "--art",
         dest="article_filter",
-        help="Filtra output a singolo articolo (es: 4, 16bis, 3ter). Sovrascrive ~artN nell'URL",
+        help=(
+            "Filtra output a singolo articolo (es: 4, 16bis, 473bis.1). Sovrascrive "
+            "~artN nell'URL. Nei codici cerca nell'allegato :N dell'URL, se indicato"
+        ),
     )
     args = parser.parse_args()
 
@@ -658,8 +700,17 @@ def main():
 
         # Handle --with-references mode
         if args.with_references:
+            article_ref = article_filter_eid
+            if not article_ref and not args.completo:
+                article_ref = parse_article_reference(input_source)
             success = convert_with_references(
-                input_source, output_file, args.quiet, args.keep_xml, args.completo
+                input_source,
+                output_file,
+                args.quiet,
+                args.keep_xml,
+                args.completo,
+                article_ref=article_ref,
+                annex=parse_annex_reference(input_source),
             )
             if not success:
                 sys.exit(1)
@@ -797,6 +848,7 @@ def main():
                 article_ref=article_ref,
                 with_urls=args.with_urls,
                 no_notes=args.no_notes,
+                annex=parse_annex_reference(input_source),
             )
 
             if success:

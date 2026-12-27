@@ -2,7 +2,7 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 from .constants import AKN_NAMESPACE
-from .normattiva_api import is_normattiva_url
+from .normattiva_api import is_normattiva_url, normalize_normattiva_url
 
 
 def parse_article_reference(url):
@@ -19,17 +19,40 @@ def parse_article_reference(url):
     if not isinstance(url, str):
         return None
 
-    # ~art3, ~art16bis, ~art16-bis; in ~art2-com1 "com1" è il comma, non
-    # un'estensione dell'articolo
+    # ~art3, ~art16bis, ~art16-bis, ~art473bis.1, ~art314/2; in ~art2-com1 "com1"
+    # è il comma, non un'estensione dell'articolo
     match = re.search(
-        r"~art(\d+)(?:-?(?!com|let|num)([a-z]+))?", url, re.IGNORECASE
+        r"~art(\d+)(?:-?(?!com|let|num)([a-z]+))?([./]\d+)?", url, re.IGNORECASE
     )
     if match:
-        number, extension = match.groups()
-        # Formato eId di Normattiva: art_3, art_16-bis
-        return f"art_{number}" + (f"-{extension.lower()}" if extension else "")
+        number, extension, sub_number = match.groups()
+        # Formato eId di Normattiva: art_3, art_16-bis, art_25-octies.1
+        return (
+            f"art_{number}"
+            + (f"-{extension.lower()}" if extension else "")
+            + (sub_number or "")
+        )
 
     return None
+
+
+def parse_annex_reference(url):
+    """
+    Estrae dall'URN il numero dell'allegato.
+
+    Args:
+        url: URL normattiva.it (es. "...regio.decreto:1942-03-16;262:2~art2043")
+
+    Returns:
+        int or None: numero dell'allegato (es. 2), None se l'URN non lo indica
+    """
+    # urn:nir:autorità:tipo:estremi:N
+    match = re.search(
+        r"urn:nir:[^:]+:[^:]+:[^:~@!]+:(\d+)",
+        normalize_normattiva_url(url),
+        re.IGNORECASE,
+    )
+    return int(match.group(1)) if match else None
 
 
 def akoma_uri_to_normattiva_url(akoma_uri):

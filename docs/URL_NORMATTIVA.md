@@ -159,6 +159,26 @@ https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:decreto.legge:2008-11-29;18
 
 **Nota**: Per l'elenco completo fino a 49, vedere la documentazione ufficiale normattiva.it.
 
+### Articoli con sotto-numero
+
+Il sotto-numero si scrive con il punto: `~art473bis.1` è l'articolo 473-bis.1, diverso da `~art473bis`.
+
+### Articoli negli allegati (codici)
+
+Il codice civile, quello penale, quello di procedura civile e altri sono pubblicati come allegati del decreto che li approva. Il numero dell'allegato va dopo gli estremi, preceduto da `:`
+
+```
+regio.decreto:1942-03-16;262~art1          # art. 1 del regio decreto
+regio.decreto:1942-03-16;262:1~art1        # art. 1 delle Disposizioni sulla legge in generale
+regio.decreto:1942-03-16;262:2~art1        # art. 1 del codice civile
+regio.decreto:1930-10-19;1398:1~art575     # art. 575 del codice penale
+regio.decreto:1940-10-28;1443:1~art163     # art. 163 del codice di procedura civile
+```
+
+Il numero conta tutti gli allegati, anche quelli senza articoli: nel codice del processo amministrativo (`decreto.legislativo:2010-07-02;104`) `:1` è l'indice generale e `:2` il codice.
+
+Senza il numero, Normattiva mostra il decreto di approvazione. `normattiva2md` fa lo stesso se l'articolo esiste nel decreto, e avvisa se esiste anche negli allegati. Se manca nel decreto lo cerca negli allegati.
+
 ## ⚠️ Avvertenze e Best Practices
 
 ### Ambiguità negli URN

@@ -217,6 +217,7 @@ class RicercaTest(unittest.TestCase):
             ("7-bis", "7bis"),
             ("7 bis", "7bis"),
             ("7-undecies", "7undecies"),
+            ("7-bis.1", "7bis.1"),
         ):
             with self.subTest(article):
                 self.assertEqual(

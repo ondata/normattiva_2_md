@@ -1,0 +1,320 @@
+<?xml version='1.0' encoding='utf-8'?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:nrdfa="http://www.normattiva.it/rdfa/">
+    <act name="monovigente">
+        <meta>
+            <identification source="">
+                <FRBRWork>
+                    <FRBRthis value="/akn/it/act/regio_decreto/stato/1942-03-16/262/!main" />
+                    <FRBRuri value="/akn/it/act/regio_decreto/stato/1942-03-16/262" />
+                    <FRBRalias name="urn:nir" value="urn:nir:stato:regio.decreto:1942-03-16;262" />
+                    <FRBRalias name="eli" value="eli/id/1942/04/04/042U0262/CONSOLIDATED/20261119" />
+                    <FRBRdate date="1942-03-16" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <preservation>
+                        <nrdfa:eli about="na:id/1942/04/04/042U0262/CONSOLIDATED/20261119" aknrelname="eli/id/1942/04/04/042U0262/CONSOLIDATED/20261119">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalResource" />
+                            <nrdfa:span content="Approvazione del testo del Codice civile. (042U0262)  " lang="it" property="eli:title" xml:lang="it" />
+                            <nrdfa:span content="http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}" property="eli:uri_schema" />
+                            <nrdfa:span content="042U0262" property="eli:id_local" />
+                            <nrdfa:span property="eli:type_document" resource="gu:tables/resource-type#REGIO DECRETO" />
+                            <nrdfa:span content="1942-03-16" datatype="xsd:date" property="eli:date_document" />
+                            <nrdfa:span property="eli:version" resource="gu:tables/versions#ORIGINAL" />
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRcountry value="it" />
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/it/act/regio_decreto/stato/1942-03-16/262/ita@1944-11-10/!main" />
+                    <FRBRuri value="/akn/it/act/regio_decreto/stato/1942-03-16/262/ita@1944-11-10" />
+                    <FRBRdate date="1944-11-10" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <preservation>
+                        <nrdfa:eli about="na:id/1942/04/04/042U0262/CONSOLIDATED/20261119/ita">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalExpression" />
+                            <nrdfa:span property="eli:realizes" resource="na:id/1942/04/04/042U0262/CONSOLIDATED/20261119" />
+                            <nrdfa:span property="eli:is_embodied_by" resource="na:id/1942/04/04/042U0262/CONSOLIDATED/20261119/ita/akn" />
+                            <nrdfa:span property="eli:language" resource="http://publications.europa.eu/resource/authority/language/ITA" />
+                            <nrdfa:span property="eli:publisher_agent" resource="http://www.ipzs.it" />
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRlanguage language="ita" />
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/it/act/regio_decreto/stato/1942-03-16/262/ita@1944-11-10/!main.xml" />
+                    <FRBRuri value="/akn/it/act/regio_decreto/stato/1942-03-16/262/ita@1944-11-10.xml" />
+                    <FRBRdate date="1942-03-16" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <preservation>
+                        <nrdfa:eli about="na:id/1942/04/04/042U0262/CONSOLIDATED/20261119/ita/akn">
+                            <nrdfa:span property="rdf:type" resource="eli:Format" />
+                            <nrdfa:span property="eli:format" resource="http://www.iana.org/assignments/media-types/xml" />
+                        </nrdfa:eli>
+                    </preservation>
+                </FRBRManifestation>
+            </identification>
+            </meta>
+        <preface>
+            <p>
+                <docType>REGIO DECRETO</docType>
+                <docDate date="1942-03-16">16 marzo 1942</docDate>
+                <docNumber>262</docNumber>
+                <docTitle>Approvazione del testo del Codice civile. (042U0262) 
+</docTitle>
+            </p>
+            <p>
+                <authorialNote eId="atn1" placement="bottom">
+                    <p>Entrata in vigore del provvedimento: 19/4/1942.</p>
+                </authorialNote>
+            </p>
+        </preface>
+        <preamble>
+            <formula name="formulaInizialePreambolo">
+                <p>REGIO DECRETO 16 marzo 1942-XX, n. 262.</p>
+            </formula>
+            <p>Approvazione del testo del <ref eId="ref_1" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main">Codice civile</ref>
+            </p>
+            <p>VITTORIO EMANUELE III</p>
+            <p>PER GRAZIA DI DIO E PER VOLONTA' DELLA NAZIONE</p>
+            <p>RE D'ITALIA E DI ALBANIA</p>
+            <p>IMPERATORE D'ETIOPIA</p>
+            <citations eId="cits_1">
+                <citation eId="cits_1__cit_1">
+                    <p>Visti i Regi decreti 12 dicembre 1938-XVII, n. 1852, 26 ottobre 1939-XVII, n. 1586, 30 gennaio 1941-XIX, n. 15, 30 gennaio 1941-XIX, n. 16, 30 gennaio 1941-XIX, n. 17 e 30 gennaio 1941-XIX, n. 18, che danno facolta' al Governo di provvedere alla riunione ed al coordinamento dei libri del <ref eId="ref_2" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main">Codice civile</ref> delle persone, delle successioni per causa di morte e delle donazioni, della proprieta', delle obbligazioni, del lavoro e della tutela dei diritti, approvati con gli stessi Regi decreti;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_2">
+                <citation eId="cits_2__cit_1">
+                    <p>Vista la legge 30 gennaio 1941-XIX, n. 14, sul valore giuridico della Carta del Lavoro;</p>
+                </citation>
+            </citations>
+            <p>Udito il Consiglio dei Ministri;</p>
+            <formula name="formulaFinalePreambolo">
+                <p>Sulla proposta del Nostro Guardasigilli, Ministro Segretario di Stato per la grazia e giustizia; Abbiamo decretato e decretiamo:</p>
+            </formula>
+        </preamble>
+        <body>
+            <article eId="art_1">
+                <num>Art. 1.</num>
+                <heading />
+                <paragraph>
+                    <content>
+                        <p>
+ 
+ E' approvato il testo del <ref eId="content__ref_3" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main">Codice civile</ref>, il quale, preceduto dalle disposizioni sul valore giuridico della Carta del Lavoro, dal testo della Carta del Lavoro, approvato dal Gran Consiglio del Fascismo il 21 aprile 1927-V, e dalle Disposizioni sulla legge in generale, avra' esecuzione a cominciare dal 21 aprile 1942-XX, sostituendo da questa data i libri del Codice stesso, approvati con i Regi decreti 12 dicembre 1938-XVII, n. 1852, 26 ottobre 1939-XVII, n. 1586, 30 gennaio 1941-XIX, n. 15, 30 gennaio 1941-XIX, n. 16, 30 gennaio 1941-XIX, n. 17, e 30 gennaio 1941-XIX, n. 18. <ins eId="ins_1">((3))</ins>
+                        </p>
+                    </content>
+                </paragraph>
+                <paragraph>
+                    <content>
+                        <p>-------------</p>
+                        <p>AGGIORNAMENTO (3)</p>
+                        <p>
+ Il <ref eId="4" href="/akn/it/act/decreto.legislativo.luogotenenziale/stato/1944-09-14/287/!main">D.Lgs. Luogotenenziale 14 settembre 1944, n. 287</ref> ha disposto (con l'art. 2, comma 1) che "La <ref eId="5" href="/akn/it/act/legge/stato/1941-01-30/14/!main">legge 30 gennaio 1941, n. 14</ref>, sul valore giuridico della Carta del Lavoro e' abrogata, rimanendo soppressa, nell'<ref eId="6" href="/akn/it/act/regio.decreto/stato/1942-03-16/262/!main#art_1">art. 1 del R. decreto 16 marzo 1942, n. 262</ref>, che approva il testo del <ref eId="7" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main">Codice civile</ref>, la menzione delle disposizioni sul valore giuridico della Carta del lavoro e del testo della Carta del lavoro medesima". </p>
+                    </content>
+                </paragraph>
+            </article>
+            <article eId="art_2">
+                <num>Art. 2.</num>
+                <heading />
+                <paragraph>
+                    <content>
+                        <p>
+ 
+ Un esemplare del testo del <ref eId="content__ref_8" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main">Codice civile</ref>, firmato da Noi e contrassegnato dal Nostro Ministro Segretario di Stato per la grazia e giustizia, servira' di originale e sara' depositato e custodito nell'Archivio del Regno. 
+ Ordiniamo che il presente decreto, munito del sigillo dello Stato, sia inserto nella Raccolta ufficiale delle leggi e dei decreti del Regno d'Italia, mandando a chiunque spetti di osservarlo e di farlo osservare. 
+ 
+ Dato a Roma, addi' 16 marzo 1942-XX 
+ 
+ VITTORIO EMANUELE 
+ 
+ MUSSOLINI - GRANDI 
+ 
+Visto, il Guardasigilli: GRANDI. 
+ Registrato alla Corte dei conti, addi' 16 marzo 1942-XX 
+ Atti del Governo, registro n. 443, foglio n. 53 - MANCINI 
+</p>
+                    </content>
+                </paragraph>
+            </article>
+        </body>
+        <attachments>
+            <attachment>
+                <doc name="Disposizioni sulla legge in generale-art. 1">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> DISPOSIZIONI SULLA LEGGE IN GENERALE 
+ 
+ 
+ Art. 1. 
+ 
+ (Indicazione delle fonti). 
+ 
+ Sono fonti del diritto: 
+ 1) le leggi; 
+ 2) i regolamenti; 
+ 3) le norme corporative 
+ 4) gli usi. 
+</p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="Disposizioni sulla legge in generale-art. 15">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 15. 
+ 
+ (Abrogazione delle leggi). 
+ 
+ Le leggi non sono abrogate che da leggi posteriori per dichiarazione espressa del legislatore, o per incompatibilita' tra le nuove disposizioni e le precedenti o perche' la nuova legge regola l'intera materia gia' regolata dalla legge anteriore. 
+</p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="CODICE CIVILE-art. 1">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> <ref eId="content__ref_12" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main#art_1">CODICE CIVILE 
+ 
+ 
+ Art. 1</ref>. 
+ 
+ (Capacita' giuridica). 
+ 
+ La capacita' giuridica si acquista dal momento della nascita. 
+ 
+ I diritti che la legge riconosce a favore del concepito sono subordinati all'evento della nascita. 
+ 
+ <ins eId="ins_17">((IL D.LGS. LUOGOTENENZIALE 14 SETTEMBRE 1944, N. 287 HA CONFERMATO L'ABROGAZIONE DEL PRESENTE COMMA))</ins>. 
+</p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="CODICE CIVILE-art. 15">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 15. 
+ 
+ (Revoca dell'atto costitutivo della fondazione). 
+ 
+ L'atto di fondazione puo' essere revocato dal fondatore fino a quando non sia intervenuto il riconoscimento ovvero il fondatore non abbia fatto iniziare l'attivita' dell'opera da lui disposta. 
+ 
+ La facolta' di revoca non si trasmette agli eredi. 
+ 
+</p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="CODICE CIVILE-art. 155">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 155. 
+ 
+ <ins eId="ins_116">((In caso di separazione, riguardo ai figli, si applicano le disposizioni contenute nel Capo II del titolo IX.))</ins>
+                                </p>
+                            </content>
+                        </paragraph>
+                        <paragraph>
+                            <content>
+                                <p>-------------</p>
+                                <p>AGGIORNAMENTO (72)</p>
+                                <p>
+ La Corte Costituzionale, con sentenza 19 - 27 luglio 1989, n. 454 (in G.U. 1a s.s. 2/8/1989, n. 31), ha dichiarato "la illegittimita' costituzionale dell'<ref eId="61" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main#art_155-com4">art. 155, quarto comma, del codice civile</ref>, nella parte in cui non prevede la trascrizione del provvedimento giudiziale di assegnazione della abitazione nella casa familiare al coniuge affidatario della prole, ai fini della opponibilita' ai terzi". </p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="CODICE CIVILE-art. 155 bis">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 155-bis. 
+ 
+ <ins eId="ins_117">(( ARTICOLO ABROGATO DAL D.LGS. 28 DICEMBRE 2013, N. 154 ))</ins>
+                                </p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="CODICE CIVILE-art. 314">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 314. 
+ 
+ <ins eId="ins_364">(( (Pubblicita') ))</ins>
+                                    <ins eId="ins_365">((La sentenza definitiva che pronuncia l'adozione e' trascritta a cura del cancelliere del tribunale competente, entro il decimo giorno successivo a quello della relativa comunicazione, da effettuarsi non oltre cinque giorni dal deposito, da parte del cancelliere del giudice dell'impugnazione, su apposito registro e comunicata all'ufficiale di stato civile per l'annotazione a margine dell'atto di nascita dell'adottato. 
+ 
+ Con la procedura di cui al primo comma deve essere altresi' trascritta ed annotata la sentenza di revoca della adozione, passata in giudicato. 
+ 
+ L'autorita' giudiziaria puo' inoltre ordinare la pubblicazione della sentenza che pronuncia l'adozione o della sentenza di revoca nei modi che ritiene opportuni))</ins>. 
+ 
+</p>
+                            </content>
+                        </paragraph>
+                        <paragraph>
+                            <content>
+                                <p>---------------</p>
+                                <p>AGGIORNAMENTO (14)</p>
+                                <p>
+ La <ref eId="167" href="/akn/it/act/legge/stato/1967-06-05/431/!main">L. 5 giugno 1967, n. 431</ref>, ha disposto(con l'art. 3, comma 1)che "Nelle ipotesi di cui al capo II del titolo VIII del libro I del <ref eId="168" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main">Codice civile</ref>, alla competenza della Corte d'appello e' sostituita quella del tribunale nel cui circondario l'adottante ha la residenza.
+Per l'adozione di minorenni e' competente il tribunale per i minorenni". </p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="CODICE CIVILE-art. 314/2">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 314/2. 
+ 
+ <ins eId="ins_366">((ARTICOLO ABROGATO DALLA L. 4 MAGGIO 1983, N. 184))</ins>
+                                </p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="CODICE CIVILE-art. 2043">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 2043. 
+ 
+ (Risarcimento per fatto illecito). 
+ 
+ Qualunque fatto doloso o colposo, che cagiona ad altri un danno ingiusto, obbliga colui che ha commesso il fatto a risarcire il danno. 
+ 
+</p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            </attachments>
+    </act>
+</akomaNtoso>

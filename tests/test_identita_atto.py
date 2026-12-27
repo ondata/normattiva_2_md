@@ -75,7 +75,9 @@ def serve(atto):
     )
 
 
-class TestCli(unittest.TestCase):
+class CliTestCase(unittest.TestCase):
+    """Esegue la CLI con Normattiva finta."""
+
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
@@ -97,6 +99,8 @@ class TestCli(unittest.TestCase):
                 code = e.code or 0
         return code, stdout.getvalue(), stderr.getvalue()
 
+
+class TestCli(CliTestCase):
     def test_atto_diverso_non_viene_scritto(self):
         casi = [
             (DM_108, "dlgs_108_2024", DLGS_108, "adempimento collaborativo"),
@@ -202,32 +206,6 @@ class TestCli(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn(errore, stderr)
                 self.assertIn("impossibile rimuovere file temporaneo", stderr)
-
-    def test_articolo_in_un_allegato(self):
-        """Nei codici gli articoli sono allegati, che il filtro non legge"""
-        path = os.path.join(self.dir, "codice.xml")
-        with open(path, "w", encoding="utf-8") as f:
-            f.write(
-                '<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0">'
-                '<act><body><article eId="art_1"/></body><attachments>'
-                '<attachment><doc name="CODICE CIVILE-art. 2043"/></attachment>'
-                '<attachment><doc name="CODICE CIVILE-art. 155 bis"/></attachment>'
-                "</attachments></act></akomaNtoso>"
-            )
-        for article, in_attachment in (
-            ("2043", True),
-            ("155bis", True),
-            ("43", False),
-            ("155", False),
-        ):
-            with self.subTest(article):
-                code, _, stderr = self.run_argv(
-                    path, "--art", article, "-o", self.output
-                )
-                self.assertEqual(code, 1)
-                self.assertFalse(os.path.exists(self.output))
-                self.assertEqual("è in un allegato" in stderr, in_attachment)
-                self.assertEqual("non trovato" in stderr, not in_attachment)
 
     def test_articolo_inesistente_su_stdout_e_quiet(self):
         code, stdout, stderr = self.run_cli(CAD + "~art999bis", "cad", "-q")

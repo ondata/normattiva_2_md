@@ -1,0 +1,709 @@
+<?xml version='1.0' encoding='utf-8'?>
+<akomaNtoso xmlns="http://docs.oasis-open.org/legaldocml/ns/akn/3.0" xmlns:nrdfa="http://www.normattiva.it/rdfa/">
+    <act name="monovigente">
+        <meta>
+            <identification source="">
+                <FRBRWork>
+                    <FRBRthis value="/akn/it/act/decreto_legislativo/stato/2010-07-02/104/!main" />
+                    <FRBRuri value="/akn/it/act/decreto_legislativo/stato/2010-07-02/104" />
+                    <FRBRalias name="urn:nir" value="urn:nir:stato:decreto.legislativo:2010-07-02;104" />
+                    <FRBRalias name="eli" value="eli/id/2010/07/07/010G0127/CONSOLIDATED/20260826" />
+                    <FRBRdate date="2010-07-02" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <preservation>
+                        <nrdfa:eli about="na:id/2010/07/07/010G0127/CONSOLIDATED/20260826" aknrelname="eli/id/2010/07/07/010G0127/CONSOLIDATED/20260826">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalResource" />
+                            <nrdfa:span content="Attuazione dell'articolo 44 della legge 18 giugno 2009, n. 69, recante delega al governo per il riordino del processo amministrativo. (10G0127)  " lang="it" property="eli:title" xml:lang="it" />
+                            <nrdfa:span content="http://www.normattiva.it/eli/id/{yyyy}/{mm}/{dd}/{codiceRedazionale}/{tipoVersione}" property="eli:uri_schema" />
+                            <nrdfa:span content="010G0127" property="eli:id_local" />
+                            <nrdfa:span property="eli:type_document" resource="gu:tables/resource-type#DECRETO LEGISLATIVO" />
+                            <nrdfa:span content="2010-07-02" datatype="xsd:date" property="eli:date_document" />
+                            <nrdfa:span property="eli:version" resource="gu:tables/versions#ORIGINAL" />
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRcountry value="it" />
+                </FRBRWork>
+                <FRBRExpression>
+                    <FRBRthis value="/akn/it/act/decreto_legislativo/stato/2010-07-02/104/ita@2010-09-16/!main" />
+                    <FRBRuri value="/akn/it/act/decreto_legislativo/stato/2010-07-02/104/ita@2010-09-16" />
+                    <FRBRdate date="2010-09-16" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <preservation>
+                        <nrdfa:eli about="na:id/2010/07/07/010G0127/CONSOLIDATED/20260826/ita">
+                            <nrdfa:span property="rdf:type" resource="eli:LegalExpression" />
+                            <nrdfa:span property="eli:realizes" resource="na:id/2010/07/07/010G0127/CONSOLIDATED/20260826" />
+                            <nrdfa:span property="eli:is_embodied_by" resource="na:id/2010/07/07/010G0127/CONSOLIDATED/20260826/ita/akn" />
+                            <nrdfa:span property="eli:language" resource="http://publications.europa.eu/resource/authority/language/ITA" />
+                            <nrdfa:span property="eli:publisher_agent" resource="http://www.ipzs.it" />
+                        </nrdfa:eli>
+                    </preservation>
+                    <FRBRlanguage language="ita" />
+                </FRBRExpression>
+                <FRBRManifestation>
+                    <FRBRthis value="/akn/it/act/decreto_legislativo/stato/2010-07-02/104/ita@2010-09-16/!main.xml" />
+                    <FRBRuri value="/akn/it/act/decreto_legislativo/stato/2010-07-02/104/ita@2010-09-16.xml" />
+                    <FRBRdate date="2010-07-02" name="" />
+                    <FRBRauthor as="#author" href="" />
+                    <preservation>
+                        <nrdfa:eli about="na:id/2010/07/07/010G0127/CONSOLIDATED/20260826/ita/akn">
+                            <nrdfa:span property="rdf:type" resource="eli:Format" />
+                            <nrdfa:span property="eli:format" resource="http://www.iana.org/assignments/media-types/xml" />
+                        </nrdfa:eli>
+                    </preservation>
+                </FRBRManifestation>
+            </identification>
+            </meta>
+        <preface>
+            <p>
+                <docType>DECRETO LEGISLATIVO</docType>
+                <docDate date="2010-07-02">02 luglio 2010</docDate>
+                <docNumber>104</docNumber>
+                <docTitle>Attuazione dell'articolo 44 della legge 18 giugno 2009, n. 69, recante delega al governo per il riordino del processo amministrativo. (10G0127) 
+</docTitle>
+            </p>
+            <p>
+                <authorialNote eId="atn1" placement="bottom">
+                    <p>Entrata in vigore del provvedimento: 16/09/2010</p>
+                </authorialNote>
+            </p>
+        </preface>
+        <preamble>
+            <formula name="formulaInizialePreambolo">
+                <p>IL PRESIDENTE DELLA REPUBBLICA</p>
+            </formula>
+            <citations eId="cits_1">
+                <citation eId="cits_1__cit_1">
+                    <p>Visti gli <ref eId="ref_1" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_76">articoli 76</ref>, <ref eId="ref_2" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_87">87</ref> e <ref eId="ref_3" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_117-com2-letl">117, secondo comma, lettera l), della Costituzione</ref>;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_2">
+                <citation eId="cits_2__cit_1">
+                    <p>Vista la <ref eId="ref_4" href="/akn/it/act/legge/stato/2009-06-18/69/!main">legge 18 giugno 2009, n. 69</ref>, ed in particolare l'articolo 44, recante delega al Governo per il riassetto della disciplina del processo amministrativo, nel quale, al comma 4, e' previsto che il Governo puo' avvalersi della facolta' di cui all'articolo 14, numero 2), del testo unico sul Consiglio di Stato, di cui al <ref eId="ref_5" href="/akn/it/act/regio.decreto/stato/1924-06-26/1054/!main">regio decreto 26 giugno 1924, n. 1054</ref>;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_3">
+                <citation eId="cits_3__cit_1">
+                    <p>Vista la nota in data 8 luglio 2009 con la quale il Governo, avvalendosi della facolta' di cui all'articolo 14, numero 2), del citato <ref eId="ref_6" href="/akn/it/act///1924/1054/!main">testo unico n. 1054 del 1924</ref>, ha commesso al Consiglio di Stato la formulazione del progetto del suddetto decreto legislativo;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_4">
+                <citation eId="cits_4__cit_1">
+                    <p>Visto il decreto del Presidente del Consiglio di Stato in data 23 luglio 2009, con il quale la formulazione di detto progetto e' stata deferita ad una commissione speciale e ne e' stata stabilita la composizione;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_5">
+                <citation eId="cits_5__cit_1">
+                    <p>Visto il progetto del decreto legislativo recante il «<ref eId="ref_7" href="/akn/it/act/decretoLegislativo/stato/2010-07-02/104/!main">codice del processo amministrativo</ref>» e le relative norme di attuazione, transitorie, di coordinamento e di abrogazione, redatto da detta commissione speciale e trasmesso al Governo con nota del Presidente del Consiglio di Stato in data 10 febbraio 2010;</p>
+                </citation>
+            </citations>
+            <citations eId="cits_6">
+                <citation eId="cits_6__cit_1">
+                    <p>Vista la deliberazione preliminare del Consiglio dei Ministri, adottata nella riunione del 16 aprile 2010;</p>
+                </citation>
+            </citations>
+            <p>Acquisito il parere reso dalle competenti Commissioni parlamentari;</p>
+            <citations eId="cits_7">
+                <citation eId="cits_7__cit_1">
+                    <p>Vista la deliberazione del Consiglio dei Ministri, adottata nella riunione del 24 giugno 2010;</p>
+                </citation>
+            </citations>
+            <p>Sulla proposta del Presidente del Consiglio dei Ministri;</p>
+            <formula name="formulaFinalePreambolo">
+                <p>Emana il seguente decreto legislativo:</p>
+            </formula>
+        </preamble>
+        <body>
+            <article eId="art_1">
+                <num>Art. 1.</num>
+                <heading> Approvazione del codice e delle disposizioni connesse</heading>
+                <paragraph eId="art_1__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>E' approvato il <ref eId="content__ref_8" href="/akn/it/act/decretoLegislativo/stato/2010-07-02/104/!main">codice del processo amministrativo</ref> di cui all'allegato 1 al presente decreto. 
+</p>
+                    </content>
+                </paragraph>
+                <paragraph eId="art_1__para_2">
+                    <num>2.</num>
+                    <content>
+                        <p>Sono altresi' approvate le norme di attuazione di cui all'allegato 2, le norme transitorie di cui all'allegato 3 e le norme di coordinamento e le abrogazioni di cui all'allegato 4. 
+</p>
+                    </content>
+                </paragraph>
+                <section>
+                    <content>
+                        <p>
+                            <authorialNote eId="authorialNote_1" placement="bottom">
+                                <p> Avvertenza: 
+ Il testo delle note qui pubblicato e' stato redatto dall'Amministrazione competente per materia, ai sensi dell'articolo 10, commi 2 e 3, del testo unico delle disposizioni sulla promulgazione delle leggi, sull'emanazione dei decreti del Presidente della Repubblica e sulle pubblicazioni ufficiali della Repubblica italiana, approvato con <ref eId="content__ref_9" href="/akn/it/act/decretoDelPresidenteDellaRepubblica/stato/1985-12-28/1092/!main">decreto del Presidente della Repubblica 28 dicembre 1985, n. 1092</ref>, al solo fine di facilitare la lettura delle disposizioni di legge alle quali e' operato il rinvio. Restano invariati il valore e l'efficacia degli atti legislativi qui trascritti. 
+ Note alle premesse: 
+ - Si riporta il testo dell'<ref eId="content__ref_10" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_76">articolo 76 della Costituzione</ref>: 
+ «Art. 76. L'esercizio della funzione legislativa non puo' essere delegato al Governo se non con determinazione di principi e criteri direttivi e soltanto per tempo limitato e per oggetti definiti.». 
+ L'<ref eId="content__ref_11" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_87-com5">articolo 87, comma quinto, della Costituzione</ref> conferisce al Presidente della Repubblica il potere di promulgare le leggi e di emanare i decreti aventi valore di legge ed i regolamenti. 
+ L'<ref eId="content__ref_12" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_117-com2-letl">articolo 117, secondo comma, lettera l) della Costituzione</ref>, e' il seguente: 
+ «Lo Stato ha legislazione esclusiva nelle seguenti materie: 
+ a)- i) (omissis) 
+ l) giurisdizione e norme processuali; ordinamento civile e penale; giustizia amministrativa; 
+ m)- s) (omissis)» . 
+ - Si riporta il testo dell'<ref eId="content__ref_13" href="/akn/it/act/legge/stato/2009-06-18/69/!main#art_44">articolo 44 della legge 18 giugno 2009, n. 69</ref> («Disposizioni per lo sviluppo economico, la semplificazione, la competitivita' nonche' in materia di processo civile», pubblicata in Gazz. Uff., S.O., 19 giugno 2009, n. 140): 
+ «Art. 44. (Delega al Governo per il riassetto della disciplina del processo amministrativo) - 1. Il Governo e' delegato ad adottare, entro un anno dalla data di entrata in vigore della presente legge, uno o piu' decreti legislativi per il riassetto del processo avanti ai tribunali amministrativi regionali e al Consiglio di Stato, al fine di adeguare le norme vigenti alla giurisprudenza della Corte costituzionale e delle giurisdizioni superiori, di coordinarle con le norme del <ref eId="content__ref_14" href="/akn/it/act/codice.procedura.civile/stato/1940-10-28/1443/!main">codice di procedura civile</ref> in quanto espressione di principi generali e di assicurare la concentrazione delle tutele. 
+ 2. I decreti legislativi di cui al comma 1, oltre che ai principi e criteri direttivi di cui all'<ref eId="content__ref_15" href="/akn/it/act/legge/stato/1997-03-15/59/!main#art_20-com3">articolo 20, comma 3, della legge 15 marzo 1997, n. 59</ref>, in quanto applicabili, si attengono ai seguenti principi e criteri direttivi: 
+ a) assicurare la snellezza, concentrazione ed effettivita' della tutela, anche al fine di garantire la ragionevole durata del processo, anche mediante il ricorso a procedure informatiche e telematiche, nonche' la razionalizzazione dei termini processuali, l'estensione delle funzioni istruttorie esercitate in forma monocratica e l'individuazione di misure, anche transitorie, di eliminazione dell'arretrato; 
+ b) disciplinare le azioni e le funzioni del giudice: 
+ 1) riordinando le norme vigenti sulla giurisdizione del giudice amministrativo, anche rispetto alle altre giurisdizioni; 
+ 2) riordinando i casi di giurisdizione estesa al merito, anche mediante soppressione delle fattispecie non piu' coerenti con l'ordinamento vigente; 
+ 3) disciplinando, ed eventualmente riducendo, i termini di decadenza o prescrizione delle azioni esperibili e la tipologia dei provvedimenti del giudice; 
+ 4) prevedendo le pronunce dichiarative, costitutive e di condanna idonee a soddisfare la pretesa della parte vittoriosa; 
+ c) procedere alla revisione e razionalizzazione dei riti speciali, e delle materie cui essi si applicano, fatti salvi quelli previsti dalle norme di attuazione dello statuto speciale della regione Trentino-Alto Adige; 
+ d) razionalizzare e unificare le norme vigenti per il processo amministrativo sul contenzioso elettorale, prevedendo il dimezzamento, rispetto a quelli ordinari, di tutti i termini processuali, il deposito preventivo del ricorso e la successiva notificazione in entrambi i gradi e introducendo la giurisdizione esclusiva del giudice amministrativo nelle controversie concernenti atti del procedimento elettorale preparatorio per le elezioni per il rinnovo della Camera dei deputati e del Senato della Repubblica, mediante la previsione di un rito abbreviato in camera di consiglio che consenta la risoluzione del contenzioso in tempi compatibili con gli adempimenti organizzativi del procedimento elettorale e con la data di svolgimento delle elezioni; 
+ e) razionalizzare e unificare la disciplina della riassunzione del processo e dei relativi termini, anche a seguito di sentenze di altri ordini giurisdizionali, nonche' di sentenze dei tribunali amministrativi regionali o del Consiglio di Stato che dichiarano l'incompetenza funzionale; 
+ f) riordinare la tutela cautelare, anche generalizzando quella ante causam, nonche' il procedimento cautelare innanzi al giudice amministrativo in caso di ricorso per cassazione avverso le sentenze del Consiglio di Stato, prevedendo che: 
+ 1) la domanda di tutela interinale non puo' essere trattata fino a quando il ricorrente non presenta istanza di fissazione di udienza per la trattazione del merito; 
+ 2) in caso di istanza cautelare ante causam, il ricorso introduttivo del giudizio e' notificato e depositato, unitamente alla relativa istanza di fissazione di udienza per la trattazione del merito, entro i termini di decadenza previsti dalla legge o, in difetto di essi, nei sessanta giorni dalla istanza cautelare, perdendo altrimenti ogni effetto la concessa tutela interinale; 
+ 3) nel caso di accoglimento della domanda cautelare, l'istanza di fissazione di udienza non puo' essere revocata e l'udienza di merito e' celebrata entro il termine di un anno; 
+ g) riordinare il sistema delle impugnazioni, individuando le disposizioni applicabili, mediante rinvio a quelle del processo di primo grado, e disciplinando la concentrazione delle impugnazioni, l'effetto devolutivo dell'appello, la proposizione di nuove domande, prove ed eccezioni. 
+ 3. I decreti legislativi di cui al comma 1 abrogano espressamente tutte le disposizioni riordinate o con essi incompatibili, fatta salva l'applicazione dell'articolo 15 delle disposizioni sulla legge in generale premesse al <ref eId="content__ref_16" href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main">codice civile</ref>, e dettano le opportune disposizioni di coordinamento in relazione alle disposizioni non abrogate. 
+ 4. I decreti legislativi di cui al comma 1 sono adottati su proposta del Presidente del Consiglio dei ministri. Sugli schemi di decreto legislativo e' acquisito il parere del Consiglio di Stato e delle competenti Commissioni parlamentari. I pareri sono resi entro quarantacinque giorni dalla richiesta. Decorso tale termine, i decreti possono essere emanati anche senza i predetti pareri. Ove il Governo, nell'attuazione della delega di cui al presente articolo, intenda avvalersi della facolta' di cui all' articolo 14, numero 2°, del testo unico sul Consiglio di Stato, di cui al <ref eId="content__ref_17" href="/akn/it/act/regio.decreto/stato/1924-06-26/1054/!main">regio decreto 26 giugno 1924, n. 1054</ref>, il Consiglio di Stato puo' utilizzare, al fine della stesura dell'articolato normativo, magistrati di tribunale amministrativo regionale, esperti esterni e rappresentanti del libero foro e dell'Avvocatura generale dello Stato, i quali prestano la propria attivita' a titolo gratuito e senza diritto al rimborso delle spese. Sugli schemi redatti dal Consiglio di Stato non e' acquisito il parere dello stesso. Entro due anni dalla data di entrata in vigore dei decreti legislativi di cui al comma 1, possono ad essi essere apportate le correzioni e integrazioni che l'applicazione pratica renda necessarie od opportune, con lo stesso procedimento e in base ai medesimi principi e criteri direttivi previsti per l'emanazione degli originari decreti. 
+ 5. Dall'attuazione del presente articolo non devono derivare nuovi o maggiori oneri per la finanza pubblica. 
+ 6. All'<ref eId="content__ref_18" href="/akn/it/act/legge/stato/2004-12-30/311/!main#art_1-com309">articolo 1, comma 309, della legge 30 dicembre 2004, n. 311</ref>, dopo le parole: «tribunali amministrativi regionali» sono aggiunte le seguenti: «, ivi comprese quelle occorrenti per incentivare progetti speciali per lo smaltimento dell'arretrato e per il miglior funzionamento del processo amministrativo».». 
+ - Si riporta il testo dell'<ref eId="content__ref_19" href="/akn/it/act/regio.decreto/stato/1924-06-26/1054/!main#art_14">articolo 14 del regio decreto 26 giugno 1924, n. 1054</ref> («Approvazione del testo unico delle leggi sul Consiglio di Stato», pubblicato in Gazz. Uff. 7 luglio 1924, n. 158): 
+ «Art. 14. (<ref eId="content__ref_20" href="/akn/it/act///1907-08-17/638/!main#art_10">art. 10 del testo unico 17 agosto 1907, n. 638</ref>). - Il Consiglio di Stato: 
+ 1° da' parere sopra le proposte di legge e sugli affari di ogni natura, pei quali sia interrogato dai Ministri del Re; 
+ 2° formula quei progetti di legge ed i regolamenti che gli vengono commessi dal Governo.». 
+</p>
+                            </authorialNote>
+                        </p>
+                    </content>
+                </section>
+            </article>
+            <article eId="art_2">
+                <num>Art. 2.</num>
+                <heading> Entrata in vigore</heading>
+                <paragraph eId="art_2__para_1">
+                    <num>1.</num>
+                    <content>
+                        <p>Il presente decreto entra in vigore il 16 settembre 2010. 
+ </p>
+                    </content>
+                </paragraph>
+            </article>
+        </body>
+        <conclusions>
+            <formula name="formulaFinaleConclusioni">
+                <p>Il presente decreto, munito del sigillo dello Stato sara' inserito nella Raccolta ufficiale degli atti normativi della Repubblica italiana. E' fatto obbligo a chiunque spetti di osservarlo e di farlo osservare. </p>
+            </formula>
+            <p> Dato a Roma addi' 2 luglio 2010 </p>
+            <p>NAPOLITANO Berlusconi, Presidente del Consiglio dei Ministri Visto:il Guardasigilli Alfano</p>
+        </conclusions>
+        <attachments>
+            <attachment>
+                <doc name="Indice generale">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> 
+ INDICE GENERALE 
+ 
+ Allegato 1 - <ref eId="content__ref_21" href="/akn/it/act/decretoLegislativo/stato/2010-07-02/104/!main">Codice del processo amministrativo</ref> 
+ Allegato 2 - Norme di attuazione 
+ Allegato 3 - Norme transitorie 
+ Allegato 4 - Norme di coordinamento e abrogazioni 
+ 
+ 
+ 
+ INDICE SOMMARIO 
+ 
+ 
+ ALLEGATO 1 
+ 
+ 
+ <ref eId="content__ref_22" href="/akn/it/act/decretoLegislativo/stato/2010-07-02/104/!main">Codice del processo amministrativo</ref> 
+ 
+ 
+ LIBRO PRIMO 
+ 
+ 
+ DISPOSIZIONI GENERALI 
+ 
+ Titolo I - Principi e organi della giurisdizione amministrativa  Capo I - Principi generali 
+ Capo II - Organi della giurisdizione amministrativa 
+ Capo III - Giurisdizione amministrativa 
+ Capo IV - Competenza 
+ Capo V - Astensione e ricusazione 
+ Capo VI - Ausiliari del giudice 
+ Titolo II - Parti e difensori 
+ Titolo III - Azioni e domande 
+ Capo I - Contraddittorio e intervento 
+ Capo II - Azioni di cognizione 
+ Titolo IV - Pronunce giurisdizionali 
+ Titolo V - Disposizioni di rinvio 
+ 
+ LIBRO SECONDO 
+ 
+ 
+ PROCESSO AMMINISTRATIVO DI PRIMO GRADO 
+ 
+ Titolo I - Disposizioni generali 
+ Capo I - Ricorso 
+ Sezione I - Ricorso e costituzione delle parti 
+ Sezione II - Abbreviazione, proroga e sospensione dei termini 
+ Titolo II - Procedimento cautelare 
+ Titolo III - Mezzi di prova e attivita' istruttoria 
+ Capo I - Mezzi di prova 
+ Capo II - Ammissione e assunzione delle prove 
+ Titolo IV - Riunione, discussione e decisione dei ricorsi 
+ Capo I - Riunione dei ricorsi 
+ Capo II - Discussione 
+ Capo III - Deliberazione 
+ Titolo V - Incidenti nel processo 
+ Capo I - Incidente di falso 
+ Capo II - Sospensione e interruzione del processo 
+ Titolo VI - Estinzione e improcedibilita' 
+ Titolo VII - Correzione di errore materiale dei provvedimenti del giudice 
+ Titolo VIII - Udienze 
+ Titolo IX - Sentenza 
+ 
+ LIBRO TERZO 
+ 
+ 
+ IMPUGNAZIONI 
+ 
+ Titolo I - Impugnazioni in generale 
+ Titolo II - Appello 
+ Titolo III - Revocazione 
+ Titolo IV - Opposizione di terzo 
+ Titolo V - Ricorso per cassazione 
+ 
+ LIBRO QUARTO 
+ 
+ 
+ OTTEMPERANZA E RITI SPECIALI 
+ 
+ Titolo I - Giudizio di ottemperanza 
+ Titolo II - Rito in materia di accesso ai documenti amministrativi 
+ Titolo III - Tutela contro l'inerzia della pubblica amministrazione 
+ Titolo IV - Procedimento di ingiunzione 
+ Titolo V - Riti abbreviati relativi a speciali controversie 
+ Titolo VI - Contenzioso sulle operazioni elettorali 
+ Capo I - Disposizioni comuni al contenzioso elettorale 
+ Capo II - Tutela anticipata avverso gli atti di esclusione dai procedimenti elettorali preparatori per le elezioni comunali, provinciali e regionali 
+ Capo III - Rito relativo alle operazioni elettorali di comuni, province, regioni e Parlamento europeo 
+ 
+ LIBRO QUINTO 
+ 
+ 
+ NORME FINALI 
+ 
+ 
+ ALLEGATO 2 
+ 
+ 
+ Norme di attuazione 
+ 
+ Titolo I - Registri - Orario di segreteria 
+ Titolo II - Fascicoli di parte e d'ufficio 
+ Titolo III - Ordine di fissazione dei ricorsi - Udienze 
+ Titolo IV - Processo amministrativo telematico 
+ Titolo V - Spese di giustizia 
+ 
+ ALLEGATO 3 
+ 
+ 
+ Norme transitorie 
+ 
+ Titolo I - Definizione dei ricorsi pendenti da piu' di cinque anni alla data di entrata in vigore del <ref eId="content__ref_23" href="/akn/it/act/decretoLegislativo/stato/2010-07-02/104/!main">codice del processo amministrativo</ref> 
+ Titolo II - Ulteriori disposizioni transitorie 
+ 
+ ALLEGATO 4 
+ 
+ 
+ Norme di coordinamento e abrogazioni 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ INDICE SISTEMATICO 
+ 
+ 
+ ALLEGATO 1 
+ 
+ 
+ <ref eId="content__ref_24" href="/akn/it/act/decretoLegislativo/stato/2010-07-02/104/!main">Codice del processo amministrativo</ref> 
+ 
+ 
+ LIBRO PRIMO 
+ 
+ 
+ DISPOSIZIONI GENERALI 
+ 
+ Titolo I - Principi e organi della giurisdizione amministrativa  Capo I - Principi generali 
+ Art. 1 - Effettivita' 
+ Art. 2 - Giusto processo 
+ Art. 3 - Dovere di motivazione e sinteticita' degli atti 
+ Capo II - Organi della giurisdizione amministrativa 
+ Art. 4 - Giurisdizione dei giudici amministrativi 
+ Art. 5 - Tribunali amministrativi regionali 
+ Art. 6 - Consiglio di Stato 
+ Capo III - Giurisdizione amministrativa 
+ Art. 7 - Giurisdizione amministrativa 
+ Art. 8 - Cognizione incidentale e questioni pregiudiziali  Art. 9 - Difetto di giurisdizione 
+ Art. 10 - Regolamento preventivo di giurisdizione 
+ Art. 11 - Decisione sulle questioni di giurisdizione 
+ Art. 12 - Rapporti con l'arbitrato 
+ Capo IV - Competenza 
+ Art. 13 - Competenza territoriale inderogabile 
+ Art. 14 - Competenza funzionale inderogabile 
+ Art. 15 - Rilievo dell'incompetenza e regolamento preventivo di competenza 
+ Art. 16 - Regime della competenza 
+ Capo V - Astensione e ricusazione 
+ Art. 17 - Astensione 
+ Art. 18 - Ricusazione 
+ Capo VI - Ausiliari del giudice 
+ Art. 19 - Consulente tecnico 
+ Art. 20 - Obbligo di assumere l'incarico e ricusazione del consulente 
+ Art. 21 - Commissario ad acta 
+ Titolo II - Parti e difensori 
+ Art. 22 - Patrocinio 
+ Art. 23 - Difesa personale delle parti 
+ Art. 24 - Procura alle liti 
+ Art. 25 - Domicilio 
+ Art. 26 - Spese di giudizio 
+ Titolo III - Azioni e domande 
+ Capo I - Contraddittorio e intervento 
+ Art. 27 - Contraddittorio 
+ Art. 28 - Intervento 
+ Capo II - Azioni di cognizione 
+ Art. 29 - Azione di annullamento 
+ Art. 30 - Azione di condanna 
+ Art. 31 - Azione avverso il silenzio e declaratoria di nullita' 
+ Art. 32 - Pluralita' delle domande e conversione delle azioni 
+ Titolo IV - Pronunce giurisdizionali 
+ Art. 33 - Provvedimenti del giudice 
+ Art. 34 - Sentenze di merito 
+ Art. 35 - Pronunce di rito 
+ Art. 36 - Pronunce interlocutorie 
+ Art. 37 - Errore scusabile 
+ Titolo V - Disposizioni di rinvio 
+ Art. 38 - Rinvio interno 
+ Art. 39 - Rinvio esterno 
+ 
+ LIBRO SECONDO 
+ 
+ 
+ PROCESSO AMMINISTRATIVO DI PRIMO GRADO 
+ 
+ Titolo I - Disposizioni generali 
+ Capo I - Ricorso 
+ Sezione I - Ricorso e costituzione delle parti 
+ Art. 40 - Contenuto del ricorso 
+ Art. 41 - Notificazione del ricorso e suoi destinatari 
+ Art. 42 - Ricorso incidentale e domanda riconvenzionale 
+ Art. 43 - Motivi aggiunti 
+ Art. 44 - Vizi del ricorso e della notificazione 
+ Art. 45 - Deposito del ricorso e degli altri atti processuali 
+ <ref eId="content__ref_25" href="/akn/it/act/costituzione/stato/1947-12-27/const/!main#art_46">Art. 46 - Costituzione</ref> delle parti intimate 
+ Art. 47 - Ripartizione delle controversie tra tribunali amministrativi regionali e sezioni staccate 
+ Art. 48 - Giudizio conseguente alla trasposizione del ricorso straordinario 
+ Art. 49 - Integrazione del contraddittorio 
+ Art. 50 - Intervento volontario in causa 
+ Art. 51 - Intervento per ordine del giudice 
+ Sezione II - Abbreviazione, proroga e sospensione dei termini 
+ Art. 52 - Termini e forme speciali di notificazione 
+ Art. 53 - Abbreviazione dei termini 
+ Art. 54 - Deposito tardivo di memorie e documenti e sospensione dei termini 
+ Titolo II - Procedimento cautelare 
+ Art. 55 - Misure cautelari collegiali 
+ Art. 56 - Misure cautelari monocratiche 
+ Art. 57 - Spese del procedimento cautelare 
+ Art. 58 - Revoca o modifica delle misure cautelari collegiali e riproposizione della domanda cautelare respinta 
+ Art. 59 - Esecuzione delle misure cautelari 
+ Art. 60 - Definizione del giudizio in esito all'udienza cautelare 
+ Art. 61 - Misure cautelari anteriori alla causa 
+ Art. 62 - Appello cautelare 
+ Titolo III - Mezzi di prova e attivita' istruttoria 
+ Capo I - Mezzi di prova 
+ Art. 63 - Mezzi di prova 
+ Capo II - Ammissione e assunzione delle prove 
+ Art. 64 - Disponibilita', onere e valutazione della prova  Art. 65 - Istruttoria presidenziale e collegiale 
+ Art. 66 - Verificazione 
+ Art. 67 - Consulenza tecnica d'ufficio 
+ Art. 68 - Termini e modalita' dell'istruttoria 
+ Art. 69 - Surrogazione del giudice delegato all'istruttoria 
+ Titolo IV - Riunione, discussione e decisione dei ricorsi 
+ Capo I - Riunione dei ricorsi 
+ Art. 70 - Riunione dei ricorsi 
+ Capo II - Discussione 
+ Art. 71 - Fissazione dell'udienza 
+ Art. 72 - Priorita' nella trattazione dei ricorsi vertenti su un'unica questione 
+ Art. 73 - Udienza di discussione 
+ Art. 74 - Sentenze in forma semplificata 
+ Capo III - Deliberazione 
+ Art. 75 - Deliberazione del collegio 
+ Art. 76 - Modalita' della votazione 
+ Titolo V - Incidenti nel processo 
+ Capo I - Incidente di falso 
+ Art. 77 - Querela di falso 
+ Art. 78 - Deposito della sentenza resa sulla querela di falso 
+ Capo II - Sospensione e interruzione del processo 
+ Art. 79 - Sospensione e interruzione del processo 
+ Art. 80 - Prosecuzione o riassunzione del processo sospeso o interrotto 
+ Titolo VI - Estinzione e improcedibilita' 
+ Art. 81 - Perenzione 
+ Art. 82 - Perenzione dei ricorsi ultraquinquennali 
+ Art. 83 - Effetti della perenzione 
+ Art. 84 - Rinuncia 
+ Art. 85 - Forma e rito per l'estinzione e per l'improcedibilita' 
+ Titolo VII - Correzione di errore materiale dei provvedimenti del giudice 
+ Art. 86 - Procedimento di correzione 
+ Titolo VIII - Udienze 
+ Art. 87 - Udienze pubbliche e procedimenti in camera di consiglio 
+ Titolo IX - Sentenza 
+ Art. 88 - Contenuto della sentenza 
+ Art. 89 - Pubblicazione e comunicazione della sentenza 
+ Art. 90 - Pubblicita' della sentenza 
+ 
+ LIBRO TERZO 
+ 
+ 
+ IMPUGNAZIONI 
+ 
+ Titolo I - Impugnazioni in generale 
+ Art. 91 - Mezzi di impugnazione 
+ Art. 92 - Termini per le impugnazioni 
+ Art. 93 - Luogo di notificazione dell'impugnazione 
+ Art. 94 - Deposito delle impugnazioni 
+ Art. 95 - Parti del giudizio di impugnazione 
+ Art. 96 - Impugnazioni avverso la medesima sentenza 
+ Art. 97 - Intervento nel giudizio di impugnazione 
+ Art. 98 - Misure cautelari 
+ Art. 99 - Deferimento all'adunanza plenaria 
+ Titolo II - Appello 
+ Art. 100 - Appellabilita' delle sentenze dei tribunali amministrativi regionali 
+ Art. 101 - Contenuto del ricorso in appello 
+ Art. 102 - Legittimazione a proporre l'appello 
+ Art. 103 - Riserva facoltativa di appello 
+ Art. 104 - Nuove domande ed eccezioni 
+ Art. 105 - Rimessione al primo giudice 
+ Titolo III - Revocazione 
+ Art. 106 - Casi di revocazione 
+ Art. 107 - Impugnazione della sentenza emessa nel giudizio di revocazione 
+ Titolo IV - Opposizione di terzo 
+ Art. 108 - Casi di opposizione di terzo 
+ Art. 109 - Competenza 
+ Titolo V - Ricorso per cassazione 
+ Art. 110 - Motivi di ricorso 
+ Art. 111 - Sospensione della sentenza 
+ 
+ LIBRO QUARTO 
+ 
+ 
+ OTTEMPERANZA E RITI SPECIALI 
+ 
+ Titolo I - Giudizio di ottemperanza 
+ Art. 112 - Disposizioni generali sul giudizio di ottemperanza 
+ Art. 113 - Giudice dell'ottemperanza 
+ Art. 114 - Procedimento 
+ Art. 115 - Titolo esecutivo e rilascio di estratto del provvedimento giurisdizionale con formula esecutiva 
+ Titolo II - Rito in materia di accesso ai documenti amministrativi 
+ Art. 116 - Rito in materia di accesso ai documenti amministrativi 
+ Titolo III - Tutela contro l'inerzia della pubblica amministrazione 
+ Art. 117 - Ricorsi avverso il silenzio 
+ Titolo IV - Procedimento di ingiunzione 
+ Art. 118 - Decreto ingiuntivo 
+ Titolo V - Riti abbreviati relativi a speciali controversie 
+ Art. 119 - Rito abbreviato comune a determinate materie 
+ Art. 120 - Disposizioni specifiche ai giudizi di cui all'articolo 119, comma 1, lettera a) 
+ Art. 121 - Inefficacia del contratto in caso di gravi violazioni 
+ Art. 122 - Inefficacia del contratto negli altri casi 
+ Art. 123 - Sanzioni alternative 
+ Art. 124 - Tutela in forma specifica e per equivalente 
+ Art. 125 - Ulteriori disposizioni processuali per le controversie relative a infrastrutture strategiche e alle procedure esecutive di progetti facenti parte del quadro strategico nazionale  Titolo VI - Contenzioso sulle operazioni elettorali 
+ Capo I - Disposizioni comuni al contenzioso elettorale 
+ Art. 126 - Ambito della giurisdizione sul contenzioso elettorale 
+ Art. 127 - Esenzione dagli oneri fiscali 
+ Art. 128 - Inammissibilita' del ricorso straordinario al Presidente della Repubblica 
+ Capo II - Tutela anticipata avverso gli atti di esclusione dai procedimenti elettorali preparatori per le elezioni comunali, provinciali e regionali 
+ Art. 129 - Giudizio avverso gli atti di esclusione dal procedimento preparatorio per le elezioni comunali, provinciali e regionali 
+ Capo III - Rito relativo alle operazioni elettorali di comuni, province, regioni e Parlamento europeo 
+ Art. 130 - Procedimento in primo grado in relazione alle operazioni elettorali di comuni, province, regioni e Parlamento europeo 
+ Art. 131 - Procedimento in appello in relazione alle operazioni elettorali di comuni, province e regioni 
+ Art. 132 - Procedimento in appello in relazione alle operazioni elettorali di comuni, province, regioni e del Parlamento europeo 
+ 
+ LIBRO QUINTO 
+ 
+ 
+ NORME FINALI 
+ 
+ Art. 133 - Materie di giurisdizione esclusiva 
+ Art. 134 - Materie di giurisdizione estesa al merito 
+ Art. 135 - Competenza funzionale inderogabile del Tribunale amministrativo regionale del Lazio, sede di Roma 
+ Art. 136 - Disposizioni sulle comunicazioni e sui depositi informatici 
+ Art. 137 - Norma finanziaria 
+ 
+ ALLEGATO 2 
+ 
+ 
+ Norme di attuazione 
+ 
+ Titolo I - Registri - Orario di segreteria 
+ Art. 1 - Registro generale dei ricorsi 
+ Art. 2 - Ruoli e registri particolari, collazione dei provvedimenti e forme di comunicazione 
+ Art. 3 - Registrazioni in forma automatizzata 
+ Art. 4 - Orario 
+ Titolo II - Fascicoli di parte e d'ufficio 
+ Art. 5 - Formazione e tenuta dei fascicoli di parte e d'ufficio. Surrogazione di copie agli originali mancanti e ricostituzione di atti 
+ Art. 6 - Ritiro e trasmissione dei fascicoli di parte e del fascicolo d'ufficio 
+ Art. 7 - Rilascio di copie 
+ Titolo III - Ordine di fissazione dei ricorsi - Udienze 
+ Art. 8 - Ordine di fissazione dei ricorsi 
+ Art. 9 - Calendario delle udienze 
+ Art. 10 - Toghe e divise 
+ Art. 11 - Direzione dell'udienza 
+ Art. 12 - Polizia dell'udienza 
+ Titolo IV - Processo amministrativo telematico 
+ Art. 13 - Processo telematico 
+ Titolo V - Spese di giustizia 
+ Art. 14 - Commissione per l'ammissione al patrocinio a spese dello Stato 
+ Art. 15 - Devoluzione del gettito delle sanzioni pecuniarie 
+ Art. 16 - Misure straordinarie per la riduzione dell'arretrato e per l'incentivazione della produttivita' 
+ 
+ ALLEGATO 3 
+ 
+ 
+ Norme transitorie 
+ 
+ Titolo I - Definizione dei ricorsi pendenti da piu' di cinque anni alla data di entrata in vigore del <ref eId="content__ref_26" href="/akn/it/act/decretoLegislativo/stato/2010-07-02/104/!main#art_1">codice del processo amministrativo 
+ Art. 1</ref> - Nuova istanza di fissazione d'udienza 
+ Titolo II - Ulteriori disposizioni transitorie 
+ Art. 2 - Ultrattivita' della disciplina previgente 
+ Art. 3 - Disposizione particolare per il giudizio di appello 
+ 
+ ALLEGATO 4 
+ 
+ 
+ Norme di coordinamento e abrogazioni 
+ 
+ Art. 1 - Norme di coordinamento e abrogazioni in materia di elezioni politiche e del Parlamento europeo 
+ Art. 2 - Norme di coordinamento e abrogazioni in materia di elezioni amministrative 
+ Art. 3 - Ulteriori norme di coordinamento 
+ Art. 4 - Ulteriori abrogazioni 
+</p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="Allegato 1 Codice del processo amministrativo-art. 1">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> 
+ ALLEGATO 1 
+ 
+ 
+ <ref eId="content__ref_27" href="/akn/it/act/decretoLegislativo/stato/2010-07-02/104/!main#art_1">Codice del processo amministrativo 
+ 
+ Art. 1</ref> 
+ 
+ 
+ Effettivita' 
+ 
+ 1. La giurisdizione amministrativa assicura una tutela piena ed effettiva secondo i principi della Costituzione e del diritto europeo. 
+</p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="Allegato 1 Codice del processo amministrativo-art. 3">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 3 
+ 
+ 
+ Dovere di motivazione e sinteticita' degli atti 
+ 
+ 1. Ogni provvedimento decisorio del giudice e' motivato. 
+ 2. Il giudice e le parti redigono gli atti in maniera chiara e sintetica <ins eId="ins_1">((, secondo quanto disposto dalle norme di attuazione))</ins>. 
+</p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="Allegato 2 Norme di attuazione-art. 1">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> ALLEGATO 2 
+ 
+ 
+ Norme di attuazione 
+ Art. 1 
+ 
+ 
+ Registro generale dei ricorsi 
+ 
+ 1. Presso ciascun ufficio giudiziario e' tenuto il registro di presentazione dei ricorsi, diviso per colonne, nel quale sono annotate tutte le informazioni occorrenti per accertare esattamente la presentazione del ricorso, del ricorso incidentale, della domanda riconvenzionale, dei motivi aggiunti, della domanda di intervento, degli atti e documenti prodotti, nonche' le notificazioni effettuate, l'esecuzione del pagamento del contributo unificato, l'indicazione dei mezzi istruttori disposti o compiuti e i provvedimenti adottati , la notizia delle impugnazioni proposte avverso i provvedimenti del giudice e il relativo esito. La proposizione dell'impugnazione e' registrata quando la segreteria del giudice ne riceve notizia ai sensi dell'articolo 6, comma 2, dell'allegato 2, ovvero ai sensi degli articoli 123 e 137-bis delle disposizioni di attuazione al <ref eId="content__ref_260" href="/akn/it/act/codice.procedura.civile/stato/1940-10-28/1443/!main">codice di procedura civile</ref>. La segreteria del giudice a cui l'impugnazione e' proposta trasmette senza ritardo copia del provvedimento giurisdizionale che definisce il giudizio di impugnazione. (44) <ins eId="ins_81">((45))</ins> 
+ 2. I ricorsi sono iscritti giornalmente secondo l'ordine di presentazione. 
+ 3. Il registro e' vistato e firmato in ciascun foglio dal segretariato, con l'indicazione in fine del numero dei fogli di cui il registro si compone. 
+ 4. Il registro e' chiuso ogni giorno con l'apposizione della firma di un addetto al segretariato generale. 
+ 
+</p>
+                            </content>
+                        </paragraph>
+                        <paragraph>
+                            <content>
+                                <p>---------------</p>
+                                <p>AGGIORNAMENTO (44)</p>
+                                <p>
+ Il <ref eId="261" href="/akn/it/act/decretoLegislativo/stato/2022-10-10/149/!main">D.Lgs. 10 ottobre 2022, n. 149</ref> ha disposto (con l'art. 35, comma 1) che "Le disposizioni del presente decreto, salvo che non sia diversamente disposto, hanno effetto a decorrere dal 30 giugno 2023 e si applicano ai procedimenti instaurati successivamente a tale data.
+Ai procedimenti pendenti alla data del 30 giugno 2023 si applicano le disposizioni anteriormente vigenti". </p>
+                                <p>---------------</p>
+                                <p>AGGIORNAMENTO (45)</p>
+                                <p>
+ Il <ref eId="262" href="/akn/it/act/decretoLegislativo/stato/2022-10-10/149/!main">D.Lgs. 10 ottobre 2022, n. 149</ref>, come modificato dalla <ref eId="263" href="/akn/it/act/legge/stato/2022-12-29/197/!main">L. 29 dicembre 2022, n. 197</ref>, ha disposto (con l'art. 35, comma 1) che "Le disposizioni del presente decreto, salvo che non sia diversamente disposto, hanno effetto a decorrere dal 28 febbraio 2023 e si applicano ai procedimenti instaurati successivamente a tale data. Ai procedimenti pendenti alla data del 28 febbraio 2023 si applicano le disposizioni anteriormente vigenti". </p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            <attachment>
+                <doc name="Allegato 2 Norme di attuazione-art. 3">
+                    <mainBody>
+                        <paragraph>
+                            <content>
+                                <p> Art. 3 
+ 
+ 
+ Registrazioni in forma automatizzata 
+ 
+ 1. Le registrazioni di cui agli articoli 1 e 2 <ins eId="ins_83">((sono eseguite))</ins> in forma automatizzata secondo quanto previsto dal <ref eId="content__ref_274" href="/akn/it/act/decreto/presidente.consiglio/1999-01-08/52/!main">decreto del Presidente del Consiglio dei Ministri 8 gennaio 1999, n. 52</ref>, e dalla ulteriore normativa applicabile. <ins eId="ins_84">((21))</ins> 
+ 2. Il segretario, ove richiesto, rilascia all'interessato dichiarazione delle registrazioni effettuate. 
+ 
+</p>
+                            </content>
+                        </paragraph>
+                        <paragraph>
+                            <content>
+                                <p>-------------</p>
+                                <p>AGGIORNAMENTO (21)</p>
+                                <p>
+ Il <ref eId="275" href="/akn/it/act/decretoLegge/stato/2016-08-31/168/!main">D.L. 31 agosto 2016, n. 168</ref>, convertito con modificazioni dalla <ref eId="276" href="/akn/it/act/legge/stato/2016-10-25/197/!main">L. 25 ottobre 2016, n. 197</ref>, ha disposto (con l'art. 7, comma 2, alinea) che la presente modifica decorre dal 1 gennaio 2017. 
+ Ha inoltre disposto (con l'art. 7, comma 3) che la presente modifica ha efficacia con riguardo ai giudizi introdotti con i ricorsi depositati, in primo o in secondo grado, a far data dal 1° gennaio 2017; ai ricorsi depositati anteriormente a tale data, continuano ad applicarsi, fino all'esaurimento del grado di giudizio nel quale sono pendenti alla data stessa e comunque non oltre il 1° gennaio 2018, le norme vigenti alla data di entrata in vigore del medesimo <ref eId="277" href="/akn/it/act/decretoLegge/stato/2016-08-31/168/!main">D.L. 31 agosto 2016, n. 168</ref>. </p>
+                            </content>
+                        </paragraph>
+                    </mainBody>
+                </doc>
+            </attachment>
+            </attachments>
+    </act>
+</akomaNtoso>
