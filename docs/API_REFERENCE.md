@@ -227,7 +227,7 @@ Errore per file XML non trovato.
 
 ### `ActMismatchError`
 
-Normattiva ha restituito un atto diverso da quello richiesto (stesso numero e anno, ma altro tipo o altra data). Attributi: `requested`, `received` (le due URN) e `title` (titolo dell'atto ricevuto).
+Normattiva ha restituito un atto diverso da quello richiesto (stesso numero e anno, ma altro tipo, altra data o, se la richiesta indica solo l'anno, altra autorità). Attributi: `requested`, `received` (le due URN) e `title` (titolo dell'atto ricevuto).
 
 ### `ConversionError`
 

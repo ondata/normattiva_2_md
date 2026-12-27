@@ -103,7 +103,7 @@ class ActMismatchError(Normattiva2MDError):
             f"Richiesto {requested}, ma Normattiva ha restituito {received}"
             + (f' ("{title}")' if title else "")
             + ". L'atto richiesto potrebbe non essere su Normattiva, oppure "
-            "l'URN potrebbe avere tipo o data sbagliati"
+            "l'URN potrebbe avere autorità, tipo o data sbagliati"
         )
 
 

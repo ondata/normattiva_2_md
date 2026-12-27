@@ -66,11 +66,19 @@ def parse_act_urn(text):
 
 
 def _is_same_act(requested, received):
-    """Confronta tipo, data e numero, limitandosi alle parti presenti in entrambe."""
+    """Confronta le parti dell'URN presenti in entrambe."""
     if requested.number and received.number and requested.number != received.number:
         return False
     # Con il solo anno nella richiesta basta che coincida l'anno
     if received.date and not received.date.startswith(requested.date):
+        return False
+    # Senza il giorno, numero e anno non bastano: ogni ministero numera i propri
+    # decreti. "stato" è generico, e un decreto può avere più ministeri
+    if (
+        len(requested.date) < 10
+        and requested.authority != "stato"
+        and not set(requested.authority.split(";")) & set(received.authority.split(";"))
+    ):
         return False
     if requested.type == received.type:
         return True

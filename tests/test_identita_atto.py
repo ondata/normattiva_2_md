@@ -122,7 +122,7 @@ class TestCli(unittest.TestCase):
 
     def test_autorita_diversa_avvisa_anche_con_quiet(self):
         code, stdout, stderr = self.run_cli(
-            "urn:nir:ministero.dell.interno:decreto:2013;55", "dm_55_2013", "-q"
+            "urn:nir:ministero.dell.interno:decreto:2013-04-03;55", "dm_55_2013", "-q"
         )
         self.assertEqual(code, 0)
         self.assertIn("# Art. ", stdout)
@@ -269,8 +269,13 @@ class TestConfronto(unittest.TestCase):
             ("stato:codice.civile:1942-03-16;262", self.CIVILE),
             ("stato:codice.civile:1942;262", self.CIVILE),
             ("stato:testo.unico:2000-12-28;445", self.DPR),
-            ("ministero.dell.interno:decreto:2013;55", self.MEF),
+            ("ministero.dell.interno:decreto:2013-04-03;55", self.MEF),
             ("stato:decreto.ministeriale:2013-04-03;55", self.MEF),
+            ("stato:decreto.ministeriale:2013;55", self.MEF),
+            (
+                "ministero.salute;ministero.economia.finanze:decreto:2015;70",
+                "ministero.salute:decreto:2015-04-02;70",
+            ),
             (
                 "stato:decreto.luogotenenziale:1945-04-12;222",
                 "stato:decreto.legislativo.luogotenenziale:1945-04-12;222",
@@ -293,6 +298,7 @@ class TestConfronto(unittest.TestCase):
                 "presidente.consiglio.ministri:decreto:2021-09-02;178",
                 "stato:legge:2021-11-23;178",
             ),
+            ("ministero.dell.interno:decreto:2013;55", self.MEF),
             ("stato:legge:1990-08-08;241", self.L241),
             ("stato:legge:1990-08-07;242", self.L241),
         ]:

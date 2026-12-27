@@ -261,7 +261,9 @@ normattiva2md "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:legge:2022;5
 
 Se l'URN richiesta non esiste, Normattiva può rispondere con un altro atto che ha lo stesso numero e lo stesso anno. Dopo il download `normattiva2md` confronta tipo, data e numero dell'URN richiesta con quelli dichiarati nell'XML: se non coincidono non scrive il file, mostra su stderr le due URN e il titolo dell'atto ricevuto ed esce con codice 1.
 
-Se cambia solo il nome dell'autorità, o se data e numero coincidono ma il tipo ha un altro nome (per esempio `codice.civile` e `regio.decreto`), la conversione prosegue con un avviso su stderr, mostrato anche con `--quiet`. Con `--with-references` un atto citato che non corrisponde viene contato fra quelli non scaricati.
+Se l'URN richiesta indica solo l'anno, deve coincidere anche l'autorità: ogni ministero numera i propri decreti, quindi `ministero.dell.interno:decreto:2013;55` non può essere il D.M. 55/2013 dell'Economia.
+
+Se cambia solo il nome dell'autorità ma la data è completa, o se data e numero coincidono ma il tipo ha un altro nome (per esempio `codice.civile` e `regio.decreto`), la conversione prosegue con un avviso su stderr, mostrato anche con `--quiet`. Con `--with-references` un atto citato che non corrisponde viene contato fra quelli non scaricati.
 
 ### Metodo 2: Da file XML locale
 
