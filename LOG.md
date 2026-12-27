@@ -4,6 +4,11 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-27
 
+### Fix: articoli con estensione nell'URL
+
+- `~art16bis` produceva un file con la sola intestazione ed exit 0: si cercava `art_16bis`, ma l'eId di Normattiva è `art_16-bis`. Difetto precedente alla v2.1.16; `--art 16bis` funzionava
+- `~art14undecies` e "art. 14-undecies" nella ricerca venivano letti come articolo 14
+
 ### Fix ricerca: scelta automatica solo con una conferma
 
 - `--search "legge stanca" --auto-select` convertiva un atto estraneo con exit 0. Per questa query Exa, col filtro su normattiva.it, non restituisce la L. 4/2004; il ripiego sul web aperto partiva solo senza nessun URL di atto, e il punteggio premiava posizione e parole generiche ("legge")

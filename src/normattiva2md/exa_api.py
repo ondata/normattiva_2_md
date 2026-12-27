@@ -160,7 +160,8 @@ def lookup_normattiva_url(
         # Riconosce: "articolo 7", "art 7", "art. 7", "articolo 16-bis", etc.
         article_match = re.search(
             r"\b(?:articolo|art\.?|art)\s+(\d+(?:[\s-]*(?:bis|ter|quater|quinquies"
-            r"|sexies|septies|octies|novies|decies|vices|tricies|quadragies))?)\b",
+            r"|sexies|septies|octies|novies|[a-z]*decies|vices|tricies"
+            r"|quadragies))?)\b",
             query_lower,
             re.IGNORECASE,
         )
