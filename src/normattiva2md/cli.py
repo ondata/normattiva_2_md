@@ -385,7 +385,11 @@ def main():
     parser.add_argument(
         "--auto-select",
         action="store_true",
-        help="Sceglie da solo l'atto trovato dalla ricerca, solo se confermato; altrimenti elenca i candidati ed esce con 1 (default: selezione interattiva; ignorato con --debug-search)",
+        help=(
+            "Sceglie da solo l'atto trovato dalla ricerca, solo se confermato; "
+            "altrimenti elenca i candidati ed esce con 1 (default: selezione "
+            "interattiva; ignorato con --debug-search)"
+        ),
     )
     parser.add_argument(
         "--validate",

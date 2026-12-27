@@ -69,7 +69,8 @@ def _exa_search(
 def _print_missing_key():
     print("❌ Exa API key non configurata", file=sys.stderr)
     print(
-        "   Configura con: --exa-api-key 'your-api-key' oppure export EXA_API_KEY='your-api-key'",
+        "   Configura con: --exa-api-key 'your-api-key' "
+        "oppure export EXA_API_KEY='your-api-key'",
         file=sys.stderr,
     )
     print("   Registrati su: https://exa.ai", file=sys.stderr)
@@ -156,14 +157,15 @@ def lookup_normattiva_url(
 
         query_lower = search_query.lower()
 
-        # Riconosce: "articolo 7", "art 7", "art. 7", "articolo 16bis", etc.
+        # Riconosce: "articolo 7", "art 7", "art. 7", "articolo 16-bis", etc.
         article_match = re.search(
-            r"\b(?:articolo|art\.?|art)\s+(\d+(?:\s*(?:bis|ter|quater|quinquies|sexies|septies|octies|novies|decies|vices|tricies|quadragies))?)\b",
+            r"\b(?:articolo|art\.?|art)\s+(\d+(?:[\s-]*(?:bis|ter|quater|quinquies"
+            r"|sexies|septies|octies|novies|decies|vices|tricies|quadragies))?)\b",
             query_lower,
             re.IGNORECASE,
         )
         requested_article = (
-            article_match.group(1).replace(" ", "") if article_match else None
+            re.sub(r"[\s-]", "", article_match.group(1)) if article_match else None
         )
 
         # L'articolo confonde la ricerca dell'atto: "art 7 legge 241/1990"
@@ -323,7 +325,8 @@ def lookup_normattiva_url(
         # Mostra i risultati e chiedi all'utente di scegliere
         print(f"🔍 Risultati trovati per: {search_query}", file=sys.stderr)
         print(
-            f"Seleziona il numero del risultato desiderato (1-{len(valid_results)}), o 0 per annullare:",
+            "Seleziona il numero del risultato desiderato "
+            f"(1-{len(valid_results)}), o 0 per annullare:",
             file=sys.stderr,
         )
         for i, result in enumerate(valid_results, 1):

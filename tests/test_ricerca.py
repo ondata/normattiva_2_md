@@ -212,10 +212,38 @@ class RicercaTest(unittest.TestCase):
                     self.assertIsNone(result)
                     convert.assert_not_called()
 
+    def test_articolo_con_estensione(self):
+        for query in ("art. 7-bis legge 241/1990", "art. 7 bis legge 241/1990"):
+            with self.subTest(query):
+                self.assertEqual(
+                    self.search(query, "legge_241_1990", key=None),
+                    URN + "legge:1990-08-07;241~art7bis",
+                )
+
+    def test_search_and_convert_estremi_senza_chiave(self):
+        """Gli estremi bastano; l'articolo della query vale se non è un argomento"""
+        for query, article, expected in (
+            ("legge 241/1990", None, None),
+            ("art. 7 legge 241/1990", None, "7"),
+            ("art. 7 legge 241/1990", "3", "3"),
+        ):
+            with self.subTest(query, article=article), mock.patch(
+                "normattiva2md.api.load_env_file"
+            ), mock.patch.dict(os.environ, {}, clear=True), mock.patch.object(
+                Converter, "convert_url", return_value="ok"
+            ) as convert, mock.patch(
+                "requests.post", side_effect=fake_post("legge_241_1990", [])
+            ):
+                result = Converter().search_and_convert(query, article=article)
+                self.assertEqual(result, "ok")
+                self.assertEqual(convert.call_args.kwargs["article"], expected)
+
     def test_search_and_convert_senza_chiave(self):
         with mock.patch("normattiva2md.api.load_env_file"), mock.patch.dict(
             os.environ, {}, clear=True
-        ), self.assertRaises(APIKeyError):
+        ), mock.patch(
+            "requests.post", side_effect=fake_post("legge_stanca", [])
+        ), contextlib.redirect_stderr(io.StringIO()), self.assertRaises(APIKeyError):
             Converter().search_and_convert("legge stanca")
 
 

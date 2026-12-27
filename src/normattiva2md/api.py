@@ -602,7 +602,7 @@ class Converter:
 
         Args:
             query: Query di ricerca
-            article: Articolo specifico da estrarre
+            article: Articolo specifico da estrarre (default: quello nella query)
             with_urls: Genera link markdown
             use_best: Senza effetto, mantenuto per compatibilità
 
@@ -611,7 +611,8 @@ class Converter:
             o se la scelta non è sicura (candidati su stderr)
 
         Raises:
-            APIKeyError: API key non configurata
+            APIKeyError: API key non configurata, e la query non contiene gli
+                estremi di un atto (es. "legge 241/1990")
 
         Examples:
             >>> conv = Converter(exa_api_key="...")
@@ -619,14 +620,17 @@ class Converter:
             >>> result.save("legge_stanca.md")
         """
         load_env_file()
-        if not (self.exa_api_key or os.getenv("EXA_API_KEY")):
-            raise APIKeyError(
-                "Exa API key non configurata. "
-                "Configura con: export EXA_API_KEY='your-key'"
-            )
-
         url = lookup_normattiva_url(query, exa_api_key=self.exa_api_key)
         if not url:
+            if not (self.exa_api_key or os.getenv("EXA_API_KEY")):
+                raise APIKeyError(
+                    "Exa API key non configurata. "
+                    "Configura con: export EXA_API_KEY='your-key'"
+                )
             return None
+
+        # convert_url non legge ~artN dall'URL
+        if not article and "~art" in url:
+            article = url.split("~art")[1]
 
         return self.convert_url(url, article=article, with_urls=with_urls)
