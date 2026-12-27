@@ -12,6 +12,8 @@ from unittest import mock
 import test_identita_atto as base
 from normattiva2md import convert_url, convert_xml, multi_document
 from normattiva2md.akoma_utils import parse_annex_reference, parse_article_reference
+from normattiva2md.constants import AKN_NAMESPACE
+from normattiva2md.markdown_converter import process_attachment
 from normattiva2md.validation import StructureComparer
 from normattiva2md.xml_parser import construct_article_eid
 
@@ -136,6 +138,65 @@ class TestCliAllegati(base.CliTestCase):
         code, stdout, _ = self.run_argv(xml, "--art", "314/2")
         self.assertEqual(code, 0)
         self.assertIn("### Art. 314/2.", stdout)
+
+
+class TestTitoli(unittest.TestCase):
+    """Titoli degli articoli negli allegati (testi reali, accorciati)"""
+
+    def convert(self, name, text):
+        ns = AKN_NAMESPACE["akn"]
+        attachment = ET.fromstring(
+            f'<attachment xmlns="{ns}"><doc><mainBody><paragraph><content><p/>'
+            "</content></paragraph></mainBody></doc></attachment>"
+        )
+        attachment.find("akn:doc", AKN_NAMESPACE).set("name", name)
+        attachment.find(".//akn:p", AKN_NAMESPACE).text = text
+        return "".join(process_attachment(attachment, AKN_NAMESPACE))
+
+    def test_titoli(self):
+        for name, text, atteso in (
+            (
+                "Codice Penale-art. 519",
+                "Codice Penale-art. 519 ((ARTICOLO ABROGATO DALLA L. 66/1996))",
+                "### Art. 519. ((ARTICOLO ABROGATO DALLA L. 66/1996))\n\n",
+            ),
+            (
+                "CODICE DI PROCEDURA CIVILE-art. 149 bis",
+                "149-bis. (Notificazione a mezzo PEC). L'ufficiale giudiziario",
+                "### Art. 149-bis. (Notificazione a mezzo PEC)\n\n"
+                "L'ufficiale giudiziario\n\n",
+            ),
+            (
+                "Codice Penale-art. 35 bis",
+                "Art. 35 bis. (Sospensione dagli uffici). La sospensione",
+                "### Art. 35 bis. (Sospensione dagli uffici)\n\nLa sospensione\n\n",
+            ),
+            (
+                "Disposizioni transitorie-art. 223 viciesbis",
+                "Art. 223-vicies bis. ((Qualora la fattispecie",
+                "### Art. 223-vicies bis.\n\n((Qualora la fattispecie\n\n",
+            ),
+            (
+                "Testo unico-art. 61",
+                "Art. 61. Art. 60 T. U. 1926). L'autorita' locale",
+                "### Art. 61.\n\nArt. 60 T. U. 1926). L'autorita' locale\n\n",
+            ),
+            # Il testo di Normattiva prevale sul nome dell'allegato
+            (
+                "Codice Penale-art. 609 novies",
+                "Art. 609-nonies. (Pene accessorie). La condanna",
+                "### Art. 609-nonies. (Pene accessorie)\n\nLa condanna\n\n",
+            ),
+        ):
+            with self.subTest(name):
+                markdown = self.convert(name, text).replace(" \n", "\n")
+                self.assertEqual(markdown, atteso)
+
+    def test_indice_senza_titoli_di_articolo(self):
+        text = "INDICE GENERALE " + "Allegato - Codice del processo " * 4
+        markdown = self.convert("Indice generale", text + "Art. 1. Giurisdizione")
+        self.assertNotIn("# Art.", markdown)
+        self.assertIn("Art. 1. Giurisdizione", markdown)
 
 
 class TestValidate(base.CliTestCase):
