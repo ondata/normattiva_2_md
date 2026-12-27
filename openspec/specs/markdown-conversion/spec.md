@@ -172,17 +172,29 @@ The conversion process SHALL support filtering XML content to a specific article
 
 #### Scenario: Handle Article Extensions in eId
 - **WHEN** filtering article with extension (e.g., `--art 16bis`)
-- **THEN** system SHALL construct eId as `art_16bis` (no hyphen)
+- **THEN** system SHALL construct eId as `art_16-bis` (hyphen before the extension, as in Normattiva XML)
 - **AND** search XML using constructed eId format
 - **AND** support common extensions: bis, ter, quater, quinquies, sexies, septies, octies, novies, decies, vices, tricies, quadragies
 - **AND** case-insensitive matching for extensions
 
 #### Scenario: Empty Result for Missing Article
 - **WHEN** requested article is not found in XML
-- **THEN** markdown body SHALL be empty (only metadata/frontmatter)
-- **AND** warning SHALL be printed to stderr
-- **AND** conversion SHALL complete successfully
-- **AND** output file SHALL be created with metadata only
+- **THEN** conversion SHALL fail with an error on stderr, even in quiet mode
+- **AND** output file SHALL NOT be created
+- **AND** an existing output file SHALL NOT be modified
+
+#### Scenario: Article in the Attachment Given by the URN
+- **WHEN** the URN contains an attachment number (e.g., `;262:2~art1`)
+- **THEN** only the N-th attachment group, in document order, SHALL be searched
+- **AND** if the article is not there the conversion SHALL fail, listing the attachments that contain it
+
+#### Scenario: Article Requested without an Attachment Number
+- **WHEN** the article is in the body of the act
+- **THEN** the body article SHALL be extracted, with a warning if attachments contain the same number
+- **WHEN** the article is only in one attachment
+- **THEN** it SHALL be extracted, reporting the attachment on stderr
+- **WHEN** the article is in several attachments and not in the body
+- **THEN** the conversion SHALL fail, listing the alternatives
 
 #### Scenario: Integration with Existing Features
 - **WHEN** article filter is combined with `--with-urls`
