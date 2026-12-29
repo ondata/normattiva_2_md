@@ -4,7 +4,7 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2026-12-29
 
-### Fix: rubriche modificate tagliate nei titoli degli allegati
+### Fix v2.1.23: rubriche modificate tagliate nei titoli degli allegati
 
 - Negli articoli dei codici una rubrica modificata, `(( (Rubrica). ))`, finiva tagliata nel titolo e `)).` apriva il testo. Lo stesso con la modifica dentro la rubrica, `(Uso degli ((aeroporti)) privati)`. Ora le parentesi si chiudono in coppia: 769 titoli corretti in otto atti provati, con le stesse parole di prima
 - Un articolo senza rubrica che inizia con "((" e contiene una parentesi non viene più spezzato (art. 1469-ter c.c.)
