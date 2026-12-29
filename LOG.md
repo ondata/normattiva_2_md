@@ -2,6 +2,13 @@
 
 Questo file documenta gli avanzamenti significativi e le decisioni chiave del progetto `normattiva_2_md`.
 
+## 2026-12-29
+
+### Fix: rubriche modificate tagliate nei titoli degli allegati
+
+- Negli articoli dei codici una rubrica modificata, `(( (Rubrica). ))`, finiva tagliata nel titolo e `)).` apriva il testo. Lo stesso con la modifica dentro la rubrica, `(Uso degli ((aeroporti)) privati)`. Ora le parentesi si chiudono in coppia: 769 titoli corretti in otto atti provati, con le stesse parole di prima
+- Un articolo senza rubrica che inizia con "((" e contiene una parentesi non viene più spezzato (art. 1469-ter c.c.)
+
 ## 2026-12-27
 
 ### Fix v2.1.22: tabelle perse e allegati senza nome

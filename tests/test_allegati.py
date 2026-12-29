@@ -186,6 +186,63 @@ class TestTitoli(unittest.TestCase):
                 "Art. 61. Art. 60 T. U. 1926). L'autorita' locale",
                 "### Art. 61.\n\nArt. 60 T. U. 1926). L'autorita' locale\n\n",
             ),
+            # Rubrica modificata, fra doppie parentesi: le forme trovate nei codici
+            (
+                "Codice della navigazione-art. 116 bis",
+                "Art. 116-bis. (( (Consulente chimico di porto).)). ((L'attivita'))",
+                "### Art. 116-bis. (( (Consulente chimico di porto).))\n\n"
+                "((L'attivita'))\n\n",
+            ),
+            (
+                "CODICE CIVILE-art. 2635 quater",
+                "Art. 2635-quater. (( (Disposizioni patrimoniali). )). ((In deroga))",
+                "### Art. 2635-quater. (( (Disposizioni patrimoniali). ))\n\n"
+                "((In deroga))\n\n",
+            ),
+            (
+                "CODICE CIVILE-art. 392",
+                "Art. 392. (( (Curatore dell'emancipato).)) ((Curatore del minore))",
+                "### Art. 392. (( (Curatore dell'emancipato).))\n\n"
+                "((Curatore del minore))\n\n",
+            ),
+            (
+                "CODICE DI PROCEDURA CIVILE-art. 149 bis",
+                "149-bis. (( (Notificazione). )) ((Se non e' vietato))",
+                "### Art. 149-bis. (( (Notificazione). ))\n\n"
+                "((Se non e' vietato))\n\n",
+            ),
+            # Modifica dentro la rubrica
+            (
+                "Codice della navigazione-art. 1191",
+                "Art. 1191. (Ampliamento di ((aeroporti))). Chiunque amplia",
+                "### Art. 1191. (Ampliamento di ((aeroporti)))\n\n"
+                "Chiunque amplia\n\n",
+            ),
+            (
+                "Codice del processo amministrativo-art. 120",
+                "Art. 120 (( (Giudizi di cui alla lettera a)) )) ((1. Gli atti))",
+                "### Art. 120 (( (Giudizi di cui alla lettera a)) ))\n\n"
+                "((1. Gli atti))\n\n",
+            ),
+            (
+                "CODICE DI PROCEDURA CIVILE-art. 807",
+                "Art. 807. ((Compromesso).)) ((Il compromesso deve))",
+                "### Art. 807. ((Compromesso).))\n\n((Il compromesso deve))\n\n",
+            ),
+            # La modifica prosegue nel testo
+            (
+                "Codice Penale-art. 639 ter",
+                "Art. 639-ter. (( (Circostanze attenuanti). Le pene sono diminuite))",
+                "### Art. 639-ter. (( (Circostanze attenuanti)\n\n"
+                "Le pene sono diminuite))\n\n",
+            ),
+            # Senza rubrica: la parentesi è nel testo
+            (
+                "CODICE CIVILE-art. 1469 ter",
+                "Art. 1469-ter. ((Il D.Lgs. 206 ha disposto (con l'art. 142) che))",
+                "### Art. 1469-ter.\n\n"
+                "((Il D.Lgs. 206 ha disposto (con l'art. 142) che))\n\n",
+            ),
             # Il testo di Normattiva prevale sul nome dell'allegato
             (
                 "Codice Penale-art. 609 novies",
@@ -196,6 +253,16 @@ class TestTitoli(unittest.TestCase):
             with self.subTest(name):
                 markdown = self.convert(name, text).replace(" \n", "\n")
                 self.assertEqual(markdown, atteso)
+
+    def test_rubrica_modificata_nel_primo_articolo(self):
+        """Il primo articolo del gruppo ha davanti il titolo dell'allegato"""
+        markdown = self.convert(
+            "CODICE-art. 1", "CODICE DI PROVA Art. 1. (( (Oggetto). )) ((Il codice))"
+        )
+        self.assertEqual(
+            markdown,
+            "## CODICE DI PROVA\n\n### Art. 1. (( (Oggetto). ))\n\n((Il codice))\n\n",
+        )
 
     def test_indice_senza_titoli_di_articolo(self):
         text = "INDICE GENERALE " + "Allegato - Codice del processo " * 4
