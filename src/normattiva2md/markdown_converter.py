@@ -614,6 +614,19 @@ def process_part(part_element, ns, cross_references=None, no_notes=False):
 
     return part_fragments
 
+# Rubrica di un articolo negli allegati, con le parentesi chiuse in coppia.
+# Fra "((" e "))" ci sono le modifiche: tutta la rubrica o solo una parte
+_NESTED = r"(?:[^()]|\((?:[^()]|\([^()]*\))*\))*"
+HEADING_TEXT = "|".join(
+    (
+        rf"\(\(\s*\({_NESTED}\)[.\s]*(?:\)[.\s]*)?\)\)",  # (( (Rubrica). ))
+        r"\(\([^()]*(?:\)\.)?\)\)",  # ((Rubrica.))
+        rf"\((?!\(){_NESTED}\)",  # (Rubrica), (Uso degli ((aeroporti)) privati)
+        r"\(\(\s*\([^()]*\)",  # (( (Rubrica). Testo: la modifica prosegue
+    )
+)
+
+
 def _heading_from_name(attachment_element, raw_text, ns):
     """
     Ricava il titolo dal nome dell'allegato, se il testo non inizia con "Art.".
@@ -638,7 +651,7 @@ def _heading_from_name(attachment_element, raw_text, ns):
     number = r"[\s-]+".join(re.escape(part) for part in re.split(r"[\s-]+", article))
     match = re.match(
         rf"(?:{re.escape(name)}|{number})(?![\w-])\.?\s*"
-        r"(\(\([^)]*\)\)|\([^)]*\))?",
+        rf"({HEADING_TEXT})?",
         raw_text,
     )
     if not match:
@@ -674,7 +687,7 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                 # "Art. 35 bis.", "Art. 223-vicies bis."
                 r"(Art\.?\s*\d+(?:-\w+)?(?:\s+(?:semel|bis|ter|quater)\b)?"
                 r"(?:[./]\d+)?\.?\s*"
-                r"(\(\([^)]*\)\)|\([^)]*\))?)",
+                rf"({HEADING_TEXT})?)",
                 raw_text,
             )
             if match:
@@ -753,7 +766,7 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                 if text:
                     art_match = re.match(
                         r"^Art\.?\s*(?P<num>\d+[A-Za-z-]*(?:[./]\d+)?)\.?\s*"
-                        r"(?P<title>\([^)]*\))?\s*(?P<body>.*)$",
+                        rf"(?P<title>{HEADING_TEXT})?\s*(?P<body>.*)$",
                         text,
                     )
                     # Dopo il titolo dell'articolo, "Art. 60 T.U. 1926" è un richiamo
@@ -763,12 +776,6 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                         body = art_match.group("body").lstrip()
                         if body.startswith("."):
                             body = body[1:].lstrip()
-                        if body.startswith("))"):
-                            body = body[2:].lstrip()
-                        if title:
-                            title = re.sub(r"\s+", " ", title).strip()
-                            title = title.replace("(( ", "((").replace("( (", "((")
-                            title = title.replace(") )", "))")
                         heading = f"Art. {num}."
                         if title:
                             heading = f"{heading} {title}"
