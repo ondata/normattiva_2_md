@@ -737,6 +737,22 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                     text = text[:table_start.start()]
 
                 heading_removed = False
+                # Con --with-urls il titolo puo' essere un link, per esempio
+                # "[CODICE CIVILE Art. 1](https://...)": per riconoscere il titolo
+                # si usa il testo del link, come se il link non ci fosse
+                if text and cross_references:
+                    linked = re.match(
+                        r"^\[([^\]]+)\]\([^)]+\)(.*)$", text.strip(), re.S
+                    )
+                    if linked:
+                        unlinked = re.sub(
+                            r"\s+", " ", linked.group(1) + linked.group(2)
+                        ).strip()
+                        starts_with_heading = bool(
+                            clean_heading
+                        ) and unlinked.startswith(source_heading)
+                        if starts_with_heading or re.match(r"^Art\.?\s*\d", unlinked):
+                            text = linked.group(1) + linked.group(2)
                 if text and clean_heading:
                     normalized = re.sub(r"\s+", " ", text).strip()
                     if normalized.startswith(source_heading):
