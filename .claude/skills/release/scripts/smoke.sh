@@ -70,6 +70,28 @@ grep -q '^## Art. 14-bis' bis.md 2>/dev/null; check "URL ~art14bis L. 241/1990" 
 "$BIN" "$URN:regio.decreto:1942-03-16;262:2~art1" -o cc.md >/dev/null 2>&1
 grep -q "Capacita' giuridica" cc.md 2>/dev/null; check "codice civile :2~art1" $? "non è l'art. 1 del codice"
 
+# Codici: negli allegati i titoli si ricavano dal testo. Se Normattiva ne cambia
+# la forma, i titoli non tornano più con gli articoli dell'XML.
+# --validate esce con 0 anche se il confronto fallisce: si legge l'esito stampato
+code() { # nome, URN, titoli attesi (righe esatte)
+  local name="$1" urn="$2" h; shift 2
+  "$BIN" --validate "$URN:$urn" -o code.md >/dev/null 2>code.log
+  grep -q 'Confronto XML/MD: PASS' code.log
+  check "$name: un titolo per articolo" $? "$(grep 'Confronto XML/MD' code.log || echo 'nessun confronto')"
+  for h in "$@"; do
+    grep -qxF "$h" code.md 2>/dev/null; check "$name: $h" $? "titolo assente"
+  done
+  rm -f code.md code.log
+}
+code "codice civile" "regio.decreto:1942-03-16;262" \
+  "### Art. 1. (Capacita' giuridica)" \
+  "### Art. 2043. (Risarcimento per fatto illecito)"
+code "codice penale" "regio.decreto:1930-10-19;1398" \
+  "### Art. 35 bis. (Sospensione dall'esercizio degli uffici direttivi delle persone giuridiche e delle imprese)" \
+  "### Art. 575. (Omicidio)"
+code "codice di procedura civile" "regio.decreto:1940-10-28;1443" \
+  "### Art. 149-bis. (Notificazione a mezzo posta elettronica certificata eseguita dall'ufficiale giudiziario)"
+
 # Ricerca per estremi: senza chiave Exa
 env -u EXA_API_KEY "$BIN" -s "legge 241/1990" --auto-select -o estremi.md </dev/null >/dev/null 2>&1
 [ "$(redaz estremi.md)" = "090G0294" ]; check "--search per estremi, senza chiave" $? "codiceRedaz '$(redaz estremi.md)'"
