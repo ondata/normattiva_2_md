@@ -148,14 +148,17 @@ class TestCliAllegati(base.CliTestCase):
 class TestTitoli(unittest.TestCase):
     """Titoli degli articoli negli allegati (testi reali, accorciati)"""
 
-    def convert(self, name, text):
+    def convert(self, name, *paragraphs):
         ns = AKN_NAMESPACE["akn"]
         attachment = ET.fromstring(
-            f'<attachment xmlns="{ns}"><doc><mainBody><paragraph><content><p/>'
-            "</content></paragraph></mainBody></doc></attachment>"
+            f'<attachment xmlns="{ns}"><doc><mainBody/></doc></attachment>'
         )
         attachment.find("akn:doc", AKN_NAMESPACE).set("name", name)
-        attachment.find(".//akn:p", AKN_NAMESPACE).text = text
+        body = attachment.find(".//akn:mainBody", AKN_NAMESPACE)
+        for text in paragraphs:
+            paragraph = ET.SubElement(body, f"{{{ns}}}paragraph")
+            content = ET.SubElement(paragraph, f"{{{ns}}}content")
+            ET.SubElement(content, f"{{{ns}}}p").text = text
         return "".join(process_attachment(attachment, AKN_NAMESPACE))
 
     def test_titoli(self):
@@ -253,6 +256,34 @@ class TestTitoli(unittest.TestCase):
             with self.subTest(name):
                 markdown = self.convert(name, text).replace(" \n", "\n")
                 self.assertEqual(markdown, atteso)
+
+    def test_rinvio_e_articoli_successivi_in_paragrafi_distinti(self):
+        markdown = self.convert(
+            "CODICE CIVILE-art. 1",
+            "Art. 1. (Oggetto). Testo.",
+            "Art. 2 della legge si applica.",
+            "Art. 60 T. U. 1926.",
+            "Art. 2 (Durata). Testo.",
+            "Art. 3. Testo.",
+            "Art. 4",
+            "Art. 5 1. Testo.",
+        )
+        self.assertEqual(
+            markdown,
+            "### Art. 1. (Oggetto)\n\nTesto.\n\n"
+            "Art. 2 della legge si applica.\n\nArt. 60 T. U. 1926.\n\n"
+            "### Art. 2. (Durata)\n\nTesto.\n\n"
+            "### Art. 3.\n\nTesto.\n\n### Art. 4.\n\n### Art. 5.\n\n1. Testo.\n\n",
+        )
+
+    def test_numero_del_primo_articolo_ripetuto_in_un_rinvio(self):
+        markdown = self.convert(
+            "CODICE CIVILE-art. 1", "Art. 1", "Art. 1 della legge.", "Art. 10. Testo."
+        )
+        self.assertEqual(
+            markdown,
+            "### Art. 1\n\nArt. 1 della legge.\n\n### Art. 10.\n\nTesto.\n\n",
+        )
 
     def test_rubrica_modificata_nel_primo_articolo(self):
         """Il primo articolo del gruppo ha davanti il titolo dell'allegato"""
