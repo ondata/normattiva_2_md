@@ -529,5 +529,56 @@ class TestRiferimenti(unittest.TestCase):
                 self.assertEqual(parse_article_reference("x~art" + articolo), eid)
 
 
+
+class TestTitoloAllegatoConLink(unittest.TestCase):
+    """Con --with-urls il titolo dell'art. 1 del codice civile e' un <ref>."""
+
+    URL = (
+        "https://www.normattiva.it/uri-res/N2Ls?urn:nir:stato:codice.civile:1942-03-16"
+    )
+
+    def attachment(self, inner):
+        ns = AKN_NAMESPACE["akn"]
+        return ET.fromstring(
+            f'<attachment xmlns="{ns}"><doc name="CODICE CIVILE-art. 1"><mainBody>'
+            f"<paragraph><content><p>{inner}</p></content></paragraph>"
+            "</mainBody></doc></attachment>"
+        )
+
+    def render(self, inner, cross_references=None):
+        return "".join(
+            process_attachment(
+                self.attachment(inner), AKN_NAMESPACE, cross_references
+            )
+        )
+
+    def test_titolo_uguale_con_e_senza_with_urls(self):
+        plain = (
+            "CODICE CIVILE Art. 1. (Capacita' giuridica). "
+            "La capacita' giuridica si acquista dal momento della nascita."
+        )
+        linked = (
+            '<ref href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main#art_1">'
+            "CODICE CIVILE Art. 1</ref>. (Capacita' giuridica). "
+            "La capacita' giuridica si acquista dal momento della nascita."
+        )
+        atteso = (
+            "## CODICE CIVILE\n\n### Art. 1. (Capacita' giuridica)\n\n"
+            "La capacita' giuridica si acquista dal momento della nascita.\n\n"
+        )
+        self.assertEqual(self.render(plain), atteso)
+        self.assertEqual(self.render(linked), atteso)
+        self.assertEqual(self.render(linked, {self.URL: self.URL}), atteso)
+
+    def test_link_nel_testo_resta(self):
+        linked = (
+            "Art. 2. Vedi il "
+            '<ref href="/akn/it/act/codice.civile/stato/1942-03-16/262/!main#art_1">'
+            "CODICE CIVILE Art. 1</ref>. Fine."
+        )
+        markdown = self.render(linked, {self.URL: self.URL})
+        self.assertIn("](https://www.normattiva.it/", markdown)
+
+
 if __name__ == "__main__":
     unittest.main()
