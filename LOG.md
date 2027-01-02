@@ -2,6 +2,11 @@
 
 Questo file documenta gli avanzamenti significativi e le decisioni chiave del progetto `normattiva_2_md`.
 
+## 2027-01-02
+
+- Negli allegati un rinvio a inizio paragrafo ("Art. 2 della legge si applica") resta testo e non diventa un titolo (#46, PR #47)
+- Smoke test di rilascio: controlla dal vivo i titoli dei codici civile, penale e di procedura civile, per accorgersi se Normattiva cambia la forma degli allegati
+
 ## 2026-12-29
 
 ### Fix v2.1.23: rubriche modificate tagliate nei titoli degli allegati

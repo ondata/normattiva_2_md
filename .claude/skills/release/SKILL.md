@@ -43,7 +43,7 @@ deactivate 2>/dev/null; uv tool install . --reinstall
 .claude/skills/release/scripts/smoke.sh X.Y.Z
 ```
 
-Lo script usa `~/.local/bin/normattiva2md`, lavora in una cartella temporanea e controlla versione, file XML locale, `--no-notes`, conversione da URL, `--art`, URN codificato, vigenza storica, `--provvedimenti`, atto diverso da quello richiesto e articolo inesistente (exit 1, nessun file), `~art14bis`, articolo di un codice (`:2~art1` del codice civile), ricerca per estremi senza chiave Exa e `--search` (L. 4/2004 per "legge stanca", DL 87/2018 per "decreto dignità").
+Lo script usa `~/.local/bin/normattiva2md`, lavora in una cartella temporanea e controlla versione, file XML locale, `--no-notes`, conversione da URL, `--art`, URN codificato, vigenza storica, `--provvedimenti`, atto diverso da quello richiesto e articolo inesistente (exit 1, nessun file), `~art14bis`, articolo di un codice (`:2~art1` del codice civile), titoli dei codici civile, penale e di procedura civile (uno per articolo, con `--validate`, e alcuni titoli esatti), ricerca per estremi senza chiave Exa e `--search` (L. 4/2004 per "legge stanca", DL 87/2018 per "decreto dignità").
 
 - Exit `0`: tutto passato.
 - Exit `1`: qualcosa è fallito. Ci si ferma.
