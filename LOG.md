@@ -4,8 +4,11 @@ Questo file documenta gli avanzamenti significativi e le decisioni chiave del pr
 
 ## 2027-01-02
 
+### Fix v2.1.24: rinvii scambiati per titoli negli allegati
+
 - Negli allegati un rinvio a inizio paragrafo ("Art. 2 della legge si applica") resta testo e non diventa un titolo (#46, PR #47)
-- Smoke test di rilascio: controlla dal vivo i titoli dei codici civile, penale e di procedura civile, per accorgersi se Normattiva cambia la forma degli allegati
+- Negli articoli dopo il primo dello stesso allegato, un'estensione scritta con lo spazio ("Art. 35 bis. (Durata)") resta nel titolo: prima usciva "Art. 35."
+- Smoke test di rilascio: controlla dal vivo i titoli dei codici civile, penale e di procedura civile, per accorgersi se Normattiva cambia la forma degli allegati (PR #48)
 
 ## 2026-12-29
 
