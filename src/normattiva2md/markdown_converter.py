@@ -614,6 +614,9 @@ def process_part(part_element, ns, cross_references=None, no_notes=False):
 
     return part_fragments
 
+# Suffissi comuni al primo articolo e a quelli successivi negli allegati.
+_ARTICLE_NUMBER_TAIL = r"(?:\s+(?:semel|bis|ter|quater)\b)?(?:[./]\d+)?"
+
 # Rubrica di un articolo negli allegati, con le parentesi chiuse in coppia.
 # Fra "((" e "))" ci sono le modifiche: tutta la rubrica o solo una parte
 _NESTED = r"(?:[^()]|\((?:[^()]|\([^()]*\))*\))*"
@@ -685,8 +688,7 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
             match = re.match(
                 # "Art. 2043.", "Art. 155-bis.", "Art. 473-bis.1", "Art. 314/2.",
                 # "Art. 35 bis.", "Art. 223-vicies bis."
-                r"(Art\.?\s*\d+(?:-\w+)?(?:\s+(?:semel|bis|ter|quater)\b)?"
-                r"(?:[./]\d+)?\.?\s*"
+                rf"(Art\.?\s*\d+(?:-\w+)?{_ARTICLE_NUMBER_TAIL}\.?\s*"
                 rf"({HEADING_TEXT})?)",
                 raw_text,
             )
@@ -739,7 +741,9 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                 heading_removed = False
                 if text and clean_heading:
                     normalized = re.sub(r"\s+", " ", text).strip()
-                    if normalized.startswith(source_heading):
+                    if normalized.startswith(source_heading) and (
+                        not heading_from_paragraph or paragraph is paragraphs[0]
+                    ):
                         heading_removed = not heading_from_prefix
                         trimmed = normalized[len(source_heading):].lstrip()
                         if heading_from_paragraph:
@@ -765,12 +769,21 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                             text = ""
                 if text:
                     art_match = re.match(
-                        r"^Art\.?\s*(?P<num>\d+[A-Za-z-]*(?:[./]\d+)?)\.?\s*"
+                        rf"^Art\.?\s*(?P<num>\d+[A-Za-z-]*{_ARTICLE_NUMBER_TAIL})"
+                        r"(?:\s*(?P<stop>\.))?\s*"
                         rf"(?P<title>{HEADING_TEXT})?\s*(?P<body>.*)$",
                         text,
                     )
-                    # Dopo il titolo dell'articolo, "Art. 60 T.U. 1926" è un richiamo
-                    if art_match and not heading_removed:
+                    # Nei paragrafi successivi "Art. 2 della legge" è un rinvio.
+                    # Un nuovo articolo può avere un punto, una rubrica, il solo
+                    # numero o un primo comma numerato.
+                    if art_match and not heading_removed and (
+                        paragraph is paragraphs[0]
+                        or art_match.group("stop")
+                        or art_match.group("title")
+                        or not art_match.group("body")
+                        or re.match(r"\d+[.)]\s", art_match.group("body"))
+                    ):
                         num = art_match.group("num")
                         title = art_match.group("title") or ""
                         body = art_match.group("body").lstrip()
