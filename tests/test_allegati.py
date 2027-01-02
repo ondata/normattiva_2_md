@@ -276,6 +276,29 @@ class TestTitoli(unittest.TestCase):
             "### Art. 3.\n\nTesto.\n\n### Art. 4.\n\n### Art. 5.\n\n1. Testo.\n\n",
         )
 
+    def test_articoli_successivi_con_suffisso_o_spazio_prima_del_punto(self):
+        for text, heading in (
+            (
+                "Art. 35 bis. (Sospensione dagli uffici). Testo.",
+                "Art. 35 bis. (Sospensione dagli uffici)",
+            ),
+            ("Art. 2 . Testo.", "Art. 2."),
+            ("Art. 223-vicies bis. Testo.", "Art. 223-vicies bis."),
+            ("Art. 473-bis.1. Testo.", "Art. 473-bis.1."),
+        ):
+            with self.subTest(text=text):
+                markdown = self.convert(
+                    "CODICE-art. 1",
+                    "Art. 1. (Oggetto).",
+                    text,
+                    "Art. 35 bis della legge.",
+                )
+                self.assertEqual(
+                    markdown,
+                    f"### Art. 1. (Oggetto)\n\n### {heading}\n\nTesto.\n\n"
+                    "Art. 35 bis della legge.\n\n",
+                )
+
     def test_numero_del_primo_articolo_ripetuto_in_un_rinvio(self):
         markdown = self.convert(
             "CODICE CIVILE-art. 1", "Art. 1", "Art. 1 della legge.", "Art. 10. Testo."

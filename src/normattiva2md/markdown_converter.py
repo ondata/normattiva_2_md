@@ -614,6 +614,9 @@ def process_part(part_element, ns, cross_references=None, no_notes=False):
 
     return part_fragments
 
+# Suffissi comuni al primo articolo e a quelli successivi negli allegati.
+_ARTICLE_NUMBER_TAIL = r"(?:\s+(?:semel|bis|ter|quater)\b)?(?:[./]\d+)?"
+
 # Rubrica di un articolo negli allegati, con le parentesi chiuse in coppia.
 # Fra "((" e "))" ci sono le modifiche: tutta la rubrica o solo una parte
 _NESTED = r"(?:[^()]|\((?:[^()]|\([^()]*\))*\))*"
@@ -685,8 +688,7 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
             match = re.match(
                 # "Art. 2043.", "Art. 155-bis.", "Art. 473-bis.1", "Art. 314/2.",
                 # "Art. 35 bis.", "Art. 223-vicies bis."
-                r"(Art\.?\s*\d+(?:-\w+)?(?:\s+(?:semel|bis|ter|quater)\b)?"
-                r"(?:[./]\d+)?\.?\s*"
+                rf"(Art\.?\s*\d+(?:-\w+)?{_ARTICLE_NUMBER_TAIL}\.?\s*"
                 rf"({HEADING_TEXT})?)",
                 raw_text,
             )
@@ -767,8 +769,8 @@ def process_attachment(attachment_element, ns, cross_references=None, no_notes=F
                             text = ""
                 if text:
                     art_match = re.match(
-                        r"^Art\.?\s*(?P<num>\d+[A-Za-z-]*(?:[./]\d+)?)"
-                        r"(?P<stop>\.)?\s*"
+                        rf"^Art\.?\s*(?P<num>\d+[A-Za-z-]*{_ARTICLE_NUMBER_TAIL})"
+                        r"(?:\s*(?P<stop>\.))?\s*"
                         rf"(?P<title>{HEADING_TEXT})?\s*(?P<body>.*)$",
                         text,
                     )
